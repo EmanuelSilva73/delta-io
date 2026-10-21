@@ -37,3 +37,9 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Segredos e backups
+.env
+.env.*.local
+secrets/
+*.bak*

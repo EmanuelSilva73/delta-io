@@ -1,0 +1,78 @@
+/*
+ * Grades de cards compartilhadas pelo site (/blog, /projetos) e pelo painel (/deltaio).
+ * Mesma proporção de imagem e mesmos pontos de quebra nos dois lugares.
+ *   .card-grid--posts     3 colunas > 960px, 2 até 600px, 1 no celular
+ *   .card-grid--projects  2 colunas > 760px, 1 abaixo
+ * O painel usa espaçamentos menores com .card-grid--compact e, com .card-grid--panel,
+ * cards menores: 4 colunas >= 1400px, 3 >= 1180px, 2 >= 601px, 1 no celular.
+ */
+:root {
+  --card-media-ratio: 16 / 10;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--card-cols, 3), minmax(0, 1fr));
+  gap: var(--card-gap-y, 56px) var(--card-gap-x, 32px);
+}
+
+.card-grid--posts {
+  --card-cols: 3;
+}
+
+.card-grid--projects {
+  --card-cols: 2;
+  --card-gap-y: 64px;
+  --card-gap-x: 40px;
+}
+
+.card-grid--compact {
+  --card-gap-y: 20px;
+  --card-gap-x: 20px;
+}
+
+@media (max-width: 960px) {
+  .card-grid--posts {
+    --card-cols: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .card-grid--projects {
+    --card-cols: 1;
+    --card-gap-y: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid--posts {
+    --card-cols: 1;
+    --card-gap-y: 44px;
+  }
+
+  .card-grid--compact {
+    --card-gap-y: 10px;
+  }
+}
+/* Painel /deltaio: cards um pouco menores (o menu lateral ocupa parte da tela). */
+.card-grid--panel {
+  --card-cols: 2;
+}
+
+@media (min-width: 1180px) {
+  .card-grid--panel {
+    --card-cols: 3;
+  }
+}
+
+@media (min-width: 1400px) {
+  .card-grid--panel {
+    --card-cols: 4;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid--panel {
+    --card-cols: 1;
+  }
+}

@@ -9,8 +9,17 @@ import { about, services } from '../data/site'
         <h2 class="section-title"><template v-for="(line, i) in about.title_lines" :key="i"><br v-if="i > 0">{{ line }}</template><span class="cursor">_</span></h2>
 
         <div class="about-text">
-          <p class="about-lead">{{ about.lead }}</p>
-          <p class="about-placeholder">{{ about.text }}</p>
+          <p
+            v-for="(paragraph, i) in about.paragraphs"
+            :key="i"
+            :class="i === 0 ? 'about-lead' : 'about-paragraph'"
+          >
+            <template v-for="(part, j) in paragraph" :key="j">
+              <strong v-if="part.strong">{{ part.text }}</strong>
+              <template v-else>{{ part.text }}</template>
+            </template>
+          </p>
+          <p class="about-tagline">{{ about.tagline }}</p>
         </div>
       </div>
 
@@ -50,11 +59,31 @@ import { about, services } from '../data/site'
   line-height: 1.5;
 }
 
-.about-placeholder {
+.about-lead strong {
+  font-weight: 700;
+}
+
+.about-paragraph {
   margin: 24px 0 0;
   color: var(--delta-text-muted);
   font-size: 1.05rem;
   line-height: 1.75;
+}
+
+.about-paragraph strong {
+  color: var(--delta-text);
+  font-weight: 600;
+}
+
+.about-tagline {
+  margin: 36px 0 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--delta-cyan);
+  color: var(--delta-text);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
 }
 
 .about-divider {
@@ -65,7 +94,7 @@ import { about, services } from '../data/site'
 
 .features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
 }
 

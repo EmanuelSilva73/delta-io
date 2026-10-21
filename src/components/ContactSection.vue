@@ -1,5 +1,17 @@
 <script setup>
-import { contact, contactChannels } from '../data/site'
+import { useSiteContent } from '../composables/useSiteContent'
+
+// Textos fixos (site.js). Canais e o e-mail do botão: Directus (Sobre a Delta.io > Contato).
+const { contact, contactChannels } = useSiteContent()
+
+// Canal sem link (ex.: endereço) é exibido como texto.
+function channelAttrs(channel) {
+  if (!channel.url) return {}
+  const external = /^https?:\/\//i.test(channel.url)
+  return external
+    ? { href: channel.url, target: '_blank', rel: 'noopener noreferrer' }
+    : { href: channel.url }
+}
 </script>
 
 <template>
@@ -7,12 +19,17 @@ import { contact, contactChannels } from '../data/site'
     <div class="container contact-grid">
       <div>
         <h2 class="section-title contact-title"><template v-for="(line, i) in contact.title_lines" :key="i"><br v-if="i > 0">{{ line }}</template><span class="cursor">_</span></h2>
-        <p class="contact-text">{{ contact.text }}</p>
+        <p v-if="contact.text" class="contact-text">{{ contact.text }}</p>
         <div class="btn-row contact-actions">
           <v-btn :href="contact.primary_button.href" class="btn btn--primary" variant="flat">
             {{ contact.primary_button.label }}
           </v-btn>
-          <v-btn :href="contact.secondary_button.href" class="btn btn--outline" variant="outlined">
+          <v-btn
+            v-if="contact.secondary_button"
+            :href="contact.secondary_button.href"
+            class="btn btn--outline"
+            variant="outlined"
+          >
             {{ contact.secondary_button.label }}
           </v-btn>
         </div>
@@ -20,13 +37,13 @@ import { contact, contactChannels } from '../data/site'
 
       <ul class="channels">
         <li v-for="channel in contactChannels" :key="channel.id">
-          <a :href="channel.url" class="channel">
+          <component :is="channel.url ? 'a' : 'div'" class="channel" v-bind="channelAttrs(channel)">
             <v-icon :icon="channel.icon" size="20" class="channel-icon" />
             <span>
               <span class="channel-label">{{ channel.label }}</span>
               <span class="channel-value">{{ channel.value }}</span>
             </span>
-          </a>
+          </component>
         </li>
       </ul>
     </div>
@@ -100,10 +117,11 @@ import { contact, contactChannels } from '../data/site'
   display: block;
   margin-top: 2px;
   font-size: 1.1rem;
+  white-space: pre-line;
   transition: color 0.2s ease;
 }
 
-.channel:hover .channel-value {
+a.channel:hover .channel-value {
   color: var(--delta-cyan);
 }
 

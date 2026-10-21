@@ -1,5 +1,11 @@
 <script setup>
-import { followSection, socialLinks } from '../data/site'
+import { followSection } from '../data/site'
+import { useSiteContent } from '../composables/useSiteContent'
+
+// Textos fixos; redes: Directus (Sobre a Delta.io > Contato > Redes sociais) ou site.js.
+const { socialLinks } = useSiteContent()
+
+const external = (url) => /^https?:\/\//i.test(url)
 </script>
 
 <template>
@@ -12,7 +18,12 @@ import { followSection, socialLinks } from '../data/site'
 
       <ul class="socials">
         <li v-for="social in socialLinks" :key="social.id">
-          <a :href="social.url" class="social" :aria-label="social.label">
+          <a
+            :href="social.url"
+            class="social"
+            :aria-label="social.label"
+            v-bind="external(social.url) ? { target: '_blank', rel: 'noopener noreferrer' } : {}"
+          >
             <span class="social-icon"><v-icon :icon="social.icon" size="20" /></span>
             <span class="social-label">{{ social.label }}</span>
           </a>

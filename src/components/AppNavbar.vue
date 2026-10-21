@@ -2,8 +2,10 @@
 import { ref } from 'vue'
 import AppLogo from './AppLogo.vue'
 import { navLinks, site } from '../data/site'
+import { useSectionHref } from '../composables/useSectionHref'
 
 const menuOpen = ref(false)
+const sectionHref = useSectionHref()
 </script>
 
 <template>
@@ -12,10 +14,12 @@ const menuOpen = ref(false)
       <AppLogo />
 
       <nav class="nav-links" aria-label="Navegação principal">
-        <a v-for="link in navLinks" :key="link.id" :href="link.href">{{ link.label }}</a>
+        <a v-for="link in navLinks" :key="link.id" :href="sectionHref(link.href)">{{
+          link.label
+        }}</a>
       </nav>
 
-      <v-btn :href="site.cta.href" class="btn btn--primary navbar-cta" variant="flat">
+      <v-btn :href="sectionHref(site.cta.href)" class="btn btn--primary navbar-cta" variant="flat">
         {{ site.cta.label }}
       </v-btn>
 
@@ -32,10 +36,21 @@ const menuOpen = ref(false)
 
     <Transition name="menu">
       <nav v-if="menuOpen" class="mobile-menu" aria-label="Navegação principal (mobile)">
-        <a v-for="link in navLinks" :key="link.id" :href="link.href" @click="menuOpen = false">
+        <a
+          v-for="link in navLinks"
+          :key="link.id"
+          :href="sectionHref(link.href)"
+          @click="menuOpen = false"
+        >
           {{ link.label }}
         </a>
-        <v-btn :href="site.cta.href" class="btn btn--primary" variant="flat" block @click="menuOpen = false">
+        <v-btn
+          :href="sectionHref(site.cta.href)"
+          class="btn btn--primary"
+          variant="flat"
+          block
+          @click="menuOpen = false"
+        >
           {{ site.cta.label }}
         </v-btn>
       </nav>

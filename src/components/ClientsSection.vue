@@ -1,9 +1,38 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { clients, clientsSection, testimonials } from '../data/site'
+import { loadClientes, loadDepoimentos, useCmsCollection } from '../composables/useCmsContent'
+import { mapClientLogos, mapDepoimentos } from '../services/cmsMappers'
+import CajuinaCard from './clients/CajuinaCard.vue'
+import TestimonialCarousel from './clients/TestimonialCarousel.vue'
 
-const featured = computed(() => testimonials.find((item) => item.featured))
-const others = computed(() => testimonials.filter((item) => !item.featured))
+// Directus: Clientes e feedbacks (Clientes e Depoimentos); título e subtítulo são fixos.
+// Logos: clientes publicados com logo. Depoimentos: publicados; sem nenhum, ficam os de site.js.
+const { data: logos, loading: loadingLogos } = useCmsCollection({
+  label: 'clientes',
+  load: loadClientes,
+  map: mapClientLogos,
+  fallback: clients,
+})
+const { data: quotes, loading: loadingQuotes } = useCmsCollection({
+  label: 'depoimentos',
+  load: loadDepoimentos,
+  map: mapDepoimentos,
+  fallback: testimonials,
+})
+
+// Só entram logos cadastrados no CMS; um logo cuja imagem não carrega sai da lista.
+const failedLogos = ref(new Set())
+const visibleLogos = computed(() =>
+  logos.value.filter((client) => !failedLogos.value.has(client.id)),
+)
+
+function onLogoError(client) {
+  failedLogos.value = new Set(failedLogos.value).add(client.id)
+}
+
+const logoLink = (client) =>
+  client.url ? { href: client.url, target: '_blank', rel: 'noopener noreferrer' } : {}
 </script>
 
 <template>
@@ -12,47 +41,37 @@ const others = computed(() => testimonials.filter((item) => !item.featured))
       <h2 class="section-title">{{ clientsSection.title }}<span class="cursor">_</span></h2>
       <p class="section-subtitle">{{ clientsSection.subtitle }}</p>
 
-      <div class="logos">
-        <div v-for="client in clients" :key="client.id" class="logo-box">
-          <img v-if="client.logo" :src="client.logo" :alt="client.name" class="logo-img">
-          <template v-else>{{ clientsSection.logo_placeholder }}</template>
-        </div>
+      <div
+        v-if="visibleLogos.length"
+        class="logos cms-content"
+        :class="{ 'cms-content--loading': loadingLogos }"
+      >
+        <component
+          :is="client.url ? 'a' : 'div'"
+          v-for="client in visibleLogos"
+          :key="client.id"
+          v-bind="logoLink(client)"
+          class="logo-box"
+        >
+          <img
+            :src="client.logo"
+            :alt="client.name"
+            class="logo-img"
+            loading="lazy"
+            decoding="async"
+            @error="onLogoError(client)"
+          >
+        </component>
       </div>
 
       <div class="testimonials">
-        <figure v-if="featured" class="testimonial testimonial--main">
-          <v-icon icon="mdi-format-quote-open" class="quote-mark" size="56" />
-          <blockquote class="testimonial-quote">{{ featured.quote }}</blockquote>
-          <figcaption class="author">
-            <span class="avatar">
-              <img v-if="featured.avatar" :src="featured.avatar" :alt="featured.author_name">
-              <v-icon v-else icon="mdi-account-outline" size="18" />
-            </span>
-            <span>
-              <strong class="author-name">{{ featured.author_name }}</strong>
-              <span class="author-role">{{ featured.author_role }}</span>
-            </span>
-          </figcaption>
-        </figure>
-
-        <div class="testimonials-side">
-          <figure v-for="item in others" :key="item.id" class="testimonial">
-            <v-icon icon="mdi-format-quote-open" class="quote-mark" size="36" />
-            <blockquote class="testimonial-quote testimonial-quote--small">
-              {{ item.quote }}
-            </blockquote>
-            <figcaption class="author">
-              <span class="avatar">
-                <img v-if="item.avatar" :src="item.avatar" :alt="item.author_name">
-                <v-icon v-else icon="mdi-account-outline" size="18" />
-              </span>
-              <span>
-                <strong class="author-name">{{ item.author_name }}</strong>
-                <span class="author-role">{{ item.author_role }}</span>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
+        <TestimonialCarousel
+          v-if="quotes.length"
+          :items="quotes"
+          class="cms-content"
+          :class="{ 'cms-content--loading': loadingQuotes }"
+        />
+        <CajuinaCard />
       </div>
     </div>
   </section>
@@ -68,9 +87,12 @@ const others = computed(() => testimonials.filter((item) => !item.featured))
   color: #c3c9cd;
 }
 
+/* Mesmo tamanho de cartão de antes (6 por linha); linhas incompletas ficam centralizadas */
 .logos {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  --logo-cols: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 16px;
   margin-top: 56px;
 }
@@ -79,13 +101,21 @@ const others = computed(() => testimonials.filter((item) => !item.featured))
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 0 calc((100% - (var(--logo-cols) - 1) * 16px) / var(--logo-cols));
   height: 96px;
-  padding: 0 8px;
-  border: 1px dashed #3a4146;
+  padding: 0 16px;
+  border: 1px solid var(--delta-border);
   border-radius: 8px;
-  color: #9aa1a6;
-  font-size: 0.85rem;
-  text-align: center;
+  background: var(--delta-card);
+}
+
+a.logo-box {
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+a.logo-box:hover {
+  border-color: var(--delta-cyan);
 }
 
 .logo-img {
@@ -101,90 +131,9 @@ const others = computed(() => testimonials.filter((item) => !item.featured))
   margin-top: 56px;
 }
 
-.testimonials-side {
-  display: grid;
-  gap: 24px;
-}
-
-.testimonial {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 32px;
-  border: 1px solid var(--delta-border);
-  border-radius: 20px;
-  background: var(--delta-card);
-}
-
-.testimonial--main {
-  padding: 48px;
-}
-
-.quote-mark {
-  color: var(--delta-cyan);
-  margin-left: -8px;
-}
-
-.testimonial-quote {
-  margin: 16px 0 0;
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  line-height: 1.5;
-  color: #f2f4f5;
-}
-
-.testimonial-quote--small {
-  margin-top: 8px;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #d4d9dc;
-}
-
-.author {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.testimonial--main .author {
-  margin-top: auto;
-  padding-top: 48px;
-}
-
-.avatar {
-  display: inline-flex;
-  flex: 0 0 48px;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  border-radius: 50%;
-  background: #1c2226;
-  color: #9aa1a6;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.author-name {
-  display: block;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.author-role {
-  display: block;
-  margin-top: 2px;
-  color: #8d959a;
-  font-size: 0.88rem;
-}
-
 @media (max-width: 960px) {
   .logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --logo-cols: 3;
   }
 
   .testimonials {
@@ -194,12 +143,7 @@ const others = computed(() => testimonials.filter((item) => !item.featured))
 
 @media (max-width: 600px) {
   .logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .testimonial,
-  .testimonial--main {
-    padding: 28px;
+    --logo-cols: 2;
   }
 }
 </style>

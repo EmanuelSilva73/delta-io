@@ -1,0 +1,256 @@
+/*
+ * Cores do painel /deltaio nos dois temas (escuro e claro). Valem só dentro do painel:
+ * a classe vem do AdminLayout (admin-theme-dark/light) e o body:has() cobre os diálogos
+ * e menus que o Vuetify leva para fora do layout. O site público não usa estas classes.
+ */
+.admin-theme-dark,
+body:has(.admin-main.admin-theme-dark) {
+  --dx-bg: #0b0b0b;
+  --dx-drawer: #070909;
+  --dx-bar: rgba(11, 11, 11, 0.78);
+  --dx-dot: rgba(255, 255, 255, 0.07);
+  --dx-glow-a: rgba(1, 185, 224, 0.14);
+  --dx-glow-b: rgba(0, 112, 138, 0.16);
+  --dx-line: rgba(255, 255, 255, 0.08);
+  --dx-line-strong: rgba(255, 255, 255, 0.16);
+  --dx-text-strong: #ffffff;
+  --dx-text-hi: #e6ecef;
+  --dx-text: #c9d3d8;
+  --dx-text-muted: #9aa1a6;
+  --dx-text-soft: #77838a;
+  --dx-accent: #01b9e0;
+  --dx-link: #8be0f2;
+  --dx-hover: rgba(1, 185, 224, 0.07);
+  --dx-selected: rgba(255, 255, 255, 0.08);
+  --dx-selected-accent: rgba(1, 185, 224, 0.14);
+  --dx-surface: #111619;
+  --dx-surface-bar: rgba(17, 22, 25, 0.9);
+  --dx-shadow: rgba(0, 0, 0, 0.45);
+  --dx-thumb: #161b1f;
+  --dx-field: #0e1214;
+  --dx-toolbar: #161b1f;
+  --dx-tool-active-bg: rgba(1, 185, 224, 0.16);
+  --dx-drop: rgba(255, 255, 255, 0.02);
+  --dx-drop-active: rgba(1, 185, 224, 0.08);
+  --dx-checker-a: #1a2125;
+  --dx-checker-b: #12171a;
+  --dx-avatar-bg: rgba(1, 185, 224, 0.12);
+  --dx-avatar-border: rgba(1, 185, 224, 0.45);
+  --dx-dot-draft: #9aa1a6;
+  --dx-dot-archived: #6f7a80;
+  --dx-field-bg: rgba(255, 255, 255, 0.045);
+  --dx-field-bg-hover: rgba(255, 255, 255, 0.07);
+  --dx-field-border: rgba(255, 255, 255, 0.1);
+  --dx-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.18);
+  --dx-ring: rgba(1, 185, 224, 0.28);
+  --dx-seg-active: rgba(255, 255, 255, 0.1);
+}
+
+.admin-theme-light,
+body:has(.admin-main.admin-theme-light) {
+  --dx-bg: #f7fafb;
+  --dx-drawer: #ffffff;
+  --dx-bar: rgba(255, 255, 255, 0.82);
+  --dx-dot: rgba(15, 19, 22, 0.075);
+  --dx-glow-a: rgba(1, 185, 224, 0.12);
+  --dx-glow-b: rgba(0, 112, 138, 0.08);
+  --dx-line: rgba(15, 19, 22, 0.1);
+  --dx-line-strong: rgba(15, 19, 22, 0.2);
+  --dx-text-strong: #0b0b0b;
+  --dx-text-hi: #111417;
+  --dx-text: #2c3438;
+  --dx-text-muted: #4b5257;
+  --dx-text-soft: #5b666c;
+  --dx-accent: #00708a;
+  --dx-link: #00708a;
+  --dx-hover: rgba(1, 185, 224, 0.08);
+  --dx-selected: rgba(15, 19, 22, 0.06);
+  --dx-selected-accent: rgba(0, 114, 140, 0.1);
+  --dx-surface: #ffffff;
+  --dx-surface-bar: rgba(255, 255, 255, 0.94);
+  --dx-shadow: rgba(15, 19, 22, 0.1);
+  --dx-thumb: #eef3f6;
+  --dx-field: #ffffff;
+  --dx-toolbar: #f3f7f8;
+  --dx-tool-active-bg: rgba(0, 114, 140, 0.12);
+  --dx-drop: #fbfdfd;
+  --dx-drop-active: rgba(1, 185, 224, 0.08);
+  --dx-checker-a: #eef2f4;
+  --dx-checker-b: #ffffff;
+  --dx-avatar-bg: rgba(0, 114, 140, 0.08);
+  --dx-avatar-border: rgba(0, 114, 140, 0.35);
+  --dx-dot-draft: #8a959b;
+  --dx-dot-archived: #b5bec3;
+  --dx-field-bg: #ffffff;
+  --dx-field-bg-hover: #fcfefe;
+  --dx-field-border: rgba(15, 19, 22, 0.11);
+  --dx-field-shadow: 0 1px 2px rgba(15, 19, 22, 0.05), 0 4px 14px rgba(15, 19, 22, 0.05);
+  --dx-ring: rgba(0, 114, 140, 0.2);
+  --dx-seg-active: #eaf3f6;
+}
+
+/*
+ * Campos do painel (texto, seleção, área de texto, combobox, autocomplete e busca das listas):
+ * variante "filled" do Vuetify com cantos de 12px, fundo suave, contorno fino, sombra leve
+ * e anel de foco na cor da marca. O sublinhado padrão do "filled" sai.
+ */
+.admin-main .v-field--variant-filled,
+.admin-main .v-field--variant-solo-filled {
+  border-radius: 12px;
+  background: var(--dx-field-bg);
+  box-shadow:
+    0 0 0 1px var(--dx-field-border),
+    var(--dx-field-shadow);
+  transition:
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.admin-main .v-field--variant-filled .v-field__overlay,
+.admin-main .v-field--variant-solo-filled .v-field__overlay {
+  opacity: 0 !important;
+}
+
+.admin-main .v-field--variant-filled .v-field__outline {
+  display: none;
+}
+
+.admin-main .v-field--variant-filled:hover,
+.admin-main .v-field--variant-solo-filled:hover {
+  background: var(--dx-field-bg-hover);
+}
+
+.admin-main .v-field--variant-filled.v-field--focused,
+.admin-main .v-field--variant-solo-filled.v-field--focused {
+  background: var(--dx-field-bg);
+  box-shadow:
+    0 0 0 1px var(--dx-accent),
+    0 0 0 4px var(--dx-ring);
+}
+
+.admin-main .v-input--error .v-field--variant-filled,
+.admin-main .v-input--error .v-field--variant-filled.v-field--focused {
+  box-shadow:
+    0 0 0 1px rgb(var(--v-theme-error)),
+    0 0 0 4px rgba(var(--v-theme-error), 0.18);
+}
+
+.admin-main .v-field--variant-filled.v-field--focused .v-label.v-field-label--floating {
+  color: var(--dx-accent);
+  opacity: 1;
+}
+
+.admin-main .v-field--disabled {
+  box-shadow: 0 0 0 1px var(--dx-field-border);
+}
+
+/* Controle segmentado (status do item e filtros das listas). */
+.admin-main .admin-segmented.v-btn-toggle {
+  flex-wrap: wrap;
+  gap: 4px;
+  height: auto !important;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--dx-field-bg);
+  box-shadow:
+    0 0 0 1px var(--dx-field-border),
+    var(--dx-field-shadow);
+}
+
+.admin-main .admin-segmented .v-btn {
+  height: 34px !important;
+  border-radius: 9px !important;
+  color: var(--dx-text-muted);
+  font-weight: 500;
+}
+
+.admin-main .admin-segmented .v-btn .v-btn__overlay {
+  border-radius: inherit;
+}
+
+.admin-main .admin-segmented .v-btn--active {
+  background: var(--dx-seg-active);
+  color: var(--dx-text-hi);
+  font-weight: 600;
+  box-shadow: 0 1px 2px var(--dx-shadow);
+}
+
+.admin-main .admin-segmented .v-btn--active > .v-btn__overlay {
+  opacity: 0;
+}
+
+.admin-main .admin-segmented .v-btn:focus-visible {
+  outline: 2px solid var(--dx-accent);
+  outline-offset: 1px;
+}
+
+/*
+ * Toque (celulares e tablets, ou qualquer tela com dedo como ponteiro):
+ * alvos de pelo menos 44 x 44 px (WCAG 2.5.5 / Apple HIG) sem mudar o layout de mesa.
+ */
+@media (max-width: 1023.98px), (pointer: coarse) {
+  .admin-main .v-btn,
+  .admin-bar .v-btn,
+  .admin-dialog .v-btn,
+  .admin-drawer .v-btn {
+    min-height: 44px;
+  }
+
+  .admin-main .v-btn--icon,
+  .admin-bar .v-btn--icon,
+  .admin-dialog .v-btn--icon,
+  .admin-drawer .v-btn--icon {
+    min-width: 44px;
+  }
+
+  .admin-main .v-btn--size-small:not(.v-btn--icon) {
+    font-size: 0.875rem;
+  }
+
+  /* Ícones clicáveis dentro dos campos (limpar, mostrar senha, abrir lista): área maior
+     de toque sem mexer no desenho do campo. */
+  .admin-main .v-field__clearable > .v-icon,
+  .admin-main .v-field__append-inner > .v-icon,
+  .admin-main .v-field__prepend-inner > .v-icon[role='button'] {
+    box-sizing: content-box;
+    margin: -10px;
+    padding: 10px;
+  }
+
+  .admin-main .v-selection-control {
+    --v-selection-control-size: 44px;
+  }
+
+  .admin-main .v-switch .v-selection-control__input {
+    width: 44px;
+    height: 44px;
+  }
+
+  .admin-main .admin-segmented .v-btn {
+    height: 44px !important;
+  }
+
+  .admin-main .v-list-item,
+  .v-overlay__content .v-list-item {
+    min-height: 48px;
+  }
+}
+
+/* Celular: filtros segmentados em uma linha só, com rolagem lateral (sem quebrar). */
+@media (max-width: 599.98px) {
+  .admin-main .admin-segmented.v-btn-toggle {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .admin-main .admin-segmented.v-btn-toggle::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-main .admin-segmented .v-btn {
+    flex: 1 0 auto;
+  }
+}

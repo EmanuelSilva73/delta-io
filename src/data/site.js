@@ -1,23 +1,29 @@
 /**
- * Conteúdo da landing page Delta.io.
+ * Conteúdo padrão da landing page Delta.io.
  *
- * Por enquanto o conteúdo é estático e fica todo neste arquivo. A estrutura foi
- * pensada para, no futuro, ser substituída por chamadas à API do Directus:
- * - objetos "singleton" (ex.: `hero`, `about`, `contact`) viram coleções singleton;
- * - arrays (ex.: `blogPosts`, `projects`, `testimonials`, `clients`, `services`,
- *   `socialLinks`) viram coleções com os nomes indicados em cada comentário.
- * Os campos usam snake_case, como no Directus, e cada item tem um `id`.
+ * O conteúdo editável vem do Directus (ver src/services/content.js). Este arquivo tem os
+ * textos fixos e o fallback do que é editável: vale quando o Directus não está configurado,
+ * está fora do ar ou o campo correspondente está vazio. Cada comentário indica a origem.
+ * Os campos usam snake_case e cada item tem um `id`.
  */
 
-// Configurações gerais (singleton: site_settings)
+// Fixo no site: marca, botão do topo, copyright e SEO. `logo`/`logo_alt` vazios = logo em
+// texto (para usar uma imagem, coloque o arquivo em src/assets e importe aqui).
 export const site = {
   name: 'Delta',
   tld: '.io',
+  logo: null,
+  logo_alt: null,
   copyright: '© 2026 Delta.io. Todos os direitos reservados.',
   cta: { label: 'Fale com a gente', href: '#contato' },
+  seo: {
+    title: 'Delta.io | Sistemas e soluções de tecnologia',
+    description: 'Delta.io desenvolve sistemas e cria soluções tecnológicas.',
+    image: null,
+  },
 }
 
-// Coleção: navigation_links
+// Links do menu (fixos: apontam para os blocos da página)
 export const navLinks = [
   { id: 1, label: 'Sobre', href: '#sobre' },
   { id: 2, label: 'Blog', href: '#blog' },
@@ -25,7 +31,7 @@ export const navLinks = [
   { id: 4, label: 'Projetos', href: '#projetos' },
 ]
 
-// Coleção: hero_slides (abas do carrossel do topo)
+// Fixo no site: Banner do topo (slides e ilustração de código)
 export const hero = {
   autoplay_ms: 8000,
   tabs_label: 'Áreas da Delta.io',
@@ -80,42 +86,34 @@ export const hero = {
       status_text: 'Automação executada com sucesso',
       status_time: 'hoje, 08:00',
     },
-    {
-      id: 3,
-      tab_title: 'delta palestras',
-      tab_subtitle: 'Palestras sobre tecnologia',
-      label: '> delta palestras',
-      title: 'Tecnologia explicada para todos',
-      text: 'Palestras sobre inteligência artificial, inovação e transformação digital para eventos, escolas e empresas.',
-      primary_button: { label: 'Convidar para uma palestra', href: '#contato' },
-      secondary_button: { label: 'Ver palestras', href: '#projetos' },
-      code_file: 'palestra.js',
-      code_branch: 'main',
-      code_lines: [
-        '// palestra: IA no dia a dia',
-        'const palestra = {',
-        "  tema: 'inteligência artificial',",
-        "  publico: ['eventos', 'escolas', 'empresas'],",
-        "  formato: 'presencial ou on-line',",
-        '}',
-        '',
-        'await palestra.adaptar(publico)',
-        'return palestra.apresentar()',
-      ],
-      status_text: 'Palestra confirmada no evento',
-      status_time: 'próxima semana',
-    },
   ],
 }
 
-// Singleton: about
+// Fixo no site: textos do bloco Sobre
+// `paragraphs`: cada parágrafo é uma lista de trechos; `strong: true` exibe o trecho em negrito.
+// O primeiro parágrafo é exibido em destaque (lead) e `tagline` fecha o bloco como slogan.
 export const about = {
   title_lines: ['Sobre a', 'Delta.io'],
-  lead: 'A Delta.io é uma empresa e iniciativa de tecnologia que desenvolve sistemas, cria soluções tecnológicas e realiza palestras sobre tecnologia.',
-  text: '[Conte aqui como a Delta.io começou, quem está à frente e o que move o trabalho da equipe.]',
+  paragraphs: [
+    [
+      { text: 'A ' },
+      { text: 'Delta.io', strong: true },
+      {
+        text: ' é uma empresa de tecnologia dedicada ao desenvolvimento de sistemas e à criação de soluções tecnológicas que ajudam empresas e pessoas a transformar ideias em resultados.',
+      },
+    ],
+    [
+      { text: 'A Delta.io nasceu com o propósito de ' },
+      { text: 'levar soluções inovadoras aos clientes e parceiros', strong: true },
+      {
+        text: ', unindo tecnologia, estratégia e, principalmente, um atendimento próximo e humanizado. Acreditamos que cada projeto possui necessidades únicas e, por isso, buscamos compreender cada desafio para desenvolver soluções personalizadas, eficientes e que realmente façam a diferença.',
+      },
+    ],
+  ],
+  tagline: 'Tecnologia, inovação e pessoas no centro de cada solução.',
 }
 
-// Coleção: services (itens da seção "Sobre")
+// Fixo no site: cards do bloco Sobre
 export const services = [
   {
     id: 1,
@@ -129,23 +127,18 @@ export const services = [
     title: 'Soluções tecnológicas',
     description: 'Automação, integrações e ferramentas para problemas reais.',
   },
-  {
-    id: 3,
-    icon: 'mdi-presentation',
-    title: 'Palestras sobre tecnologia',
-    description: 'IA, inovação e transformação digital para eventos, escolas e empresas.',
-  },
 ]
 
-// Singleton: blog_section
+// Fixo no site (não editável no Directus): título, subtítulo e link do bloco Blog e de /blog
 export const blogSection = {
   title: 'Blog',
   subtitle:
     'Artigos sobre desenvolvimento, automação, inteligência artificial e tecnologia no setor público.',
-  link: { label: 'Ver todos os artigos', href: '#blog' },
+  link: { label: 'Ver todos os artigos', href: '/blog' },
 }
 
-// Coleção: blog_posts
+// Directus: Blog (posts)
+// `slug` define o endereço do artigo (/blog/<slug>); mantenha-o estável depois de publicado.
 // `illustration`: network | layers | flow | shield | building | terminal
 export const blogPosts = [
   {
@@ -156,8 +149,6 @@ export const blogPosts = [
     title: 'IA no dia a dia: por onde começar sem complicar',
     excerpt:
       'Um roteiro simples para identificar as tarefas que a inteligência artificial pode acelerar no seu negócio.',
-    read_time: '6 min de leitura',
-    url: '#blog',
   },
   {
     id: 2,
@@ -167,8 +158,6 @@ export const blogPosts = [
     title: 'Como escolher a tecnologia certa para o seu sistema',
     excerpt:
       'O que considerar antes de decidir: equipe, prazo, manutenção e custo ao longo do tempo.',
-    read_time: '7 min de leitura',
-    url: '#blog',
   },
   {
     id: 3,
@@ -178,8 +167,6 @@ export const blogPosts = [
     title: 'Cinco tarefas da sua rotina que não precisam ser manuais',
     excerpt:
       'Planilhas, relatórios e conferências repetitivas: veja onde a automação traz ganho rápido.',
-    read_time: '5 min de leitura',
-    url: '#blog',
   },
   {
     id: 4,
@@ -189,8 +176,6 @@ export const blogPosts = [
     title: 'Segurança em sistemas web: o básico que não pode faltar',
     excerpt:
       'Autenticação, backups e atualizações para proteger os dados e as pessoas que usam o sistema.',
-    read_time: '6 min de leitura',
-    url: '#blog',
   },
   {
     id: 5,
@@ -200,40 +185,20 @@ export const blogPosts = [
     title: 'Tecnologia na gestão pública: transparência que funciona',
     excerpt:
       'Como sistemas bem pensados aproximam o poder público do cidadão e simplificam processos.',
-    read_time: '8 min de leitura',
-    url: '#blog',
-  },
-  {
-    id: 6,
-    slug: 'como-explicar-tecnologia',
-    illustration: 'terminal',
-    category: 'Palestras',
-    title: 'Como explicar tecnologia para quem não é da área',
-    excerpt:
-      'O que aprendemos sobre tornar temas técnicos claros, práticos e interessantes para qualquer público.',
-    read_time: '4 min de leitura',
-    url: '#blog',
   },
 ]
 
-// Singleton: clients_section
+// Fixo no site: título e subtítulo de "Clientes e feedbacks"
 export const clientsSection = {
   title: 'Clientes e feedbacks',
-  subtitle: 'Empresas, instituições e eventos que já trabalharam com a Delta.io.',
-  logo_placeholder: 'Logo do cliente',
+  subtitle: 'Empresas e instituições que já trabalharam com a Delta.io.',
 }
 
-// Coleção: clients (`logo`: URL da imagem; null mostra o placeholder)
-export const clients = [
-  { id: 1, name: '[Cliente 1]', logo: null, url: null },
-  { id: 2, name: '[Cliente 2]', logo: null, url: null },
-  { id: 3, name: '[Cliente 3]', logo: null, url: null },
-  { id: 4, name: '[Cliente 4]', logo: null, url: null },
-  { id: 5, name: '[Cliente 5]', logo: null, url: null },
-  { id: 6, name: '[Cliente 6]', logo: null, url: null },
-]
+// Directus: Clientes e feedbacks > Clientes. Sem logos estáticos: os logos só aparecem
+// quando cadastrados no Directus; sem nenhum, o bloco de logos não é exibido.
+export const clients = []
 
-// Coleção: testimonials (`featured: true` = cartão grande à esquerda)
+// Directus: Clientes e feedbacks > Depoimentos (`featured: true` = primeiro do carrossel)
 export const testimonials = [
   {
     id: 1,
@@ -252,36 +217,40 @@ export const testimonials = [
     author_role: '[Cargo, empresa]',
     avatar: null,
   },
-  {
-    id: 3,
-    featured: false,
-    quote: '[Depoimento curto de quem organizou ou assistiu a uma palestra.]',
-    author_name: '[Nome do cliente]',
-    author_role: '[Cargo, evento ou instituição]',
-    avatar: null,
-  },
 ]
 
-// Singleton: projects_section
+// Fixo no site: mascote (vídeo da Cajuína ao lado dos depoimentos; arquivos em
+// src/assets/cajuina).
+export const mascot = {
+  label: 'Cajuína · mascote da Delta.io',
+  alt: 'Cajuína, a mascote da Delta.io, acenando',
+}
+
+// Fixo no site: títulos e textos dos links do bloco Projetos e de /projetos
 export const projectsSection = {
   title: 'Projetos',
-  subtitle: 'Trabalhos entregues pela Delta.io em sistemas, automação e palestras.',
-  link: { label: 'Ver todos os projetos', href: '#projetos' },
+  subtitle: 'Trabalhos entregues pela Delta.io em sistemas e automação.',
+  link: { label: 'Ver todos os projetos', href: '/projetos' },
   project_link_label: 'Ver projeto',
 }
 
-// Coleção: projects
-// `type` define a ilustração: dashboard | pipeline | talk. `mock` guarda os textos dela.
+// Directus: Projetos
+// `slug` define o endereço do projeto (/projetos/<slug>); mantenha-o estável depois de publicado.
+// `type` define a ilustração: dashboard | pipeline. `mock` guarda os textos dela.
+// `dor_cliente`, `proposta` e `solucao_entregue` formam o detalhamento da página do projeto.
 export const projects = [
   {
     id: 1,
+    slug: 'sistema-web',
     type: 'dashboard',
     category: 'Sistema web',
     title: '[Nome do sistema]',
     meta: 'Cliente: [nome do cliente]',
     description: '[Duas frases sobre o problema do cliente e o sistema que foi entregue.]',
     highlights: ['Painel administrativo', 'Área do usuário', 'Integração com sistemas existentes'],
-    url: '#projetos',
+    dor_cliente: '[Dor do cliente a confirmar]',
+    proposta: '[Nossa proposta a confirmar]',
+    solucao_entregue: '[Solução entregue a confirmar]',
     mock: {
       address: '[endereço do sistema]',
       bars: [28, 40, 34, 52, 46, 60, 56, 70, 66, 82],
@@ -289,6 +258,7 @@ export const projects = [
   },
   {
     id: 2,
+    slug: 'automacao',
     type: 'pipeline',
     category: 'Automação',
     title: '[Nome da solução]',
@@ -300,7 +270,9 @@ export const projects = [
       'Validação e correção de registros',
       'Relatórios enviados por e-mail',
     ],
-    url: '#projetos',
+    dor_cliente: '[Dor do cliente a confirmar]',
+    proposta: '[Nossa proposta a confirmar]',
+    solucao_entregue: '[Solução entregue a confirmar]',
     mock: {
       steps: [
         { icon: 'mdi-file-document-outline', label: 'Coleta' },
@@ -315,33 +287,15 @@ export const projects = [
       ],
     },
   },
-  {
-    id: 3,
-    type: 'talk',
-    category: 'Palestra',
-    title: '[Título da palestra]',
-    meta: 'Evento: [nome do evento, cidade]',
-    description: '[Resuma o tema, o público e o principal aprendizado compartilhado.]',
-    highlights: [
-      'Conteúdo adaptado ao público',
-      'Demonstrações práticas',
-      'Material de apoio para os participantes',
-    ],
-    url: '#projetos',
-    mock: {
-      slides: 17,
-      active_slide: 4,
-    },
-  },
 ]
 
-// Singleton: follow_section
+// Fixo no site: faixa "Acompanhe a Delta.io"
 export const followSection = {
   title: 'Acompanhe a Delta.io',
   text: 'Novidades, bastidores de projetos e conteúdo sobre tecnologia.',
 }
 
-// Coleção: social_links (substitua os `url` pelos perfis reais)
+// Directus: Sobre a Delta.io > Contato > Redes sociais
 export const socialLinks = [
   { id: 1, label: 'LinkedIn', icon: 'mdi-briefcase-outline', url: '#' },
   { id: 2, label: 'Instagram', icon: 'mdi-camera-outline', url: '#' },
@@ -349,15 +303,14 @@ export const socialLinks = [
   { id: 4, label: 'GitHub', icon: 'mdi-source-branch', url: '#' },
 ]
 
-// Singleton: contact
+// Fixo no site: bloco Contato (o botão usa o e-mail de Sobre a Delta.io, se houver)
 export const contact = {
   title_lines: ['Conte o que você', 'precisa'],
-  text: 'Fale sobre um sistema, uma automação ou o convite para uma palestra. Respondemos com os próximos passos.',
+  text: 'Fale sobre um sistema ou uma automação. Respondemos com os próximos passos.',
   primary_button: { label: 'Falar sobre um projeto', href: '#' },
-  secondary_button: { label: 'Convidar para uma palestra', href: '#' },
 }
 
-// Coleção: contact_channels (substitua os placeholders pelos contatos reais)
+// Directus: Sobre a Delta.io > Contato (e-mail, WhatsApp, endereço; Instagram vem das redes)
 export const contactChannels = [
   { id: 1, icon: 'mdi-email-outline', label: 'E-mail', value: '[contato@seudominio.com.br]', url: '#' },
   { id: 2, icon: 'mdi-message-outline', label: 'WhatsApp', value: '[(00) 00000-0000]', url: '#' },

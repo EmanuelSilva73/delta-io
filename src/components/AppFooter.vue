@@ -1,16 +1,21 @@
 <script setup>
 import AppLogo from './AppLogo.vue'
 import { navLinks, site } from '../data/site'
+import { useSectionHref } from '../composables/useSectionHref'
+
+const sectionHref = useSectionHref()
 </script>
 
 <template>
   <footer class="footer">
     <div class="container">
       <div class="footer-inner">
-        <AppLogo :size="28" />
+        <AppLogo :size="28" alternate />
 
         <nav class="footer-links" aria-label="Rodapé">
-          <a v-for="link in navLinks" :key="link.id" :href="link.href">{{ link.label }}</a>
+          <a v-for="link in navLinks" :key="link.id" :href="sectionHref(link.href)">{{
+            link.label
+          }}</a>
         </nav>
 
         <p class="footer-copy">{{ site.copyright }}</p>

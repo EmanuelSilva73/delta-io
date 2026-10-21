@@ -1,5 +1,98 @@
 <script setup>
-import { projects, projectsSection } from '../data/site'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
+import ProjectVisual from './projects/ProjectVisual.vue'
+import { projectsSection } from '../data/site'
+import { useProjetos } from '../composables/useCmsContent'
+
+// Tempo de cada projeto no carrossel (a barra abaixo enche nesse intervalo).
+const DURATION = 7000
+const SWIPE_MIN = 50
+
+const { data: items, loading } = useProjetos()
+
+// Projetos do CMS com slug abrem /projetos/:slug; sem slug, usam o link externo.
+function projectLink(project) {
+  if (project.internal) return { to: project.url }
+  if (/^https?:\/\//.test(project.url)) {
+    return { href: project.url, target: '_blank', rel: 'noopener noreferrer' }
+  }
+  return { href: project.url }
+}
+
+const active = ref(0)
+const cycle = ref(0)
+const userPaused = ref(false)
+const hovered = ref(false)
+const focused = ref(false)
+const reduceMotion = ref(false)
+
+const total = computed(() => items.value.length)
+const hasSlider = computed(() => total.value > 1)
+const paused = computed(() => userPaused.value || hovered.value || focused.value)
+// Com "reduzir movimento" ativo, não há troca automática (a barra fica estática).
+const autoplay = computed(() => hasSlider.value && !reduceMotion.value)
+
+function goTo(index) {
+  if (!total.value) return
+  active.value = (index + total.value) % total.value
+  cycle.value++
+}
+
+const next = () => goTo(active.value + 1)
+const prev = () => goTo(active.value - 1)
+
+const segmentName = (project, index) =>
+  project.category || project.client_name || `Projeto ${String(index + 1).padStart(2, '0')}`
+
+// O conteúdo do CMS substitui o estático depois de carregar: recomeça do primeiro.
+watch(items, () => {
+  active.value = 0
+  cycle.value++
+})
+
+// Pausa só com foco via teclado (clicar numa seta não deve travar o carrossel).
+function onFocusIn(event) {
+  focused.value = event.target.matches?.(':focus-visible') ?? false
+}
+
+function onFocusOut(event) {
+  if (!event.currentTarget.contains(event.relatedTarget)) focused.value = false
+}
+
+// Deslizar para os lados no celular troca de projeto.
+let touchStart = null
+
+function onTouchStart(event) {
+  const touch = event.touches[0]
+  touchStart = { x: touch.clientX, y: touch.clientY }
+}
+
+function onTouchEnd(event) {
+  if (!touchStart || !hasSlider.value) return
+  const touch = event.changedTouches[0]
+  const dx = touch.clientX - touchStart.x
+  const dy = touch.clientY - touchStart.y
+  touchStart = null
+  if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy)) return
+  if (dx < 0) next()
+  else prev()
+}
+
+let motionQuery = null
+const updateMotion = () => {
+  reduceMotion.value = motionQuery.matches
+}
+
+onMounted(() => {
+  motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+  updateMotion()
+  motionQuery.addEventListener('change', updateMotion)
+})
+
+onBeforeUnmount(() => {
+  motionQuery?.removeEventListener('change', updateMotion)
+})
 </script>
 
 <template>
@@ -10,116 +103,116 @@ import { projects, projectsSection } from '../data/site'
           <h2 class="section-title">{{ projectsSection.title }}<span class="cursor">_</span></h2>
           <p class="section-subtitle">{{ projectsSection.subtitle }}</p>
         </div>
-        <a :href="projectsSection.link.href" class="text-link">{{ projectsSection.link.label }}</a>
+        <RouterLink :to="projectsSection.link.href" class="text-link">
+          {{ projectsSection.link.label }}
+        </RouterLink>
       </div>
 
-      <article
-        v-for="(project, index) in projects"
-        :key="project.id"
-        class="project"
-        :class="{ 'project--reverse': index % 2 === 1 }"
+      <div
+        class="projects-slider"
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Projetos em destaque"
+        @mouseenter="hovered = true"
+        @mouseleave="hovered = false"
+        @focusin="onFocusIn"
+        @focusout="onFocusOut"
+        @touchstart.passive="onTouchStart"
+        @touchend="onTouchEnd"
       >
-        <div class="project-visual" aria-hidden="true">
-          <!-- Mock: painel administrativo -->
-          <div v-if="project.type === 'dashboard'" class="mock-window">
-            <div class="mock-topbar">
-              <span class="mock-url mono">
-                <v-icon icon="mdi-lock-outline" size="12" />
-                {{ project.mock.address }}
-              </span>
-            </div>
-            <div class="mock-dashboard">
-              <aside class="mock-sidebar">
-                <span class="mock-square" />
-                <span class="mock-line mock-line--cyan" />
-                <span class="mock-line" />
-                <span class="mock-line" />
-                <span class="mock-line mock-line--short" />
-                <span class="mock-line" />
-              </aside>
-              <div class="mock-main">
-                <div class="mock-stats">
-                  <div v-for="n in 3" :key="n" class="mock-stat">
-                    <span class="mock-line mock-line--tiny" />
-                    <span class="mock-value" :class="{ 'mock-value--cyan': n === 1 }" />
-                  </div>
-                </div>
-                <div class="mock-chart">
-                  <span
-                    v-for="(h, i) in project.mock.bars"
-                    :key="i"
-                    class="mock-bar"
-                    :class="{ 'mock-bar--cyan': i === project.mock.bars.length - 1 }"
-                    :style="{ height: `${h}px` }"
-                  />
-                </div>
-                <span class="mock-line mock-line--full" />
-                <span class="mock-line mock-line--full mock-line--90" />
-                <span class="mock-line mock-line--full mock-line--95" />
-              </div>
-            </div>
-          </div>
+        <div class="slides cms-content" :class="{ 'cms-content--loading': loading }">
+          <article
+            v-for="(project, index) in items"
+            :key="project.id"
+            class="project slide"
+            :class="{ 'slide--active': index === active }"
+            role="group"
+            aria-roledescription="slide"
+            :aria-label="`${index + 1} de ${total}`"
+            :aria-hidden="index !== active"
+            :inert="index !== active"
+          >
+            <ProjectVisual :project="project" />
 
-          <!-- Mock: pipeline de automação -->
-          <div v-else-if="project.type === 'pipeline'" class="mock-pipeline">
-            <div class="pipeline-steps">
-              <template v-for="(step, i) in project.mock.steps" :key="step.label">
-                <span class="pipeline-step" :class="{ 'pipeline-step--active': step.active }">
-                  <v-icon :icon="step.icon" size="16" />
-                  {{ step.label }}
-                </span>
-                <v-icon
-                  v-if="i < project.mock.steps.length - 1"
-                  icon="mdi-arrow-right"
-                  size="14"
-                  class="pipeline-arrow"
+            <div class="project-info">
+              <p v-if="project.category" class="project-category">{{ project.category }}</p>
+              <h3 class="project-title">{{ project.title }}</h3>
+              <p v-if="project.meta" class="project-meta">{{ project.meta }}</p>
+              <p v-if="project.description" class="project-text">{{ project.description }}</p>
+              <ul v-if="project.highlights?.length" class="check-list">
+                <li v-for="item in project.highlights" :key="item">
+                  <v-icon icon="mdi-check" size="16" />
+                  {{ item }}
+                </li>
+              </ul>
+              <component
+                :is="project.internal ? RouterLink : 'a'"
+                v-if="project.url"
+                v-bind="projectLink(project)"
+                class="text-link project-link"
+              >
+                {{ projectsSection.project_link_label }}
+              </component>
+            </div>
+          </article>
+        </div>
+
+        <div v-if="hasSlider" class="slider-nav">
+          <div class="segments" role="tablist" aria-label="Escolher projeto">
+            <button
+              v-for="(project, index) in items"
+              :key="project.id"
+              type="button"
+              role="tab"
+              class="segment"
+              :class="{ 'segment--active': index === active, 'segment--done': index < active }"
+              :aria-selected="index === active"
+              :aria-label="`Projeto ${index + 1} de ${total}: ${project.title}`"
+              @click="goTo(index)"
+            >
+              <span class="segment-track">
+                <span
+                  v-if="index === active"
+                  :key="cycle"
+                  class="segment-progress"
+                  :class="{ 'segment-progress--static': !autoplay }"
+                  :style="
+                    autoplay
+                      ? {
+                          animationDuration: `${DURATION}ms`,
+                          animationPlayState: paused ? 'paused' : 'running',
+                        }
+                      : null
+                  "
+                  @animationend="next"
                 />
-              </template>
-            </div>
-            <div class="pipeline-log mono">
-              <p v-for="line in project.mock.log" :key="line.time">
-                <v-icon icon="mdi-check" size="14" class="log-check" />
-                <span class="log-time">{{ line.time }}</span>
-                <span :class="{ 'log-highlight': line.highlight }">{{ line.text }}</span>
-              </p>
-            </div>
+              </span>
+              <span class="segment-name mono">
+                {{ String(index + 1).padStart(2, '0') }} · {{ segmentName(project, index) }}
+              </span>
+              <span class="segment-title">{{ project.title }}</span>
+            </button>
           </div>
 
-          <!-- Mock: slide de palestra -->
-          <div v-else class="mock-talk">
-            <div class="talk-slide">
-              <span class="talk-icon mono">&gt;_</span>
-              <div class="talk-lines">
-                <span class="talk-line talk-line--long" />
-                <span class="talk-line talk-line--mid" />
-                <span class="talk-line talk-line--cyan" />
-              </div>
-            </div>
-            <div class="talk-dots">
-              <span
-                v-for="dot in project.mock.slides"
-                :key="dot"
-                class="talk-dot"
-                :class="{ 'talk-dot--active': dot - 1 === project.mock.active_slide }"
-              />
-            </div>
+          <div class="slider-controls">
+            <button type="button" class="control" aria-label="Projeto anterior" @click="prev">
+              <v-icon icon="mdi-chevron-left" size="20" />
+            </button>
+            <button
+              v-if="autoplay"
+              type="button"
+              class="control"
+              :aria-label="userPaused ? 'Continuar' : 'Pausar'"
+              @click="userPaused = !userPaused"
+            >
+              <v-icon :icon="userPaused ? 'mdi-play' : 'mdi-pause'" size="18" />
+            </button>
+            <button type="button" class="control" aria-label="Próximo projeto" @click="next">
+              <v-icon icon="mdi-chevron-right" size="20" />
+            </button>
           </div>
         </div>
-
-        <div class="project-info">
-          <p class="project-category">{{ project.category }}</p>
-          <h3 class="project-title">{{ project.title }}</h3>
-          <p class="project-meta">{{ project.meta }}</p>
-          <p class="project-text">{{ project.description }}</p>
-          <ul class="check-list">
-            <li v-for="item in project.highlights" :key="item">
-              <v-icon icon="mdi-check" size="16" />
-              {{ item }}
-            </li>
-          </ul>
-          <a :href="project.url" class="text-link project-link">{{ projectsSection.project_link_label }}</a>
-        </div>
-      </article>
+      </div>
     </div>
   </section>
 </template>
@@ -135,24 +228,6 @@ import { projects, projectsSection } from '../data/site'
   grid-template-columns: 11fr 9fr;
   align-items: center;
   gap: 64px;
-}
-
-.project + .project {
-  margin-top: 96px;
-}
-
-.project--reverse {
-  grid-template-columns: 9fr 11fr;
-}
-
-.project--reverse .project-visual {
-  order: 2;
-}
-
-.project-visual {
-  padding: 36px;
-  border-radius: 24px;
-  background: #000000;
 }
 
 .project-category {
@@ -186,316 +261,185 @@ import { projects, projectsSection } from '../data/site'
   margin-top: 24px;
 }
 
-/* ---------- Mock do painel ---------- */
-.mock-window {
-  border: 1px solid var(--delta-border);
-  border-radius: 10px;
-  background: var(--delta-card);
-  overflow: hidden;
-}
-
-.mock-topbar {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--delta-border);
-}
-
-.mock-url {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 4px;
-  background: #000000;
-  color: #8d959a;
-  font-size: 0.72rem;
-}
-
-.mock-dashboard {
+/* Carrossel: os projetos ficam empilhados na mesma célula (altura estável) */
+.slides {
   display: grid;
-  grid-template-columns: 1fr 3.3fr;
 }
 
-.mock-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px 14px;
-  border-right: 1px solid var(--delta-border);
+.slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(24px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease,
+    visibility 0s linear 0.45s;
 }
 
-.mock-square {
-  width: 22px;
-  height: 22px;
-  margin-bottom: 10px;
-  border-radius: 4px;
-  background: var(--delta-cyan);
+.slide--active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
 }
 
-.mock-line {
-  display: block;
-  height: 6px;
-  width: 70%;
-  border-radius: 3px;
-  background: #2a3034;
-}
-
-.mock-line--cyan {
-  width: 90%;
-  background: var(--delta-cyan);
-}
-
-.mock-line--short {
-  width: 55%;
-}
-
-.mock-line--tiny {
-  width: 45%;
-  height: 4px;
-}
-
-.mock-line--full {
-  width: 100%;
-  margin-top: 10px;
-  height: 5px;
-}
-
-.mock-line--90 {
-  width: 90%;
-}
-
-.mock-line--95 {
-  width: 96%;
-}
-
-.mock-main {
-  padding: 14px;
-}
-
-.mock-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.mock-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid var(--delta-border);
-  border-radius: 6px;
-  background: #000000;
-}
-
-.mock-value {
-  display: block;
-  height: 9px;
-  width: 80%;
-  border-radius: 2px;
-  background: #e6eaed;
-}
-
-.mock-value--cyan {
-  background: var(--delta-cyan);
-}
-
-.mock-chart {
+.slider-nav {
   display: flex;
   align-items: flex-end;
-  gap: 7px;
-  height: 104px;
-  margin: 10px 0 8px;
-  padding: 12px;
-  border: 1px solid var(--delta-border);
-  border-radius: 6px;
-  background: #000000;
+  gap: 24px;
+  margin-top: 64px;
 }
 
-.mock-bar {
+.segments {
+  display: grid;
   flex: 1;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 24px;
+}
+
+.segment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.segment-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  margin-bottom: 16px;
+  overflow: hidden;
   border-radius: 2px;
-  background: #2a3034;
+  background: var(--delta-border-light);
 }
 
-.mock-bar--cyan {
+.segment--done .segment-track {
+  background: #9fdcea;
+}
+
+.segment-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
   background: var(--delta-cyan);
+  animation-name: segment-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
 
-/* ---------- Mock do pipeline ---------- */
-.pipeline-steps {
+.segment-progress--static {
+  width: 100%;
+  animation: none;
+}
+
+@keyframes segment-fill {
+  to {
+    width: 100%;
+  }
+}
+
+.segment-name {
+  color: #7a8287;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.segment-title {
+  max-width: 100%;
+  margin-top: 4px;
+  overflow: hidden;
+  color: #9aa1a6;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
+}
+
+.segment--active .segment-name,
+.segment:hover .segment-name {
+  color: var(--delta-text);
+}
+
+.segment--active .segment-title {
+  color: var(--delta-text-muted);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--delta-cyan);
+  outline-offset: 6px;
+}
+
+.slider-controls {
   display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.pipeline-step {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
   gap: 8px;
-  padding: 12px 14px;
-  border: 1px solid var(--delta-border);
-  border-radius: 6px;
-  background: var(--delta-card);
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 600;
 }
 
-.pipeline-step .v-icon {
-  color: var(--delta-cyan);
-}
-
-.pipeline-step--active {
-  border-color: var(--delta-cyan);
-  box-shadow: 0 0 0 1px rgba(1, 185, 224, 0.25), 0 0 24px rgba(1, 185, 224, 0.12);
-}
-
-.pipeline-arrow {
-  color: #5d656a;
-}
-
-.pipeline-log {
-  margin-top: 18px;
-  padding: 14px 18px;
-  border: 1px solid var(--delta-border);
-  border-radius: 6px;
-  background: var(--delta-card);
-  font-size: 0.82rem;
-}
-
-.pipeline-log p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 6px 0;
-  color: #b9c0c4;
-}
-
-.log-check {
-  color: var(--delta-cyan);
-}
-
-.log-time {
-  color: #6f777c;
-}
-
-.log-highlight {
-  color: #ffffff;
-}
-
-/* ---------- Mock da palestra ---------- */
-.talk-slide {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 16 / 9;
-  padding: 24px;
-  border: 1px solid var(--delta-border);
-  border-radius: 10px;
-  background: var(--delta-card);
-}
-
-.talk-icon {
+.control {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid #2c3337;
-  border-radius: 4px;
-  background: #000000;
-  color: var(--delta-cyan);
-  font-weight: 500;
+  width: 44px;
+  height: 44px;
+  color: var(--delta-text);
+  background: #ffffff;
+  border: 1px solid #cfd8dc;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
-.talk-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.talk-line {
-  display: block;
-  height: 10px;
-  border-radius: 3px;
-  background: #e6eaed;
-}
-
-.talk-line--long {
-  width: 63%;
-}
-
-.talk-line--mid {
-  width: 43%;
-}
-
-.talk-line--cyan {
-  width: 30%;
-  height: 6px;
-  background: var(--delta-cyan);
-}
-
-.talk-dots {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 9px;
-  max-width: 200px;
-  margin: 20px auto 0;
-}
-
-.talk-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #2a3034;
-}
-
-.talk-dot--active {
-  background: var(--delta-cyan);
+.control:hover,
+.control:focus-visible {
+  border-color: var(--delta-teal);
+  color: var(--delta-teal);
 }
 
 @media (max-width: 960px) {
-  .project,
-  .project--reverse {
+  .project {
     grid-template-columns: 1fr;
     gap: 36px;
   }
 
-  .project--reverse .project-visual {
-    order: 0;
+  .slider-nav {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 48px;
   }
 
-  .project + .project {
-    margin-top: 72px;
+  .slider-controls {
+    justify-content: flex-end;
   }
 }
 
 @media (max-width: 600px) {
-  .project-visual {
-    padding: 18px;
-    border-radius: 18px;
+  .segments {
+    gap: 12px;
   }
 
-  .pipeline-steps {
-    gap: 6px;
-  }
-
-  .pipeline-step {
-    padding: 10px 8px;
-    font-size: 0.75rem;
-    gap: 4px;
-  }
-
-  .pipeline-step .v-icon {
+  .segment-title {
     display: none;
   }
 
-  .pipeline-log {
-    font-size: 0.72rem;
-    padding: 10px 12px;
+  .segment-name {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transform: none;
+    transition: none;
   }
 }
 </style>

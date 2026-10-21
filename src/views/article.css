@@ -1,0 +1,111 @@
+/* Estilos compartilhados das páginas de artigo (/blog/:slug) e projeto (/projetos/:slug) */
+.article-page {
+  min-height: calc(100vh - var(--navbar-height));
+  padding-top: 64px;
+  background: #ffffff;
+  color: var(--delta-text);
+}
+
+.article-container {
+  max-width: calc(780px + 48px);
+}
+
+.back-link {
+  margin-bottom: 40px;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.article-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--delta-light-bg);
+  color: var(--delta-teal);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.article-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.article-meta {
+  margin: 16px 0 0;
+  color: #7a8287;
+  font-size: 0.95rem;
+}
+
+.article-lead {
+  margin: 24px 0 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.article-lead + .article-tags,
+.article-meta + .article-tags {
+  margin: 24px 0 0;
+}
+
+.article-cover {
+  display: block;
+  width: 100%;
+  margin: 40px 0;
+  border-radius: 18px;
+}
+
+.article-lead + :deep(.rich-content),
+.article-meta + :deep(.rich-content),
+.article-title + :deep(.rich-content) {
+  margin-top: 40px;
+}
+
+.article-external {
+  margin-top: 32px;
+}
+
+.article-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 6px;
+  background: var(--delta-light-bg);
+}
+
+.skeleton--title {
+  width: 80%;
+  height: 44px;
+  margin-bottom: 8px;
+}
+
+.skeleton--meta {
+  width: 30%;
+  margin-bottom: 24px;
+}
+
+.skeleton--line:last-child {
+  width: 60%;
+}
+
+@media (max-width: 600px) {
+  .article-page {
+    padding-top: 40px;
+  }
+
+  .back-link {
+    margin-bottom: 28px;
+  }
+}

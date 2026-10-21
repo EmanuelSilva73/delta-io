@@ -1,28 +1,25 @@
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import AppNavbar from './components/AppNavbar.vue'
-import HeroSection from './components/HeroSection.vue'
-import AboutSection from './components/AboutSection.vue'
-import BlogSection from './components/BlogSection.vue'
-import ClientsSection from './components/ClientsSection.vue'
-import ProjectsSection from './components/ProjectsSection.vue'
-import FollowSection from './components/FollowSection.vue'
-import ContactSection from './components/ContactSection.vue'
 import AppFooter from './components/AppFooter.vue'
+
+// O painel (/deltaio) tem layout próprio, sem o menu e o rodapé do site.
+const route = useRoute()
+const isAdmin = computed(() => route.meta.admin === true)
 </script>
 
 <template>
   <v-app>
-    <AppNavbar />
+    <router-view v-if="isAdmin" />
 
-    <v-main>
-      <HeroSection />
-      <AboutSection />
-      <BlogSection />
-      <ClientsSection />
-      <ProjectsSection />
-      <FollowSection />
-      <ContactSection />
-      <AppFooter />
-    </v-main>
+    <template v-else>
+      <AppNavbar />
+
+      <v-main>
+        <router-view />
+        <AppFooter />
+      </v-main>
+    </template>
   </v-app>
 </template>

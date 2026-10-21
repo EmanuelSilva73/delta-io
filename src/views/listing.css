@@ -1,0 +1,131 @@
+/* Páginas de listagem (/blog e /projetos): cabeçalho escuro, filtros e grade */
+.list-page {
+  min-height: calc(100vh - var(--navbar-height));
+  background: var(--delta-light-bg);
+  color: var(--delta-text);
+}
+
+.page-header {
+  padding: 72px 0 80px;
+  color: #ffffff;
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: #8d959a;
+  font-size: 0.88rem;
+}
+
+.breadcrumb a {
+  color: #c3c9cd;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--delta-cyan);
+}
+
+.breadcrumb-sep {
+  color: #4f565b;
+}
+
+.breadcrumb [aria-current='page'] {
+  color: var(--delta-cyan);
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.page-subtitle {
+  margin: 24px 0 0;
+  max-width: 640px;
+  color: #c3c9cd;
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.list-body {
+  padding: 64px 0 112px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+
+.chip {
+  padding: 9px 18px;
+  border: 1px solid #cfd8dc;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--delta-text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--delta-teal);
+  color: var(--delta-teal);
+}
+
+.chip--active,
+.chip--active:hover {
+  border-color: #000000;
+  background: #000000;
+  color: #ffffff;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--delta-cyan);
+  outline-offset: 2px;
+}
+
+.empty {
+  margin: 0;
+  color: var(--delta-text-muted);
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    padding: 48px 0 56px;
+  }
+
+  .page-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .list-body {
+    padding: 40px 0 80px;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    margin: 0 -24px 36px;
+    padding: 0 24px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chip {
+    flex: 0 0 auto;
+  }
+}

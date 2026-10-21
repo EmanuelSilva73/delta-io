@@ -113,7 +113,12 @@ const prev = () => goTo(active.value - 1)
       </Transition>
 
       <div class="hero-tabs">
-        <div class="tabs" role="tablist" :aria-label="hero.tabs_label">
+        <div
+          class="tabs"
+          role="tablist"
+          :aria-label="hero.tabs_label"
+          :style="{ '--tab-count': slides.length }"
+        >
           <button
             v-for="(item, i) in slides"
             :key="item.id"
@@ -290,7 +295,7 @@ const prev = () => goTo(active.value - 1)
 .tabs {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--tab-count, 1), minmax(0, 1fr));
   gap: 24px;
 }
 

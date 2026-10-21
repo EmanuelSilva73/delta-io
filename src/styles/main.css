@@ -216,3 +216,13 @@ section[id] {
     animation: none;
   }
 }
+
+/* Conteúdo vindo do Directus: enquanto carrega, o conteúdo estático fica invisível
+   (reservando o espaço) e aparece suavemente quando os dados chegam. */
+.cms-content {
+  transition: opacity 0.3s ease;
+}
+
+.cms-content--loading {
+  opacity: 0;
+}

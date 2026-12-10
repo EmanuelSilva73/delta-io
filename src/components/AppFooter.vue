@@ -51,7 +51,7 @@ function scrollTop() {
           <h2 class="footer-title mono">{{ footer.solutions_title }}</h2>
           <ul>
             <li v-for="item in solutions" :key="item.id">
-              <a :href="sectionHref('#solucoes')">{{ item.title }}</a>
+              <RouterLink :to="`/solucoes/${item.slug}`">{{ item.title }}</RouterLink>
             </li>
           </ul>
         </nav>

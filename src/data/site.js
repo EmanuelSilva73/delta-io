@@ -40,8 +40,8 @@ export const hero = {
       id: 1,
       tab_title: 'delta sites',
       tab_subtitle: 'Sites institucionais',
-      label: '> delta sites',
-      title: 'Sites institucionais para empresas e órgãos públicos',
+      label: '> sites institucionais',
+      title: 'Sites para empresas e órgãos públicos',
       text: 'Desenvolvemos sites institucionais para empresas e para instituições públicas, como prefeituras e câmaras municipais: modernos, acessíveis, seguros e fáceis de atualizar.',
       primary_button: { label: 'Solicitar orçamento', href: '#contato' },
       secondary_button: { label: 'Ver soluções', href: '#solucoes' },
@@ -65,11 +65,11 @@ export const hero = {
       id: 2,
       tab_title: 'delta transparência',
       tab_subtitle: 'Consultoria alinhada ao PNTP',
-      label: '> delta transparência',
+      label: '> transparência pública · PNTP',
       title: 'Transparência pública rumo ao Selo Diamante',
-      text: 'Consultoria de transparência para sites institucionais de prefeituras e câmaras: diagnóstico pelos critérios do PNTP, adequação do portal e acompanhamento até a avaliação, com o objetivo de alcançar a pontuação máxima.',
+      text: 'Consultoria para sites de prefeituras e câmaras: diagnóstico pelos critérios do PNTP, adequação do portal e acompanhamento até a avaliação, com foco na pontuação máxima.',
       primary_button: { label: 'Agendar diagnóstico', href: '#contato' },
-      secondary_button: { label: 'Como funciona', href: '#solucoes' },
+      secondary_button: { label: 'Como funciona', href: '/solucoes/consultoria-transparencia-pntp' },
       code_file: 'pntp.js',
       code_branch: 'transparencia',
       code_lines: [
@@ -148,69 +148,311 @@ export const mascot = {
   greeting: 'Oi! Eu sou a Cajuína.',
 }
 
-// Fixo no site: bloco Soluções (#solucoes)
-// `featured: true` destaca o cartão (fundo escuro). `badge` aparece no topo do cartão.
+// Fixo no site: bloco Soluções (#solucoes) e páginas /solucoes/<slug>
+// Cada solução tem um cartão na Home (título, resumo e `highlights`) e uma página de
+// detalhamento (`detail`). `featured: true` destaca o cartão (fundo escuro).
 export const solutionsSection = {
   title: 'Soluções',
   subtitle:
-    'Do site da sua empresa ao portal da transparência da sua prefeitura ou câmara: escolha por onde começar.',
+    'Do site da sua empresa ao portal da transparência da sua prefeitura ou câmara. Conheça cada solução em detalhe.',
+  card_link_label: 'Ver detalhes da solução',
+  contact_label: 'Falar com a Delta.io',
+  others_title: 'Outras soluções',
 }
 
 export const solutions = [
   {
     id: 1,
+    slug: 'sites-institucionais',
     icon: 'mdi-web',
-    tag: '01 · sites',
+    tag: 'Solução 01',
     title: 'Sites institucionais',
-    audience: 'Para empresas e instituições públicas',
+    audience: 'Empresas e instituições públicas',
     description:
       'Sites que apresentam a sua organização com clareza e credibilidade, prontos para celular, buscadores e atualização pela própria equipe.',
     highlights: [
       'Design alinhado à sua identidade visual',
-      'Acessibilidade (eMAG e WCAG)',
+      'Acessibilidade (eMAG e WCAG) e LGPD',
       'Painel para gerenciar páginas e notícias',
-      'SEO, desempenho e segurança',
-      'Adequação à LGPD',
     ],
-    cta: { label: 'Solicitar orçamento', href: '#contato' },
+    detail: {
+      seo_description:
+        'Sites institucionais para empresas, prefeituras e câmaras: acessíveis, seguros, rápidos e fáceis de atualizar.',
+      intro:
+        'Criamos o site da sua organização do zero ou modernizamos o que você já tem. Para empresas, um site que transmite credibilidade e gera contatos. Para prefeituras e câmaras, um portal que informa o cidadão, segue as normas de acessibilidade e conversa com o portal da transparência.',
+      audiences: [
+        'Empresas e escritórios',
+        'Prefeituras municipais',
+        'Câmaras municipais',
+        'Autarquias, consórcios e fundações',
+      ],
+      deliverables: [
+        {
+          icon: 'mdi-palette-outline',
+          title: 'Design sob medida',
+          text: 'Layout próprio, alinhado à identidade visual da organização e pensado primeiro para o celular.',
+        },
+        {
+          icon: 'mdi-wheelchair-accessibility',
+          title: 'Acessibilidade',
+          text: 'Estrutura que segue o eMAG e as diretrizes WCAG: contraste, navegação por teclado e textos alternativos.',
+        },
+        {
+          icon: 'mdi-pencil-box-outline',
+          title: 'Gestão de conteúdo',
+          text: 'Painel para a sua equipe publicar notícias, páginas, documentos e avisos sem depender de programador.',
+        },
+        {
+          icon: 'mdi-speedometer',
+          title: 'Desempenho e SEO',
+          text: 'Páginas leves, bem indexadas pelo Google e com métricas de acesso integradas.',
+        },
+        {
+          icon: 'mdi-shield-lock-outline',
+          title: 'Segurança e LGPD',
+          text: 'HTTPS, boas práticas de segurança, política de privacidade e consentimento de cookies.',
+        },
+        {
+          icon: 'mdi-link-variant',
+          title: 'Integrações',
+          text: 'Ligação com o portal da transparência, ouvidoria, e-SIC, redes sociais e sistemas que você já usa.',
+        },
+      ],
+      steps: [
+        {
+          title: 'Entendimento',
+          text: 'Conversamos com a sua equipe para entender o público, os serviços e o conteúdo que o site precisa ter.',
+        },
+        {
+          title: 'Estrutura e design',
+          text: 'Organizamos o mapa do site e apresentamos o layout para aprovação antes do desenvolvimento.',
+        },
+        {
+          title: 'Desenvolvimento',
+          text: 'Construímos o site, o painel de gestão e as integrações, com testes em vários dispositivos.',
+        },
+        {
+          title: 'Publicação e treinamento',
+          text: 'Colocamos o site no ar, migramos o conteúdo e treinamos quem vai atualizar o dia a dia.',
+        },
+        {
+          title: 'Acompanhamento',
+          text: 'Seguimos por perto com suporte, ajustes e evolução do site conforme a organização cresce.',
+        },
+      ],
+      faq: [
+        {
+          q: 'Vocês atendem órgãos públicos?',
+          a: 'Sim. Desenvolvemos sites para prefeituras, câmaras e outras instituições públicas, com atenção à acessibilidade, à LGPD e aos requisitos de transparência.',
+        },
+        {
+          q: 'A minha equipe consegue atualizar o site sozinha?',
+          a: 'Sim. Todo site vem com um painel de gestão simples e treinamento para a equipe responsável pelo conteúdo.',
+        },
+        {
+          q: 'Dá para aproveitar o conteúdo do site atual?',
+          a: 'Sim. Avaliamos o site existente e migramos as páginas, notícias e documentos que continuam úteis.',
+        },
+      ],
+      cta_title: 'Vamos tirar o seu novo site do papel?',
+      cta_label: 'Solicitar orçamento',
+    },
   },
   {
     id: 2,
+    slug: 'consultoria-transparencia-pntp',
     featured: true,
     icon: 'mdi-scale-balance',
-    tag: '02 · transparência',
+    tag: 'Solução 02',
     badge: 'Meta: Selo Diamante',
     title: 'Consultoria de transparência pública',
-    audience: 'Para prefeituras e câmaras municipais',
+    audience: 'Prefeituras e câmaras municipais',
     description:
       'Consultoria alinhada ao PNTP para que o site institucional e o portal da transparência atendam aos critérios avaliados pelos Tribunais de Contas.',
     highlights: [
       'Diagnóstico pela matriz do PNTP',
-      'Plano de adequação começando pelos critérios essenciais',
-      'Ajustes no site e no portal da transparência',
-      'Capacitação da equipe responsável',
+      'Plano de adequação e ajustes no portal',
       'Acompanhamento durante o ciclo de avaliação',
     ],
-    note: 'Selo Diamante: índice entre 95% e 100% com todos os critérios essenciais atendidos.',
-    cta: { label: 'Agendar diagnóstico', href: '#contato' },
+    detail: {
+      seo_description:
+        'Consultoria de transparência pública para prefeituras e câmaras, alinhada ao PNTP, com foco no Selo Diamante.',
+      intro:
+        'Ajudamos prefeituras e câmaras a cumprir os critérios do Programa Nacional de Transparência Pública (PNTP). Avaliamos o site institucional e o portal da transparência, corrigimos o que falta e acompanhamos a equipe até a avaliação, com o objetivo de alcançar o nível máximo de pontuação: o Selo Diamante.',
+      audiences: [
+        'Prefeituras municipais',
+        'Câmaras municipais',
+        'Controladorias e equipes de transparência',
+        'Gestores que querem subir de selo',
+      ],
+      program: {
+        title: 'Como funciona o PNTP',
+        text: 'O PNTP é coordenado pela Atricon com os Tribunais de Contas e avalia, todos os anos, a transparência ativa dos portais públicos a partir de uma matriz nacional de critérios. Os resultados são publicados no Radar Nacional da Transparência Pública, e os órgãos que atingem os índices exigidos recebem selos de qualidade.',
+        levels: [
+          { name: 'Diamante', range: '95% a 100%', top: true },
+          { name: 'Ouro', range: '85% a 94,9%' },
+          { name: 'Prata', range: '75% a 84,9%' },
+        ],
+        note: 'Para qualquer selo, o órgão precisa atender a 100% dos critérios essenciais. Por isso começamos sempre por eles.',
+      },
+      deliverables: [
+        {
+          icon: 'mdi-clipboard-search-outline',
+          title: 'Diagnóstico completo',
+          text: 'Verificação do site e do portal item por item, pela matriz do PNTP, com o índice estimado do órgão.',
+        },
+        {
+          icon: 'mdi-format-list-checks',
+          title: 'Plano de adequação',
+          text: 'Lista priorizada do que corrigir, começando pelos critérios essenciais, com responsáveis e prazos.',
+        },
+        {
+          icon: 'mdi-wrench-outline',
+          title: 'Ajustes no portal',
+          text: 'Correções no site institucional e no portal da transparência: menus, páginas, documentos e dados abertos.',
+        },
+        {
+          icon: 'mdi-school-outline',
+          title: 'Capacitação da equipe',
+          text: 'Treinamento para quem publica as informações manter o portal em dia o ano inteiro.',
+        },
+        {
+          icon: 'mdi-calendar-check-outline',
+          title: 'Acompanhamento do ciclo',
+          text: 'Suporte durante a avaliação dos Tribunais de Contas e revisão antes dos prazos.',
+        },
+        {
+          icon: 'mdi-chart-line',
+          title: 'Relatório de evolução',
+          text: 'Comparação entre o índice inicial e o final, com os pontos que ainda podem melhorar.',
+        },
+      ],
+      steps: [
+        {
+          title: 'Diagnóstico',
+          text: 'Avaliamos o portal pela matriz do PNTP e mostramos onde o órgão está e o que falta.',
+        },
+        {
+          title: 'Plano',
+          text: 'Definimos com a equipe a ordem das correções, começando pelos critérios essenciais.',
+        },
+        {
+          title: 'Adequação',
+          text: 'Ajustamos o site e o portal e orientamos a publicação das informações que estão faltando.',
+        },
+        {
+          title: 'Revisão',
+          text: 'Conferimos tudo de novo antes da avaliação, como faria o Tribunal de Contas.',
+        },
+        {
+          title: 'Acompanhamento',
+          text: 'Seguimos com a equipe durante o ciclo de avaliação e na manutenção ao longo do ano.',
+        },
+      ],
+      faq: [
+        {
+          q: 'A consultoria garante o Selo Diamante?',
+          a: 'A avaliação é feita pelos Tribunais de Contas, por isso nenhum consultor pode garantir o selo. O nosso trabalho é deixar o portal preparado para atingir o nível máximo e acompanhar a equipe até a avaliação.',
+        },
+        {
+          q: 'Precisamos trocar o site para fazer a consultoria?',
+          a: 'Não. Trabalhamos com o site e o portal que o órgão já usa. Se a plataforma atual impedir a adequação, apresentamos as alternativas.',
+        },
+        {
+          q: 'Quando é melhor começar?',
+          a: 'Quanto antes, melhor: muitos critérios dependem de informações que precisam estar publicadas antes da avaliação do ciclo.',
+        },
+      ],
+      cta_title: 'Quer saber em que nível o seu portal está hoje?',
+      cta_label: 'Agendar diagnóstico',
+    },
   },
   {
     id: 3,
+    slug: 'solucoes-personalizadas',
     icon: 'mdi-puzzle-outline',
-    tag: '03 · sob medida',
+    tag: 'Solução 03',
     title: 'Soluções personalizadas',
-    audience: 'Para o desafio da sua organização',
+    audience: 'O desafio da sua organização',
     description:
       'Seu problema não cabe em um pacote pronto? Entendemos o processo e construímos a solução certa para ele.',
     highlights: [
       'Imersão no problema e nos processos',
       'Sistemas web e automações sob medida',
       'Integração com sistemas existentes',
-      'Suporte e evolução contínua',
     ],
-    cta: { label: 'Contar meu desafio', href: '#contato' },
+    detail: {
+      seo_description:
+        'Sistemas web, automações e integrações sob medida para o desafio da sua empresa ou instituição.',
+      intro:
+        'Nem todo problema se resolve com uma ferramenta pronta. Começamos entendendo o seu processo, o que dá trabalho e o que precisa mudar, e então construímos a solução: um sistema web, uma automação ou a integração entre ferramentas que hoje não conversam.',
+      audiences: [
+        'Empresas de todos os portes',
+        'Instituições públicas',
+        'Equipes com processos manuais',
+        'Quem precisa integrar sistemas',
+      ],
+      deliverables: [
+        {
+          icon: 'mdi-application-brackets-outline',
+          title: 'Sistemas web',
+          text: 'Aplicações sob medida para cadastros, atendimentos, solicitações e painéis de gestão.',
+        },
+        {
+          icon: 'mdi-robot-outline',
+          title: 'Automações',
+          text: 'Rotinas que eliminam tarefas repetitivas: relatórios, conferências, importações e avisos.',
+        },
+        {
+          icon: 'mdi-transit-connection-variant',
+          title: 'Integrações',
+          text: 'Conexão entre sistemas, planilhas e serviços para os dados circularem sem retrabalho.',
+        },
+        {
+          icon: 'mdi-view-dashboard-outline',
+          title: 'Painéis de dados',
+          text: 'Indicadores claros para acompanhar a operação e tomar decisões com base em dados.',
+        },
+      ],
+      steps: [
+        {
+          title: 'Imersão',
+          text: 'Entendemos o problema, as pessoas envolvidas e como o processo funciona hoje.',
+        },
+        {
+          title: 'Proposta',
+          text: 'Apresentamos a solução, o escopo e as etapas, para você decidir com clareza.',
+        },
+        {
+          title: 'Construção',
+          text: 'Desenvolvemos em entregas curtas, com validações frequentes junto à sua equipe.',
+        },
+        {
+          title: 'Implantação',
+          text: 'Colocamos em produção, treinamos os usuários e acompanhamos os primeiros dias.',
+        },
+        {
+          title: 'Evolução',
+          text: 'Seguimos com suporte e melhorias conforme o uso mostra novas necessidades.',
+        },
+      ],
+      faq: [
+        {
+          q: 'Como sei se o meu problema precisa de uma solução sob medida?',
+          a: 'Conte o desafio para a gente. Se existir uma ferramenta pronta que resolva melhor, também vamos dizer.',
+        },
+        {
+          q: 'Vocês mantêm o sistema depois da entrega?',
+          a: 'Sim. Oferecemos suporte e evolução contínua para o sistema acompanhar a sua operação.',
+        },
+      ],
+      cta_title: 'Qual desafio você quer resolver?',
+      cta_label: 'Contar meu desafio',
+    },
   },
 ]
+
+export const findSolution = (slug) => solutions.find((item) => item.slug === slug)
 
 // Fixo no site (não editável no Directus): título, subtítulo e link do bloco Blog e de /blog
 export const blogSection = {

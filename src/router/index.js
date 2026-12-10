@@ -2,10 +2,12 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { setAnalyticsForPath } from '../analytics'
 import HomeView from '../views/HomeView.vue'
 import { stashResetToken } from '../admin/resetToken'
+import { findSolution } from '../data/site'
 
 // A Home é a landing page (uma seção por componente) e usa âncoras
 // (#inicio, #sobre, #solucoes, #contato) para a navegação interna.
-// Páginas legais (LGPD): /politica-de-privacidade, /lgpd e /politica-de-cookies.
+// Soluções: /solucoes/<slug>. Páginas legais (LGPD): /politica-de-privacidade, /lgpd e
+// /politica-de-cookies.
 // O conteúdo vem do Directus (ver src/services/content.js) ou, sem ele, de src/data/site.js.
 // /deltaio é o painel de edição (src/admin): login do Directus, fora dos buscadores.
 const ADMIN_LISTS = ':section(blog|clientes|depoimentos|projetos)'
@@ -18,6 +20,14 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+    },
+    {
+      // Detalhamento de cada solução (conteúdo em site.js); slug desconhecido volta para a Home.
+      path: '/solucoes/:slug',
+      name: 'solucao',
+      component: () => import('../views/SolutionView.vue'),
+      props: true,
+      beforeEnter: (to) => (findSolution(to.params.slug) ? true : { path: '/', hash: '#solucoes' }),
     },
     {
       path: '/:page(politica-de-privacidade|lgpd|politica-de-cookies)',

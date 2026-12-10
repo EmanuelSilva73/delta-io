@@ -50,6 +50,9 @@ function goTo(index) {
   cycle.value++
 }
 
+// Links internos ("/solucoes/...") navegam sem recarregar a página.
+const linkAttrs = (href) => (href.startsWith('/') ? { to: href } : { href })
+
 const next = () => goTo(active.value + 1)
 const prev = () => goTo(active.value - 1)
 </script>
@@ -69,10 +72,14 @@ const prev = () => goTo(active.value - 1)
             <p class="hero-text">{{ slide.text }}</p>
 
             <div class="btn-row hero-actions">
-              <v-btn :href="slide.primary_button.href" class="btn btn--primary" variant="flat">
+              <v-btn v-bind="linkAttrs(slide.primary_button.href)" class="btn btn--primary" variant="flat">
                 {{ slide.primary_button.label }}
               </v-btn>
-              <v-btn :href="slide.secondary_button.href" class="btn btn--outline" variant="outlined">
+              <v-btn
+                v-bind="linkAttrs(slide.secondary_button.href)"
+                class="btn btn--outline"
+                variant="outlined"
+              >
                 {{ slide.secondary_button.label }}
               </v-btn>
             </div>
@@ -191,11 +198,12 @@ const prev = () => goTo(active.value - 1)
 
 .hero-title {
   margin: 0;
-  max-width: 560px;
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  max-width: 13em;
+  font-size: clamp(2.25rem, 4.4vw, 3.6rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .hero-text {
@@ -399,7 +407,7 @@ const prev = () => goTo(active.value - 1)
 
 @media (max-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
     min-height: 0;
   }
@@ -420,6 +428,10 @@ const prev = () => goTo(active.value - 1)
 }
 
 @media (max-width: 600px) {
+  .hero-title {
+    font-size: clamp(1.85rem, 8.6vw, 2.25rem);
+  }
+
   .hero-text {
     font-size: 1.05rem;
   }

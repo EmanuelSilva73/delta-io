@@ -111,6 +111,7 @@ const external = (url) => /^https?:\/\//i.test(url)
   }
 
   .socials {
+    flex-wrap: wrap;
     gap: 16px;
   }
 }

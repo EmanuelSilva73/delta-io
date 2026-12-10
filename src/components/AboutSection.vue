@@ -1,12 +1,14 @@
 <script setup>
 import { about, services } from '../data/site'
+import CajuinaCard from './CajuinaCard.vue'
 </script>
 
 <template>
   <section id="sobre" class="section about">
     <div class="container">
       <div class="about-grid">
-        <h2 class="section-title"><template v-for="(line, i) in about.title_lines" :key="i"><br v-if="i > 0">{{ line }}</template><span class="cursor">_</span></h2>
+        <h2 class="section-title about-title"><template v-for="(line, i) in about.title_lines" :key="i"><br v-if="i > 0">{{ line }}</template><span class="cursor">_</span></h2>
+        <CajuinaCard class="about-mascot" />
 
         <div class="about-text">
           <p
@@ -20,19 +22,19 @@ import { about, services } from '../data/site'
             </template>
           </p>
           <p class="about-tagline">{{ about.tagline }}</p>
-        </div>
-      </div>
 
-      <hr class="about-divider">
+          <hr class="about-divider">
 
-      <div class="features">
-        <div v-for="service in services" :key="service.id" class="feature">
-          <span class="feature-icon">
-            <v-icon :icon="service.icon" size="18" />
-          </span>
-          <div>
-            <h3 class="feature-title">{{ service.title }}</h3>
-            <p class="feature-text">{{ service.description }}</p>
+          <div class="features">
+            <div v-for="service in services" :key="service.id" class="feature">
+              <span class="feature-icon">
+                <v-icon :icon="service.icon" size="18" />
+              </span>
+              <div>
+                <h3 class="feature-title">{{ service.title }}</h3>
+                <p class="feature-text">{{ service.description }}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -48,8 +50,27 @@ import { about, services } from '../data/site'
 
 .about-grid {
   display: grid;
+  grid-template-areas:
+    'title text'
+    'mascot text';
   grid-template-columns: 5fr 7fr;
-  gap: 48px;
+  grid-template-rows: auto 1fr;
+  column-gap: 64px;
+  row-gap: 40px;
+}
+
+.about-title {
+  grid-area: title;
+}
+
+.about-text {
+  grid-area: text;
+}
+
+.about-mascot {
+  grid-area: mascot;
+  align-self: start;
+  max-width: 420px;
 }
 
 .about-lead {
@@ -87,7 +108,7 @@ import { about, services } from '../data/site'
 }
 
 .about-divider {
-  margin: 56px 0 40px;
+  margin: 48px 0 40px;
   border: 0;
   border-top: 1px solid var(--delta-border-light);
 }
@@ -116,7 +137,7 @@ import { about, services } from '../data/site'
 
 .feature-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 600;
 }
 
@@ -128,13 +149,23 @@ import { about, services } from '../data/site'
 }
 
 @media (max-width: 960px) {
-  .about-grid,
+  .about-grid {
+    grid-template-areas:
+      'title'
+      'text'
+      'mascot';
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 32px;
+  }
+
   .features {
     grid-template-columns: 1fr;
   }
 
-  .about-grid {
-    gap: 28px;
+  .about-mascot {
+    justify-self: center;
+    width: 100%;
   }
 }
 </style>

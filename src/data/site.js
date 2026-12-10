@@ -17,8 +17,9 @@ export const site = {
   copyright: '© 2026 Delta.io. Todos os direitos reservados.',
   cta: { label: 'Fale com a gente', href: '#contato' },
   seo: {
-    title: 'Delta.io | Sistemas e soluções de tecnologia',
-    description: 'Delta.io desenvolve sistemas e cria soluções tecnológicas.',
+    title: 'Delta.io | Sites institucionais e transparência pública',
+    description:
+      'Sites institucionais para empresas, prefeituras e câmaras, e consultoria de transparência pública alinhada ao PNTP para alcançar o Selo Diamante.',
     image: null,
   },
 }
@@ -26,65 +27,64 @@ export const site = {
 // Links do menu (fixos: apontam para os blocos da página)
 export const navLinks = [
   { id: 1, label: 'Sobre', href: '#sobre' },
-  { id: 2, label: 'Blog', href: '#blog' },
-  { id: 3, label: 'Clientes', href: '#clientes' },
-  { id: 4, label: 'Projetos', href: '#projetos' },
+  { id: 2, label: 'Soluções', href: '#solucoes' },
+  { id: 3, label: 'Contato', href: '#contato' },
 ]
 
 // Fixo no site: Banner do topo (slides e ilustração de código)
 export const hero = {
-  autoplay_ms: 8000,
-  tabs_label: 'Áreas da Delta.io',
+  autoplay_ms: 9000,
+  tabs_label: 'O que a Delta.io faz',
   slides: [
     {
       id: 1,
-      tab_title: 'delta sistemas',
-      tab_subtitle: 'Desenvolvimento de sistemas',
-      label: '> delta sistemas',
-      title: 'Sistemas feitos para o dia a dia de quem usa',
-      text: 'Desenvolvemos sistemas web e aplicações sob medida, do levantamento de requisitos à entrega em produção.',
-      primary_button: { label: 'Falar sobre um projeto', href: '#contato' },
-      secondary_button: { label: 'Ver projetos', href: '#projetos' },
-      code_file: 'matricula.js',
+      tab_title: 'delta sites',
+      tab_subtitle: 'Sites institucionais',
+      label: '> delta sites',
+      title: 'Sites institucionais para empresas e órgãos públicos',
+      text: 'Desenvolvemos sites institucionais para empresas e para instituições públicas, como prefeituras e câmaras municipais: modernos, acessíveis, seguros e fáceis de atualizar.',
+      primary_button: { label: 'Solicitar orçamento', href: '#contato' },
+      secondary_button: { label: 'Ver soluções', href: '#solucoes' },
+      code_file: 'site-institucional.js',
       code_branch: 'main',
       code_lines: [
-        '// matrícula on-line',
-        'async function matricular(aluno) {',
-        '  const turma = await turmas.buscar(aluno)',
-        '  if (!turma.temVaga()) {',
-        '    return fila.adicionar(aluno)',
-        '  }',
-        '  await turma.incluir(aluno)',
-        "  return { status: 'confirmada' }",
-        '}',
+        '// site institucional da prefeitura',
+        'const site = criarSite({',
+        "  orgao: 'Prefeitura Municipal',",
+        "  paginas: ['serviços', 'notícias', 'ouvidoria'],",
+        "  acessibilidade: 'eMAG + WCAG',",
+        "  privacidade: 'LGPD',",
+        '})',
+        '',
+        'await site.publicar()',
       ],
-      status_text: 'Deploy concluído em produção',
+      status_text: 'Site publicado em produção',
       status_time: 'há 2 min',
     },
     {
       id: 2,
-      tab_title: 'delta soluções',
-      tab_subtitle: 'Soluções tecnológicas',
-      label: '> delta soluções',
-      title: 'Soluções para problemas reais',
-      text: 'Criamos automações, integrações e ferramentas para problemas reais, com menos tarefas manuais e mais tempo para o que importa.',
-      primary_button: { label: 'Falar sobre um projeto', href: '#contato' },
-      secondary_button: { label: 'Ver projetos', href: '#projetos' },
-      code_file: 'relatorio.js',
-      code_branch: 'automacao',
+      tab_title: 'delta transparência',
+      tab_subtitle: 'Consultoria alinhada ao PNTP',
+      label: '> delta transparência',
+      title: 'Transparência pública rumo ao Selo Diamante',
+      text: 'Consultoria de transparência para sites institucionais de prefeituras e câmaras: diagnóstico pelos critérios do PNTP, adequação do portal e acompanhamento até a avaliação, com o objetivo de alcançar a pontuação máxima.',
+      primary_button: { label: 'Agendar diagnóstico', href: '#contato' },
+      secondary_button: { label: 'Como funciona', href: '#solucoes' },
+      code_file: 'pntp.js',
+      code_branch: 'transparencia',
       code_lines: [
-        '// relatório diário automático',
-        'async function gerarRelatorio(dia) {',
-        '  const dados = await planilhas.importar(dia)',
-        '  const validos = dados.filter(validar)',
-        '',
-        '  await relatorio.gerar(validos)',
-        "  await email.enviar('equipe', relatorio)",
-        "  return { status: 'enviado' }",
+        '// diagnóstico do portal pelo PNTP',
+        'const portal = await avaliar(camara)',
+        'for (const item of portal.pendentes) {',
+        '  await adequar(item)',
         '}',
+        '',
+        'portal.essenciais  // 100%',
+        'portal.indice      // acima de 95%',
+        "const selo = 'Diamante'",
       ],
-      status_text: 'Automação executada com sucesso',
-      status_time: 'hoje, 08:00',
+      status_text: 'Critérios essenciais atendidos',
+      status_time: 'ciclo atual',
     },
   ],
 }
@@ -99,33 +99,116 @@ export const about = {
       { text: 'A ' },
       { text: 'Delta.io', strong: true },
       {
-        text: ' é uma empresa de tecnologia dedicada ao desenvolvimento de sistemas e à criação de soluções tecnológicas que ajudam empresas e pessoas a transformar ideias em resultados.',
+        text: ' é uma empresa de tecnologia que desenvolve sites institucionais para empresas e para o setor público, e ajuda prefeituras e câmaras a cumprir as exigências de transparência.',
       },
     ],
     [
-      { text: 'A Delta.io nasceu com o propósito de ' },
-      { text: 'levar soluções inovadoras aos clientes e parceiros', strong: true },
+      { text: 'Unimos desenvolvimento web e conhecimento da ' },
+      { text: 'matriz do Programa Nacional de Transparência Pública (PNTP)', strong: true },
       {
-        text: ', unindo tecnologia, estratégia e, principalmente, um atendimento próximo e humanizado. Acreditamos que cada projeto possui necessidades únicas e, por isso, buscamos compreender cada desafio para desenvolver soluções personalizadas, eficientes e que realmente façam a diferença.',
+        text: ' para entregar portais que informam o cidadão, atendem aos Tribunais de Contas e continuam fáceis de manter. Cada projeto começa entendendo o seu desafio, com um atendimento próximo e humanizado do início ao fim.',
       },
     ],
   ],
-  tagline: 'Tecnologia, inovação e pessoas no centro de cada solução.',
+  tagline: 'Tecnologia, transparência e pessoas no centro de cada solução.',
 }
 
-// Fixo no site: cards do bloco Sobre
+// Fixo no site: diferenciais exibidos no bloco Sobre
 export const services = [
   {
     id: 1,
-    icon: 'mdi-code-tags',
-    title: 'Desenvolvimento de sistemas',
-    description: 'Sistemas web e aplicações sob medida, do requisito à produção.',
+    icon: 'mdi-wheelchair-accessibility',
+    title: 'Acessibilidade de verdade',
+    description: 'Sites que seguem o eMAG e as diretrizes WCAG, para todos os cidadãos.',
   },
   {
     id: 2,
-    icon: 'mdi-chip',
-    title: 'Soluções tecnológicas',
-    description: 'Automação, integrações e ferramentas para problemas reais.',
+    icon: 'mdi-shield-lock-outline',
+    title: 'Segurança e LGPD',
+    description: 'Boas práticas de segurança, política de privacidade e consentimento de cookies.',
+  },
+  {
+    id: 3,
+    icon: 'mdi-pencil-box-outline',
+    title: 'Conteúdo fácil de atualizar',
+    description: 'Painel de gestão para a sua equipe publicar sem depender de programador.',
+  },
+  {
+    id: 4,
+    icon: 'mdi-account-voice',
+    title: 'Atendimento próximo',
+    description: 'Acompanhamento humano, do levantamento das necessidades ao pós-entrega.',
+  },
+]
+
+// Fixo no site: mascote da Delta.io (arquivos em src/assets/cajuina)
+export const mascot = {
+  label: 'Cajuína · mascote da Delta.io',
+  alt: 'Cajuína, a mascote da Delta.io, acenando',
+  greeting: 'Oi! Eu sou a Cajuína.',
+}
+
+// Fixo no site: bloco Soluções (#solucoes)
+// `featured: true` destaca o cartão (fundo escuro). `badge` aparece no topo do cartão.
+export const solutionsSection = {
+  title: 'Soluções',
+  subtitle:
+    'Do site da sua empresa ao portal da transparência da sua prefeitura ou câmara: escolha por onde começar.',
+}
+
+export const solutions = [
+  {
+    id: 1,
+    icon: 'mdi-web',
+    tag: '01 · sites',
+    title: 'Sites institucionais',
+    audience: 'Para empresas e instituições públicas',
+    description:
+      'Sites que apresentam a sua organização com clareza e credibilidade, prontos para celular, buscadores e atualização pela própria equipe.',
+    highlights: [
+      'Design alinhado à sua identidade visual',
+      'Acessibilidade (eMAG e WCAG)',
+      'Painel para gerenciar páginas e notícias',
+      'SEO, desempenho e segurança',
+      'Adequação à LGPD',
+    ],
+    cta: { label: 'Solicitar orçamento', href: '#contato' },
+  },
+  {
+    id: 2,
+    featured: true,
+    icon: 'mdi-scale-balance',
+    tag: '02 · transparência',
+    badge: 'Meta: Selo Diamante',
+    title: 'Consultoria de transparência pública',
+    audience: 'Para prefeituras e câmaras municipais',
+    description:
+      'Consultoria alinhada ao PNTP para que o site institucional e o portal da transparência atendam aos critérios avaliados pelos Tribunais de Contas.',
+    highlights: [
+      'Diagnóstico pela matriz do PNTP',
+      'Plano de adequação começando pelos critérios essenciais',
+      'Ajustes no site e no portal da transparência',
+      'Capacitação da equipe responsável',
+      'Acompanhamento durante o ciclo de avaliação',
+    ],
+    note: 'Selo Diamante: índice entre 95% e 100% com todos os critérios essenciais atendidos.',
+    cta: { label: 'Agendar diagnóstico', href: '#contato' },
+  },
+  {
+    id: 3,
+    icon: 'mdi-puzzle-outline',
+    tag: '03 · sob medida',
+    title: 'Soluções personalizadas',
+    audience: 'Para o desafio da sua organização',
+    description:
+      'Seu problema não cabe em um pacote pronto? Entendemos o processo e construímos a solução certa para ele.',
+    highlights: [
+      'Imersão no problema e nos processos',
+      'Sistemas web e automações sob medida',
+      'Integração com sistemas existentes',
+      'Suporte e evolução contínua',
+    ],
+    cta: { label: 'Contar meu desafio', href: '#contato' },
   },
 ]
 
@@ -187,44 +270,6 @@ export const blogPosts = [
       'Como sistemas bem pensados aproximam o poder público do cidadão e simplificam processos.',
   },
 ]
-
-// Fixo no site: título e subtítulo de "Clientes e feedbacks"
-export const clientsSection = {
-  title: 'Clientes e feedbacks',
-  subtitle: 'Empresas e instituições que já trabalharam com a Delta.io.',
-}
-
-// Directus: Clientes e feedbacks > Clientes. Sem logos estáticos: os logos só aparecem
-// quando cadastrados no Directus; sem nenhum, o bloco de logos não é exibido.
-export const clients = []
-
-// Directus: Clientes e feedbacks > Depoimentos (`featured: true` = primeiro do carrossel)
-export const testimonials = [
-  {
-    id: 1,
-    featured: true,
-    quote:
-      '[Depoimento principal: o desafio que o cliente tinha, o que a Delta.io entregou e o resultado percebido, em até quatro linhas.]',
-    author_name: '[Nome do cliente]',
-    author_role: '[Cargo, empresa]',
-    avatar: null,
-  },
-  {
-    id: 2,
-    featured: false,
-    quote: '[Depoimento curto sobre um sistema ou uma automação entregue.]',
-    author_name: '[Nome do cliente]',
-    author_role: '[Cargo, empresa]',
-    avatar: null,
-  },
-]
-
-// Fixo no site: mascote (vídeo da Cajuína ao lado dos depoimentos; arquivos em
-// src/assets/cajuina).
-export const mascot = {
-  label: 'Cajuína · mascote da Delta.io',
-  alt: 'Cajuína, a mascote da Delta.io, acenando',
-}
 
 // Fixo no site: títulos e textos dos links do bloco Projetos e de /projetos
 export const projectsSection = {
@@ -292,7 +337,7 @@ export const projects = [
 // Fixo no site: faixa "Acompanhe a Delta.io"
 export const followSection = {
   title: 'Acompanhe a Delta.io',
-  text: 'Novidades, bastidores de projetos e conteúdo sobre tecnologia.',
+  text: 'Novidades, bastidores de projetos e conteúdo sobre tecnologia e transparência pública.',
 }
 
 // Directus: Sobre a Delta.io > Contato > Redes sociais
@@ -306,7 +351,7 @@ export const socialLinks = [
 // Fixo no site: bloco Contato (o botão usa o e-mail de Sobre a Delta.io, se houver)
 export const contact = {
   title_lines: ['Conte o que você', 'precisa'],
-  text: 'Fale sobre um sistema ou uma automação. Respondemos com os próximos passos.',
+  text: 'Fale sobre o site da sua empresa, o portal da sua prefeitura ou câmara, ou o desafio que você quer resolver. Respondemos com os próximos passos.',
   primary_button: { label: 'Falar sobre um projeto', href: '#' },
 }
 
@@ -316,3 +361,36 @@ export const contactChannels = [
   { id: 2, icon: 'mdi-message-outline', label: 'WhatsApp', value: '[(00) 00000-0000]', url: '#' },
   { id: 3, icon: 'mdi-at', label: 'Instagram', value: '[@perfil]', url: '#' },
 ]
+
+// Fixo no site: rodapé
+export const footer = {
+  description:
+    'Sites institucionais para empresas e para o setor público, e consultoria de transparência alinhada ao PNTP.',
+  sitemap_title: 'Mapa do site',
+  sitemap: [
+    { id: 1, label: 'Início', href: '#inicio' },
+    { id: 2, label: 'Sobre', href: '#sobre' },
+    { id: 3, label: 'Soluções', href: '#solucoes' },
+    { id: 4, label: 'Contato', href: '#contato' },
+  ],
+  solutions_title: 'Soluções',
+  legal_title: 'Privacidade',
+  legal: [
+    { id: 1, label: 'Política de Privacidade', to: '/politica-de-privacidade' },
+    { id: 2, label: 'LGPD: seus direitos', to: '/lgpd' },
+    { id: 3, label: 'Política de Cookies', to: '/politica-de-cookies' },
+  ],
+  cookie_settings_label: 'Preferências de cookies',
+  contact_title: 'Contato',
+}
+
+// Fixo no site: dados do controlador usados nas páginas legais. Campos vazios (null) não
+// aparecem. `email`: se vazio, usa o e-mail de contato cadastrado no Directus.
+export const legalInfo = {
+  company_name: 'Delta.io',
+  legal_name: null, // razão social
+  cnpj: null,
+  dpo_name: null, // encarregado pelo tratamento de dados (art. 41 da LGPD)
+  email: null,
+  updated_at: '9 de dezembro de 2026',
+}

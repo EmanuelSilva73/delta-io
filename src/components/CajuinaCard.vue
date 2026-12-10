@@ -1,8 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { mascot } from '../../data/site'
-import videoSrc from '../../assets/cajuina/cajuina-acenando.webm'
-import posterSrc from '../../assets/cajuina/cajuina-acenando-poster.webp'
+import { mascot } from '../data/site'
+import videoSrc from '../assets/cajuina/cajuina-acenando.webm'
+import posterSrc from '../assets/cajuina/cajuina-acenando-poster.webp'
 
 // Mascote fixa no site: textos em site.js (mascot) e arquivos em src/assets/cajuina.
 
@@ -59,6 +59,8 @@ onBeforeUnmount(() => {
 
 <template>
   <aside ref="root" class="cajuina" :aria-label="mascot.label">
+    <p v-if="mascot.greeting" class="cajuina-bubble mono">{{ mascot.greeting }}</p>
+
     <div class="cajuina-media">
       <div class="cajuina-frame">
         <img
@@ -93,8 +95,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* Cartão escuro como o dos depoimentos: o fundo transparente do vídeo se funde a ele.
-   Na grade, o cartão acompanha a altura do carrossel ao lado. */
+/* Cartão escuro: o fundo transparente do vídeo se funde a ele. */
 .cajuina {
   display: flex;
   flex-direction: column;
@@ -136,6 +137,31 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* Balão de fala da Cajuína */
+.cajuina-bubble {
+  position: relative;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #2c3337;
+  border-radius: 12px;
+  background: var(--delta-card-2);
+  color: #e6eaed;
+  font-size: 0.9rem;
+}
+
+.cajuina-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid #2c3337;
+  border-bottom: 1px solid #2c3337;
+  background: var(--delta-card-2);
+  transform: translateX(-50%) rotate(45deg);
 }
 
 /* Mesmo estilo das tags de tecnologia da página de projeto */

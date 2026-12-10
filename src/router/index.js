@@ -4,7 +4,8 @@ import HomeView from '../views/HomeView.vue'
 import { stashResetToken } from '../admin/resetToken'
 
 // A Home é a landing page (uma seção por componente) e usa âncoras
-// (#sobre, #blog, #clientes, #projetos, #contato) para a navegação interna.
+// (#inicio, #sobre, #solucoes, #contato) para a navegação interna.
+// Páginas legais (LGPD): /politica-de-privacidade, /lgpd e /politica-de-cookies.
 // O conteúdo vem do Directus (ver src/services/content.js) ou, sem ele, de src/data/site.js.
 // /deltaio é o painel de edição (src/admin): login do Directus, fora dos buscadores.
 const ADMIN_LISTS = ':section(blog|clientes|depoimentos|projetos)'
@@ -17,6 +18,12 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+    },
+    {
+      path: '/:page(politica-de-privacidade|lgpd|politica-de-cookies)',
+      name: 'legal',
+      component: () => import('../views/LegalView.vue'),
+      props: true,
     },
     {
       path: '/blog',

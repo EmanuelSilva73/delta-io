@@ -1,6 +1,29 @@
-# .
+# Delta.io — site
 
-This template should help get you started developing with Vue 3 in Vite.
+Site público em `src/site` (páginas geradas a partir do design no Claude Design) e painel
+de edição em `/deltaio` (`src/admin`, Directus).
+
+## Site público
+
+- **Páginas:** `src/site/pages`, uma por rota. Rotas, títulos e descrições (SEO) ficam em
+  `src/site/routes.js`.
+- **Topo, rodapé e formulário:** `src/site/components`.
+- **Estilos:** `src/site/site.css`. Tudo fica dentro de `.dl-site`, para não afetar o painel.
+- **Lógica das telas:** cada página tem uma classe `Component` com `state` e `renderVals()`.
+  `src/site/dc.js` liga isso ao Vue.
+- **Contatos e redes:** vêm de "Sobre a Delta.io" no painel (`src/site/contact.js`).
+
+### Formulários (sem servidor)
+
+Ao enviar, o pedido vai para o e-mail pelo [Web3Forms](https://web3forms.com) e abre o
+WhatsApp com a mensagem pronta. Configure em `.env.production` ou nas variáveis de build
+da Cloudflare:
+
+- `VITE_WEB3FORMS_KEY`: chave do Web3Forms. Com ela, o hCaptcha aparece nos formulários.
+  No painel do Web3Forms, escolha hCaptcha em "Block Spam".
+- `VITE_WHATSAPP`: número que recebe os pedidos (55 + DDD + número). Vazio = usa o
+  WhatsApp cadastrado no painel.
+
 
 ## Recommended IDE Setup
 

@@ -1,0 +1,275 @@
+/* Estilos do site público (gerado a partir do design). Tudo dentro de .dl-site, */
+/* para não afetar o painel /deltaio. */
+.dl-site {
+  margin: 0;
+  background: #f6f8fb;
+}
+.dl-site a {
+  color: #1d4ed8;
+}
+.dl-site a:hover {
+  color: #1e3a8a;
+}
+.dl-site h1,
+.dl-site h2,
+.dl-site h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  text-wrap: balance;
+}
+.dl-site p {
+  text-wrap: pretty;
+}
+.dl-site .hv-card,
+.dl-site .hv-primary,
+.dl-site .hv-soft,
+.dl-site .hv-tab,
+.dl-site .hv-press,
+.dl-site .hv-caju,
+.dl-site .hv-dark,
+.dl-site .hv-nav,
+.dl-site .hv-flink {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.dl-site .hv-card:hover {
+  border-color: #f8b87a !important;
+  background: #fff8f1 !important;
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -22px rgba(180, 83, 15, 0.45) !important;
+}
+.dl-site .hv-card:hover .hv-more {
+  color: #b4530f !important;
+}
+.dl-site .hv-primary:hover {
+  box-shadow: 0 0 0 4px #fde1c4 !important;
+  transform: translateY(-1px);
+}
+.dl-site .hv-soft:hover,
+.dl-site .hv-tab[aria-selected='false']:hover,
+.dl-site .hv-press[aria-pressed='false']:hover {
+  background: #fff4eb !important;
+  border-color: #f8b87a !important;
+  color: #7a3410 !important;
+}
+.dl-site .hv-caju:hover {
+  box-shadow: 0 0 0 4px rgba(245, 158, 74, 0.35) !important;
+  transform: translateY(-1px);
+}
+.dl-site .hv-dark:hover {
+  background: rgba(245, 158, 74, 0.14) !important;
+  border-color: #f59e4a !important;
+  color: #fed7aa !important;
+}
+.dl-site .hv-nav:hover {
+  color: #b4530f !important;
+}
+.dl-site .hv-flink:hover {
+  color: #fdba74 !important;
+}
+.dl-site .hv-dot[aria-selected='false']:hover span {
+  background: #f8b87a !important;
+}
+.dl-site .hv-card:focus-visible,
+.dl-site .hv-primary:focus-visible,
+.dl-site .hv-soft:focus-visible,
+.dl-site .hv-tab:focus-visible,
+.dl-site .hv-press:focus-visible,
+.dl-site .hv-caju:focus-visible,
+.dl-site .hv-dark:focus-visible,
+.dl-site .hv-nav:focus-visible,
+.dl-site .hv-flink:focus-visible,
+.dl-site .hv-dot:focus-visible {
+  outline: 3px solid #f59e4a;
+  outline-offset: 2px;
+}
+.dl-site h1,
+.dl-site .dl-h1 {
+  font-size: clamp(34px, 4.4vw, 56px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em;
+}
+.dl-site h2 {
+  font-size: clamp(26px, 2.9vw, 38px) !important;
+  line-height: 1.18 !important;
+}
+@media (max-width: 760px) {
+  .dl-site header > .dl-main,
+  .dl-site .dl-top > div {
+    padding: 10px 20px !important;
+  }
+  .dl-site .dl-top-txt {
+    display: none;
+  }
+  .dl-site .dl-busca {
+    flex: 1 1 100% !important;
+  }
+  .dl-site .dl-menu-btn {
+    display: flex !important;
+  }
+  .dl-site .dl-nav {
+    display: none !important;
+  }
+  .dl-site .dl-nav[data-open='true'] {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 4px !important;
+    padding: 8px 0 4px;
+  }
+  .dl-site .dl-nav[data-open='true'] > a {
+    padding: 12px 4px;
+    font-size: 16px;
+  }
+  .dl-site .dl-nav[data-open='true'] > a:last-child {
+    text-align: center;
+    margin-top: 8px;
+  }
+  .dl-site section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+    gap: 28px !important;
+  }
+  .dl-site footer > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .dl-site h2 br {
+    display: none;
+  }
+  .dl-site h3 {
+    font-size: 19px !important;
+  }
+  .dl-site p[style*='font-size: 17px'],
+  .dl-site p[style*='font-size: 18px'],
+  .dl-site p[style*='font-size: 19px'],
+  .dl-site p[style*='font-size: 20px'] {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+  .dl-site [style*='min-height: 600px'] {
+    min-height: 0 !important;
+  }
+  .dl-site [style*='left: -20px'] {
+    left: 12px !important;
+  }
+  .dl-site [style*='padding: 40px'],
+  .dl-site [style*='padding: 56px 48px'],
+  .dl-site [style*='padding: 36px'],
+  .dl-site [style*='padding: 32px 40px'],
+  .dl-site [style*='padding: 32px 36px'] {
+    padding: 24px !important;
+  }
+  .dl-site [style*='font-size: 48px'] {
+    font-size: 36px !important;
+  }
+  .dl-site [style*='font-size: 34px; line-height: 1.1; font-weight: 700'] {
+    font-size: 28px !important;
+  }
+  .dl-site [aria-hidden='true'][style*='top: 27px'] {
+    display: none;
+  }
+  .dl-site [aria-label='Aviso de cookies e privacidade'] > div {
+    padding: 14px 16px !important;
+    gap: 12px !important;
+  }
+  .dl-site [aria-label='Aviso de cookies e privacidade'] span[style*='width: 44px'] {
+    display: none !important;
+  }
+  .dl-site [aria-label='Aviso de cookies e privacidade'] p {
+    font-size: 13px !important;
+  }
+  .dl-site [aria-label='Aviso de cookies e privacidade'] button {
+    flex: 1 1 auto;
+  }
+}
+.dl-site .hv-primary,
+.dl-site .hv-soft,
+.dl-site .hv-caju,
+.dl-site .hv-nav,
+.dl-site .hv-faq,
+.dl-site .hv-dark,
+.dl-site .hv-flink,
+.dl-site .hv-press,
+.dl-site .hv-seal {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.dl-site .hv-soft:hover {
+  background: #fff4eb !important;
+  border-color: #f8b87a !important;
+  color: #7a3410 !important;
+}
+.dl-site .hv-step:hover .st-lbl {
+  color: #b4530f !important;
+}
+.dl-site .hv-step[aria-selected='false']:hover .st-dot {
+  box-shadow: 0 0 0 5px #fde1c4 !important;
+  transform: scale(1.06);
+}
+.dl-site .hv-press[aria-pressed='false']:hover,
+.dl-site .hv-seal[aria-pressed='false']:hover {
+  background: #fff4eb !important;
+  border-color: #f8b87a !important;
+}
+.dl-site .hv-faq:hover {
+  border-color: #f8b87a !important;
+  background: #fff8f1 !important;
+}
+.dl-site details > summary {
+  list-style: none;
+}
+.dl-site details > summary::-webkit-details-marker {
+  display: none;
+}
+.dl-site details[open] .faq-ic {
+  transform: rotate(45deg);
+}
+.dl-site .hv-primary,
+.dl-site .hv-caju,
+.dl-site .hv-nav,
+.dl-site .hv-dark,
+.dl-site .hv-flink,
+.dl-site .hv-soft,
+.dl-site .hv-press,
+.dl-site .hv-close {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.dl-site .hv-soft:hover,
+.dl-site .hv-press[aria-pressed='false']:hover {
+  background: #fff4eb !important;
+  border-color: #f8b87a !important;
+  color: #7a3410 !important;
+}
+.dl-site .hv-card {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.dl-site .hv-chip:hover {
+  background: #fff4eb !important;
+  border-color: #f8b87a !important;
+  color: #7a3410 !important;
+}
+.dl-site .hv-close:hover {
+  background: #fff4eb !important;
+  color: #b4530f !important;
+  border-color: #f8b87a !important;
+}

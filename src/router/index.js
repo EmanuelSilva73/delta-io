@@ -1,11 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { setAnalyticsForPath } from '../analytics'
-import HomeView from '../views/HomeView.vue'
+import { siteRoutes } from '../site/routes'
 import { stashResetToken } from '../admin/resetToken'
 
-// A Home é a landing page (uma seção por componente) e usa âncoras
-// (#sobre, #blog, #clientes, #projetos, #contato) para a navegação interna.
-// O conteúdo vem do Directus (ver src/services/content.js) ou, sem ele, de src/data/site.js.
+// Site público: páginas em src/site (geradas a partir do design), com título e descrição
+// em src/site/routes.js. A home usa âncoras (#servicos, #para-quem, #contato...).
+// Contatos e redes vêm de "Sobre a Delta.io" no Directus ou, sem ele, de src/data/site.js.
 // /deltaio é o painel de edição (src/admin): login do Directus, fora dos buscadores.
 const ADMIN_LISTS = ':section(blog|clientes|depoimentos|projetos)'
 const FormView = () => import('../admin/views/FormView.vue')
@@ -13,31 +13,10 @@ const FormView = () => import('../admin/views/FormView.vue')
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-    },
-    {
-      path: '/blog',
-      name: 'blog',
-      component: () => import('../views/BlogView.vue'),
-    },
-    {
-      path: '/blog/:slug',
-      name: 'blog-post',
-      component: () => import('../views/BlogPostView.vue'),
-    },
-    {
-      path: '/projetos',
-      name: 'projetos',
-      component: () => import('../views/ProjetosView.vue'),
-    },
-    {
-      path: '/projetos/:slug',
-      name: 'projeto',
-      component: () => import('../views/ProjetoView.vue'),
-    },
+    ...siteRoutes,
+    // Blog e Projetos saíram do site público (o painel /deltaio continua).
+    { path: '/blog/:slug?', redirect: '/' },
+    { path: '/projetos/:slug?', redirect: '/' },
     {
       path: '/deltaio/entrar',
       name: 'admin-login',
@@ -154,7 +133,13 @@ router.beforeResolve((to) => {
 
 router.afterEach((to) => {
   setAdminMeta(!!to.meta.admin)
-  if (to.meta.admin) document.title = 'Painel | Delta.io'
+  if (to.meta.admin) {
+    document.title = 'Painel | Delta.io'
+    return
+  }
+  // SEO de cada página do site (src/site/routes.js)
+  if (to.meta.title) document.title = to.meta.title
+  if (to.meta.description) setMeta('description', to.meta.description)
 })
 
 export default router

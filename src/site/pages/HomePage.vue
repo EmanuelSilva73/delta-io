@@ -1791,7 +1791,6 @@ const v = useDCLogic(Component, props)
         >
           <p style="margin: 0; flex: 1 1 200px; font-size: 14px; line-height: 1.5; color: #334155">
             Usamos cookies para melhorar sua experiência, conforme a LGPD.
-            <a href="#" style="color: #1d4ed8; font-weight: 600">Política de privacidade</a>
           </p>
           <button
             class="hv-primary"

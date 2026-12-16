@@ -1,7 +1,7 @@
 <script setup>
 // Gerado a partir do design "Footer" (Claude Design). Estilos em src/site/site.css.
 import { DCLogic, useDCLogic } from '../dc'
-import { contactValue, socialLink } from '../contact'
+import { contactValue, hasSocial, socialLink } from '../contact'
 import SiteLogo from './SiteLogo.vue'
 
 const props = defineProps({
@@ -69,6 +69,7 @@ const v = useDCLogic(Component, props)
           <div style="display: flex; gap: 8px">
             <a
               class="hv-dark"
+              v-if="hasSocial('Instagram')"
               v-bind="socialLink('Instagram')"
               aria-label="Instagram"
               style="
@@ -99,6 +100,7 @@ const v = useDCLogic(Component, props)
             ></a>
             <a
               class="hv-dark"
+              v-if="hasSocial('LinkedIn')"
               v-bind="socialLink('LinkedIn')"
               aria-label="LinkedIn"
               style="
@@ -129,6 +131,7 @@ const v = useDCLogic(Component, props)
             ></a>
             <a
               class="hv-dark"
+              v-if="hasSocial('WhatsApp')"
               v-bind="socialLink('WhatsApp')"
               aria-label="WhatsApp"
               style="
@@ -159,6 +162,7 @@ const v = useDCLogic(Component, props)
             ></a>
             <a
               class="hv-dark"
+              v-if="hasSocial('YouTube')"
               v-bind="socialLink('YouTube')"
               aria-label="YouTube"
               style="
@@ -239,56 +243,6 @@ const v = useDCLogic(Component, props)
             >Contato</a
           >
         </nav>
-        <nav aria-label="Privacidade" style="display: flex; flex-direction: column; gap: 8px">
-          <h3
-            style="
-              margin: 0;
-              font-family: 'Space Grotesk', sans-serif;
-              font-size: 15px;
-              font-weight: 600;
-              color: #fff;
-              padding-bottom: 6px;
-            "
-          >
-            Privacidade
-          </h3>
-          <a
-            class="hv-flink"
-            href="#"
-            style="color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 4px 0"
-            >Política de privacidade</a
-          >
-          <a
-            class="hv-flink"
-            href="#"
-            style="color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 4px 0"
-            >Política de cookies</a
-          >
-          <a
-            class="hv-flink"
-            href="#"
-            style="color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 4px 0"
-            >Termos de uso</a
-          >
-          <button
-            class="hv-flink"
-            type="button"
-            @click="v.onCookies"
-            style="
-              color: #cbd5e1;
-              text-decoration: none;
-              font-size: 14px;
-              padding: 4px 0;
-              background: none;
-              border: 0;
-              text-align: left;
-              cursor: pointer;
-              font-family: inherit;
-            "
-          >
-            Preferências de cookies
-          </button>
-        </nav>
         <address
           style="
             font-style: normal;
@@ -313,10 +267,10 @@ const v = useDCLogic(Component, props)
             Contato
           </h3>
           <span v-if="contactValue('endereco')">{{ contactValue('endereco') }}</span
-          ><span v-else>[ENDEREÇO COMPLETO]<br />[CIDADE / UF] · CEP [00000-000]</span>
-          <span>{{ contactValue('email', '[contato@deltaio.com.br]') }}</span>
-          <span>{{ contactValue('whatsapp', '[(00) 00000-0000]') }}</span>
-          <span>CNPJ [00.000.000/0000-00]</span>
+          ><span v-else>Sedes em Serra Talhada (PE), Teresina (PI) e Araripina (PE)</span>
+          <span v-if="contactValue('email')">{{ contactValue('email') }}</span>
+          <span v-if="contactValue('whatsapp')">{{ contactValue('whatsapp') }}</span>
+          <span>Segunda a sexta, das 8h às 18h</span>
         </address>
       </div>
       <div
@@ -332,7 +286,7 @@ const v = useDCLogic(Component, props)
         "
       >
         <span>© 2026 Delta.io. Todos os direitos reservados.</span>
-        <span>Delta.io · deltaio.com.br · CNPJ [00.000.000/0000-00]</span>
+        <span>Delta.io · deltaio.com.br</span>
       </div>
     </div>
   </footer>

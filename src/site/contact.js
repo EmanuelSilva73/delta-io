@@ -58,3 +58,13 @@ export function socialLink(label) {
   const url = item?.url && item.url !== '#' ? item.url : ''
   return url ? { href: url, target: '_blank', rel: 'noopener' } : { href: '#' }
 }
+
+/** A rede tem endereço cadastrado? Redes sem endereço não aparecem no site. */
+export function hasSocial(label) {
+  return socialLink(label).href !== '#'
+}
+
+/** Alguma rede social cadastrada? */
+export function hasAnySocial() {
+  return ['Instagram', 'Facebook', 'LinkedIn', 'YouTube', 'WhatsApp'].some(hasSocial)
+}

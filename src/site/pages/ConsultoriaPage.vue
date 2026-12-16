@@ -1828,7 +1828,7 @@ const v = useDCLogic(Component, props)
                   style="width: 20px; height: 20px; margin: 0; flex: none; accent-color: #1d4ed8"
                 /><span
                   >Concordo com o uso dos meus dados para receber o retorno deste contato, conforme
-                  a <a href="#">Política de privacidade</a> e a LGPD.</span
+                  a LGPD.</span
                 ></label
               >
               <HCaptcha v-if="captchaOn" />
@@ -2333,7 +2333,7 @@ const v = useDCLogic(Component, props)
             </summary>
             <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #475569">
               Depende de quantos critérios precisam de ajuste. Depois do diagnóstico, apresentamos
-              um plano com etapas e prazos. Em geral, [PRAZO MÉDIO].
+              um plano com etapas e prazos.
             </p>
           </details>
           <details

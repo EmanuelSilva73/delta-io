@@ -197,7 +197,7 @@ const v = useDCLogic(Component, props)
             >Conte o que você precisa</span
           >
           <span style="font-size: 14px; color: #64748b"
-            >Respondemos em até [PRAZO] dias úteis.</span
+            >Respondemos de segunda a sexta, das 8h às 18h.</span
           >
         </div>
         <fieldset
@@ -410,7 +410,7 @@ const v = useDCLogic(Component, props)
             :style="`width: 20px; height: 20px; margin: 0; flex: none; accent-color: ${v.accent}`"
           /><span
             >Concordo com o uso dos meus dados para receber o retorno deste contato, conforme a
-            <a href="#">Política de privacidade</a> e a LGPD.</span
+            LGPD.</span
           ></label
         >
         <HCaptcha v-if="captchaOn" />

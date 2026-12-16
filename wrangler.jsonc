@@ -7,5 +7,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Necessário para os previews de branch/Pull Request (`npx wrangler preview`)
+  "previews": {}
 }

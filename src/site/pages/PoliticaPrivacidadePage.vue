@@ -41,7 +41,7 @@ const resumo = [
   },
   {
     titulo: 'Não vendemos dados',
-    texto: 'Seus dados nunca são vendidos e só vão para fornecedores que fazem o site funcionar.',
+    texto: 'Seus dados nunca são vendidos e ficam só nos serviços que fazem o site funcionar.',
     icon: ICON.escudo,
     cor: AZUL,
   },
@@ -59,7 +59,7 @@ const secoes = [
   { id: 'dados-coletados', titulo: 'Quais dados coletamos' },
   { id: 'finalidades', titulo: 'Para que usamos e base legal' },
   { id: 'cookies', titulo: 'Navegação e cookies' },
-  { id: 'compartilhamento', titulo: 'Com quem compartilhamos' },
+  { id: 'armazenamento', titulo: 'Onde guardamos e como usamos' },
   { id: 'retencao', titulo: 'Por quanto tempo guardamos' },
   { id: 'seguranca', titulo: 'Como protegemos os dados' },
   { id: 'direitos', titulo: 'Seus direitos' },
@@ -135,12 +135,37 @@ const cookies = [
   },
 ]
 
-const fornecedores = [
-  { n: 'Cloudflare', d: 'Hospedagem e proteção do site' },
-  { n: 'Web3Forms', d: 'Recebimento dos formulários por e-mail' },
-  { n: 'hCaptcha', d: 'Verificação contra robôs' },
-  { n: 'Google Analytics', d: 'Estatísticas de acesso' },
-  { n: 'WhatsApp (Meta)', d: 'Conversas que você escolher iniciar' },
+const armazenamento = [
+  {
+    n: 'E-mail da Delta.io',
+    onde: 'Os pedidos dos formulários chegam à caixa de e-mail da empresa, enviados pelo Web3Forms.',
+    uso: 'A equipe lê o pedido para responder, tirar dúvidas e preparar a proposta.',
+  },
+  {
+    n: 'WhatsApp da Delta.io',
+    onde: 'Quando você escolhe falar pelo WhatsApp, a conversa fica no aplicativo da empresa.',
+    uso: 'Atendimento, acompanhamento do pedido e envio de informações que você solicitar.',
+  },
+  {
+    n: 'Web3Forms',
+    onde: 'Guarda uma cópia do envio do formulário pelo período configurado na nossa conta.',
+    uso: 'Somente para entregar o pedido no nosso e-mail. Não usamos para outra finalidade.',
+  },
+  {
+    n: 'Cloudflare',
+    onde: 'Hospeda o site e registra os acessos (endereço IP, data e hora).',
+    uso: 'Manter o site no ar, protegê-lo contra ataques e cumprir o Marco Civil da Internet.',
+  },
+  {
+    n: 'Google Analytics',
+    onde: 'Recebe dados de navegação, como páginas visitadas e tipo de dispositivo.',
+    uso: 'Relatórios agregados de visitas para melhorar o site. Não usamos para publicidade.',
+  },
+  {
+    n: 'hCaptcha',
+    onde: 'Analisa a verificação "Sou humano" no momento do envio do formulário.',
+    uso: 'Bloquear robôs e spam. A Delta.io não guarda esses dados.',
+  },
 ]
 
 const prazos = [
@@ -535,26 +560,31 @@ const direitos = [
             </p>
           </article>
 
-          <article id="compartilhamento" class="dl-card-legal">
+          <article id="armazenamento" class="dl-card-legal">
             <header>
               <span class="dl-num">6</span>
-              <h2>Com quem compartilhamos</h2>
+              <h2>Onde guardamos e como usamos as informações</h2>
             </header>
             <p>
-              Contamos com fornecedores que tratam dados em nosso nome, apenas para as finalidades
-              desta política:
+              Veja onde cada informação fica guardada e para que ela é usada. Só a equipe da
+              Delta.io que precisa da informação para atender você tem acesso a ela.
             </p>
-            <div class="dl-grade3">
-              <div v-for="f in fornecedores" :key="f.n" class="dl-mini">
-                <strong>{{ f.n }}</strong>
-                <span>{{ f.d }}</span>
+            <div class="dl-grade2">
+              <div v-for="a in armazenamento" :key="a.n" class="dl-mini">
+                <strong>{{ a.n }}</strong>
+                <span><b>Onde fica:</b> {{ a.onde }}</span>
+                <span><b>Como usamos:</b> {{ a.uso }}</span>
               </div>
             </div>
+            <p class="dl-destaque">
+              Não vendemos nem cedemos seus dados. Os serviços acima tratam os dados apenas em nome
+              da Delta.io, para as finalidades desta política.
+            </p>
             <p>
-              Alguns desses fornecedores guardam dados em servidores fora do Brasil. Nesses casos, a
-              transferência internacional ocorre nas hipóteses permitidas pela LGPD (art. 33).
-              Também podemos compartilhar dados quando a lei exigir ou por ordem de autoridade
-              judicial ou administrativa.
+              Alguns desses serviços guardam dados em servidores fora do Brasil. Nesses casos, a
+              transferência internacional ocorre nas hipóteses permitidas pela LGPD (art. 33). Só
+              repassamos dados a terceiros quando a lei exigir ou por ordem de autoridade judicial
+              ou administrativa.
             </p>
           </article>
 

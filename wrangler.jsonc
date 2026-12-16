@@ -1,13 +1,26 @@
 {
   "name": "delta-io",
   "compatibility_date": "2026-10-01",
+  // Worker: /api/contato (formulários com Turnstile + e-mail); o resto são os arquivos do site
+  "main": "worker/index.js",
   "build": {
     "command": "bun run build"
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
   },
+  // Cloudflare Email Service: envia os pedidos dos formulários por e-mail
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // Quem recebe os pedidos (endereço de destino verificado no Email Routing)
+    "CONTACT_TO": "suporte.deltaio@gmail.com",
+    // Remetente: precisa ser do domínio com Email Sending ativado
+    "CONTACT_FROM": "site@deltaio.com.br"
+  },
+  // Segredo (não fica no código): npx wrangler secret put TURNSTILE_SECRET
   // Necessário para os previews de branch/Pull Request (`npx wrangler preview`)
   "previews": {}
 }

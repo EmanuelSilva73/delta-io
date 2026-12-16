@@ -3,50 +3,17 @@
 import { DCLogic, useDCLogic } from '../dc'
 import SiteFooter from '../components/SiteFooter.vue'
 import SiteHeader from '../components/SiteHeader.vue'
-import { whatsappHref, whatsappNumber } from '../contact'
-import HCaptcha from '../components/HCaptcha.vue'
+import { whatsappHref } from '../contact'
+import TurnstileWidget from '../components/TurnstileWidget.vue'
+import { TURNSTILE_ON, enviarPedido, verificacaoOk } from '../envio'
 import cajuComemorando from '../../assets/cajuina/modelos/cajuina-comemorando.svg'
 
 const props = {}
-const captchaOn = !!import.meta.env.VITE_WEB3FORMS_KEY
+const captchaOn = TURNSTILE_ON
 
 class Component extends DCLogic {
   state = { step: 0, tipo: 'pref', selo: 'diamante', sent: false, erro: '', zap: '' }
   renderVals() {
-    // ===== Envio dos pedidos: Web3Forms (e-mail) + WhatsApp =====
-    const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || ''
-    const WHATSAPP = whatsappNumber() // VITE_WHATSAPP ou o WhatsApp de Sobre a Delta.io (painel)
-    const keyOk = !!WEB3FORMS_KEY
-    const zapOk = /^\d{12,13}$/.test(WHATSAPP)
-    const enviarPedido = (form, assunto, linhas, extra) => {
-      const texto = linhas.filter(Boolean).join('\n')
-      const zap = zapOk ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto) : ''
-      if (zap) {
-        try {
-          window.open(zap, '_blank', 'noopener')
-        } catch {
-          // navegador bloqueou a janela: a tela de confirmação mostra o botão do WhatsApp
-        }
-      }
-      if (keyOk) {
-        const dados = new FormData(form)
-        const corpo = {
-          access_key: WEB3FORMS_KEY,
-          subject: assunto,
-          from_name: 'Site Delta.io',
-          botcheck: dados.get('botcheck') || '',
-          ...extra,
-        }
-        const cap = dados.get('h-captcha-response')
-        if (cap) corpo['h-captcha-response'] = cap
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(corpo),
-        }).catch(() => {})
-      }
-      return zap
-    }
     const lerForm = (e) => {
       const t = e && (e.currentTarget || e.target)
       return t && t.closest ? t.closest('form') : null
@@ -224,16 +191,14 @@ class Component extends DCLogic {
           return this.setState({ erro: 'Informe um e-mail ou telefone para o retorno.' })
         if (!d.get('consentimento'))
           return this.setState({ erro: 'Marque a concordância com o uso dos dados para enviar.' })
-        if (
-          keyOk &&
-          form.querySelector('[name="h-captcha-response"]') &&
-          !d.get('h-captcha-response')
-        )
-          return this.setState({ erro: 'Confirme a verificação "Sou humano" para enviar.' })
+        if (!verificacaoOk(form))
+          return this.setState({
+            erro: 'Aguarde a verificação de segurança terminar e tente de novo.',
+          })
         const inst = this.state.tipo === 'pref' ? 'Prefeitura' : 'Câmara Municipal'
         const selo = (seloDefs.find((o) => o.id === this.state.selo) || seloDefs[2]).name
         const local = v('d-mun') + (v('uf') ? ' (' + v('uf') + ')' : '')
-        const zap = enviarPedido(
+        const { zap, envio } = enviarPedido(
           form,
           'Pedido de diagnóstico PNTP: ' + inst + ' de ' + local,
           [
@@ -258,6 +223,13 @@ class Component extends DCLogic {
           },
         )
         this.setState({ sent: true, erro: '', zap, nome: v('d-nome').split(' ')[0] })
+        envio.then((ok) => {
+          if (!ok && !zap)
+            this.setState({
+              sent: false,
+              erro: 'Não conseguimos enviar agora. Tente de novo em instantes ou fale com a gente pelo WhatsApp.',
+            })
+        })
       },
       reset: () => this.setState({ sent: false, zap: '' }),
     }
@@ -1835,7 +1807,7 @@ const v = useDCLogic(Component, props)
                   e a LGPD.</span
                 ></label
               >
-              <HCaptcha v-if="captchaOn" />
+              <TurnstileWidget v-if="captchaOn" />
               <template v-if="v.temErro"
                 ><p
                   role="alert"

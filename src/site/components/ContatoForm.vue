@@ -1,8 +1,8 @@
 <script setup>
 // Gerado a partir do design "ContatoForm" (Claude Design). Estilos em src/site/site.css.
 import { DCLogic, useDCLogic } from '../dc'
-import { whatsappNumber } from '../contact'
-import HCaptcha from './HCaptcha.vue'
+import TurnstileWidget from './TurnstileWidget.vue'
+import { TURNSTILE_ON, enviarPedido, verificacaoOk } from '../envio'
 import cajuComemorando from '../../assets/cajuina/modelos/cajuina-comemorando.svg'
 
 const props = defineProps({
@@ -12,45 +12,11 @@ const props = defineProps({
   modal: { type: null, default: undefined },
   onSent: { type: null, default: undefined },
 })
-const captchaOn = !!import.meta.env.VITE_WEB3FORMS_KEY
+const captchaOn = TURNSTILE_ON
 
 class Component extends DCLogic {
   state = { fAud: null, fService: '', sent: false, erro: '', zap: '' }
   renderVals() {
-    // ===== Envio dos pedidos: Web3Forms (e-mail) + WhatsApp =====
-    const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || ''
-    const WHATSAPP = whatsappNumber() // VITE_WHATSAPP ou o WhatsApp de Sobre a Delta.io (painel)
-    const keyOk = !!WEB3FORMS_KEY
-    const zapOk = /^\d{12,13}$/.test(WHATSAPP)
-    const enviarPedido = (form, assunto, linhas, extra) => {
-      const texto = linhas.filter(Boolean).join('\n')
-      const zap = zapOk ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto) : ''
-      if (zap) {
-        try {
-          window.open(zap, '_blank', 'noopener')
-        } catch {
-          // navegador bloqueou a janela: a tela de confirmação mostra o botão do WhatsApp
-        }
-      }
-      if (keyOk) {
-        const dados = new FormData(form)
-        const corpo = {
-          access_key: WEB3FORMS_KEY,
-          subject: assunto,
-          from_name: 'Site Delta.io',
-          botcheck: dados.get('botcheck') || '',
-          ...extra,
-        }
-        const cap = dados.get('h-captcha-response')
-        if (cap) corpo['h-captcha-response'] = cap
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(corpo),
-        }).catch(() => {})
-      }
-      return zap
-    }
     const lerForm = (e) => {
       const t = e && (e.currentTarget || e.target)
       return t && t.closest ? t.closest('form') : null
@@ -119,15 +85,13 @@ class Component extends DCLogic {
           return this.setState({ erro: 'Informe um e-mail ou telefone para o retorno.' })
         if (!d.get('consentimento'))
           return this.setState({ erro: 'Marque a concordância com o uso dos dados para enviar.' })
-        if (
-          keyOk &&
-          form.querySelector('[name="h-captcha-response"]') &&
-          !d.get('h-captcha-response')
-        )
-          return this.setState({ erro: 'Confirme a verificação "Sou humano" para enviar.' })
+        if (!verificacaoOk(form))
+          return this.setState({
+            erro: 'Aguarde a verificação de segurança terminar e tente de novo.',
+          })
         const quem = fAud === 'emp' ? 'Empresa' : 'Prefeitura ou Câmara'
         const servico = this.state.fService || preset || fServices[0]
-        const zap = enviarPedido(
+        const { zap, envio } = enviarPedido(
           form,
           'Nova solicitação de proposta: ' + servico + ' — ' + (v('f-org') || v('f-nome')),
           [
@@ -150,7 +114,16 @@ class Component extends DCLogic {
           },
         )
         this.setState({ sent: true, erro: '', zap, nome: v('f-nome').split(' ')[0] })
-        if (!zap && this.props.onSent) this.props.onSent()
+        envio.then((ok) => {
+          if (ok || zap) {
+            if (!zap && this.props.onSent) this.props.onSent()
+            return
+          }
+          this.setState({
+            sent: false,
+            erro: 'Não conseguimos enviar agora. Tente de novo em instantes ou fale com a gente pelo WhatsApp.',
+          })
+        })
       },
       fReset: () => this.setState({ sent: false, zap: '' }),
     }
@@ -416,7 +389,7 @@ const v = useDCLogic(Component, props)
             e a LGPD.</span
           ></label
         >
-        <HCaptcha v-if="captchaOn" />
+        <TurnstileWidget v-if="captchaOn" />
         <template v-if="v.temErro"
           ><p
             role="alert"

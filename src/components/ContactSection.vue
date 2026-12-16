@@ -77,6 +77,10 @@ function channelAttrs(channel) {
   line-height: 1.7;
 }
 
+.contact-grid > * {
+  min-width: 0;
+}
+
 .contact-actions {
   margin-top: 40px;
 }
@@ -118,6 +122,7 @@ function channelAttrs(channel) {
   margin-top: 2px;
   font-size: 1.1rem;
   white-space: pre-line;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 

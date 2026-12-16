@@ -2,9 +2,7 @@
 import { onMounted } from 'vue'
 import HeroSection from '../components/HeroSection.vue'
 import AboutSection from '../components/AboutSection.vue'
-import BlogSection from '../components/BlogSection.vue'
-import ClientsSection from '../components/ClientsSection.vue'
-import ProjectsSection from '../components/ProjectsSection.vue'
+import SolutionsSection from '../components/SolutionsSection.vue'
 import FollowSection from '../components/FollowSection.vue'
 import ContactSection from '../components/ContactSection.vue'
 import { site } from '../data/site'
@@ -20,9 +18,7 @@ onMounted(() => {
 <template>
   <HeroSection />
   <AboutSection />
-  <BlogSection />
-  <ClientsSection />
-  <ProjectsSection />
+  <SolutionsSection />
   <FollowSection />
   <ContactSection />
 </template>

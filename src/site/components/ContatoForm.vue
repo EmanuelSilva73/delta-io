@@ -3,6 +3,7 @@
 import { DCLogic, useDCLogic } from '../dc'
 import { whatsappNumber } from '../contact'
 import HCaptcha from './HCaptcha.vue'
+import cajuComemorando from '../../assets/cajuina/modelos/cajuina-comemorando.svg'
 
 const props = defineProps({
   accent: { type: null, default: undefined },
@@ -103,6 +104,7 @@ class Component extends DCLogic {
       fOrgLabel: fAud === 'emp' ? 'Empresa' : 'Prefeitura ou Câmara',
       fOrgPh: fAud === 'emp' ? 'Nome da empresa' : 'Ex.: Prefeitura de [cidade]',
       fechaSozinho: inModal && !this.state.zap,
+      nomeOk: this.state.nome ? ', ' + this.state.nome : '',
       temErro: !!this.state.erro,
       erro: this.state.erro,
       temZap: !!this.state.zap,
@@ -147,7 +149,7 @@ class Component extends DCLogic {
             mensagem: v('descricao'),
           },
         )
-        this.setState({ sent: true, erro: '', zap })
+        this.setState({ sent: true, erro: '', zap, nome: v('f-nome').split(' ')[0] })
         if (!zap && this.props.onSent) this.props.onSent()
       },
       fReset: () => this.setState({ sent: false, zap: '' }),
@@ -451,35 +453,164 @@ const v = useDCLogic(Component, props)
           text-align: center;
         "
       >
-        <span
+        <div
           style="
-            width: 64px;
-            height: 64px;
+            position: relative;
+            width: 172px;
+            height: 172px;
             border-radius: 50%;
-            background: #e6edff;
-            color: #1d4ed8;
+            background: radial-gradient(
+              circle at 50% 58%,
+              #ffebd9 0%,
+              #fff6ee 58%,
+              rgba(255, 246, 238, 0) 71%
+            );
             display: flex;
             align-items: center;
             justify-content: center;
           "
-          ><svg
-            width="30"
-            height="30"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            aria-hidden="true"
-          >
-            <path d="m5 12 5 5 9-10"></path></svg
-        ></span>
-        <span style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600"
-          >Recebemos sua solicitação!</span
         >
-        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 360px">
-          Nossa equipe vai analisar o que você precisa e entrar em contato pelo e-mail ou telefone
-          informado.
+          <img
+            :src="cajuComemorando"
+            alt="Cajuína, a mascote da Delta.io, comemorando o envio do pedido"
+            width="150"
+            height="150"
+            style="width: 150px; height: 150px"
+          />
+          <span
+            aria-hidden="true"
+            style="
+              position: absolute;
+              right: 14px;
+              bottom: 16px;
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              background: #16a34a;
+              border: 3px solid #fff;
+              color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              box-shadow: 0 6px 16px -6px rgba(22, 163, 74, 0.6);
+            "
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 12 5 5 9-10"></path></svg
+          ></span>
+        </div>
+        <span
+          style="
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #16a34a;
+          "
+          >Pedido enviado</span
+        >
+        <span
+          style="
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.25;
+            max-width: 400px;
+          "
+          >Obrigado{{ v.nomeOk }}! Seu pedido chegou até a gente.</span
+        >
+        <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569; max-width: 400px">
+          A Cajuína já entregou tudo para a nossa equipe. Veja o que acontece agora:
         </p>
+        <ol
+          aria-label="O que acontece agora"
+          style="
+            list-style: none;
+            margin: 4px 0 0;
+            padding: 16px 18px;
+            width: 100%;
+            max-width: 380px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #e3e8f0;
+            border-radius: 14px;
+          "
+        >
+          <li style="display: flex; align-items: flex-start; gap: 12px">
+            <span
+              style="
+                flex: none;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: #e6edff;
+                color: #1d4ed8;
+                font-size: 13px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              >1</span
+            ><span style="padding-top: 3px">Analisamos o que você precisa.</span>
+          </li>
+          <li style="display: flex; align-items: flex-start; gap: 12px">
+            <span
+              style="
+                flex: none;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: #e6edff;
+                color: #1d4ed8;
+                font-size: 13px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              >2</span
+            ><span style="padding-top: 3px"
+              >Entramos em contato pelo e-mail ou telefone informado.</span
+            >
+          </li>
+          <li style="display: flex; align-items: flex-start; gap: 12px">
+            <span
+              style="
+                flex: none;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: #e6edff;
+                color: #1d4ed8;
+                font-size: 13px;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              >3</span
+            ><span style="padding-top: 3px">Enviamos a proposta com prazos e valores.</span>
+          </li>
+        </ol>
+        <span style="font-size: 13px; color: #64748b"
+          >Atendimento de segunda a sexta, das 8h às 18h.</span
+        >
         <template v-if="v.temZap"
           ><p
             style="margin: 0; font-size: 14px; line-height: 1.6; color: #475569; max-width: 360px"

@@ -406,6 +406,95 @@ const v = useDCLogic(Component, props)
               Acompanhamos se o site está no ar e agimos rápido.
             </p>
           </div>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              style="
+                flex: none;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: #e6edff;
+                color: #1d4ed8;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M14 7a4 4 0 0 0-5.6 4.9L4 16.3V20h3.7l4.4-4.4A4 4 0 0 0 17 10l-2.5 2.5-2-2L15 8"
+                ></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">Sem preocupação técnica</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              Você cuida do seu negócio enquanto a Delta.io cuida da parte técnica do site.
+            </p>
+          </div>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              style="
+                flex: none;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: #ffebd9;
+                color: #b4530f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 14v-2a8 8 0 0 1 16 0v2 M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2z M20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z M17 16v1a3 3 0 0 1-3 3h-2"
+                ></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">Suporte da Delta.io</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              Equipe capacitada para tirar dúvidas, orientar e resolver problemas, de segunda a
+              sexta, das 8h às 18h.
+            </p>
+          </div>
         </div>
       </div>
     </section>

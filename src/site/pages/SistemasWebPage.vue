@@ -406,6 +406,95 @@ const v = useDCLogic(Component, props)
               Publicação em produção e melhorias contínuas depois da entrega.
             </p>
           </div>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              style="
+                flex: none;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: #e6edff;
+                color: #1d4ed8;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M9 12l2 2 4-4"
+                ></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">Segurança e LGPD</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              Conexão segura, controle de acesso e cuidado com os dados pessoais, conforme a LGPD.
+            </p>
+          </div>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              style="
+                flex: none;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: #ffebd9;
+                color: #b4530f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 12a8 8 0 0 1 14-5.3 M20 12a8 8 0 0 1-14 5.3 M18 3v4h-4 M6 21v-4h4"
+                ></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">Suporte da Delta.io</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              Equipe capacitada para tirar dúvidas, orientar e resolver problemas, de segunda a
+              sexta, das 8h às 18h.
+            </p>
+          </div>
         </div>
       </div>
     </section>

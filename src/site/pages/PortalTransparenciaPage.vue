@@ -408,6 +408,96 @@ const v = useDCLogic(Component, props)
               Estrutura alinhada aos critérios avaliados pelos Tribunais de Contas.
             </p>
           </div>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              style="
+                flex: none;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: #e6edff;
+                color: #1d4ed8;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M5 9l7 2 7-2 M12 11v4 M9 21l3-6 3 6"
+                ></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">Acessível para todos</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              Funciona no celular e segue boas práticas de acessibilidade: contraste, leitura de
+              tela e navegação pelo teclado.
+            </p>
+          </div>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              style="
+                flex: none;
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: #ffebd9;
+                color: #b4530f;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9z"
+                ></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">Suporte da Delta.io</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              Equipe capacitada para tirar dúvidas, orientar e resolver problemas, de segunda a
+              sexta, das 8h às 18h.
+            </p>
+          </div>
         </div>
       </div>
     </section>

@@ -191,4 +191,24 @@ export const siteRoutes = [
         'Compromisso da Delta.io com a acessibilidade digital: recursos do site, atalhos de navegação e como relatar dificuldades.',
     },
   },
+  {
+    path: '/termos-de-uso',
+    name: 'site-termosdeuso',
+    component: () => import('./pages/TermosDeUsoPage.vue'),
+    meta: {
+      title: 'Termos de uso | Delta.io',
+      description:
+        'Regras de uso do site da Delta.io: uso permitido, propostas, propriedade intelectual, responsabilidade e legislação aplicável.',
+    },
+  },
+  {
+    path: '/lgpd',
+    name: 'site-lgpd',
+    component: () => import('./pages/LgpdPage.vue'),
+    meta: {
+      title: 'LGPD na Delta.io | Proteção de dados pessoais',
+      description:
+        'O que é a LGPD, como a Delta.io protege os dados pessoais e como exercer seus direitos de acesso, correção e exclusão.',
+    },
+  },
 ]

@@ -41,6 +41,8 @@ const grupos = [
     links: [
       { href: '/acessibilidade', nome: 'Acessibilidade' },
       { href: '/politica-de-privacidade', nome: 'Política de privacidade' },
+      { href: '/termos-de-uso', nome: 'Termos de uso' },
+      { href: '/lgpd', nome: 'LGPD' },
       { href: '/mapa-do-site', nome: 'Mapa do site' },
     ],
   },

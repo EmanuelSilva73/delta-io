@@ -580,3 +580,7 @@ html.dl-contraste .dl-site [role='tablist'] button[aria-selected='true'] span {
     line-height: 1.45 !important;
   }
 }
+
+.dl-site .dl-check-nao svg {
+  stroke: #b42318;
+}

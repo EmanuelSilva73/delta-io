@@ -30,6 +30,8 @@ const colunas = computed(() => [
     links: [
       { nome: 'Acessibilidade', href: '/acessibilidade' },
       { nome: 'Política de privacidade', href: '/politica-de-privacidade' },
+      { nome: 'Termos de uso', href: '/termos-de-uso' },
+      { nome: 'LGPD', href: '/lgpd' },
       { nome: 'Mapa do site', href: '/mapa-do-site' },
     ],
   },

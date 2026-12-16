@@ -1,7 +1,7 @@
 <script setup>
 // Gerado a partir do design "Header" (Claude Design). Estilos em src/site/site.css.
 import { DCLogic, useDCLogic } from '../dc'
-import { hasAnySocial, hasSocial, socialLink } from '../contact'
+import { socialLink } from '../contact'
 import SiteLogo from './SiteLogo.vue'
 import { alternarContraste, aumentarFonte, contraste, diminuirFonte, fonteNormal } from '../a11y'
 
@@ -370,15 +370,11 @@ const v = useDCLogic(Component, props)
           >
         </div>
         <div style="display: flex; align-items: center; gap: 6px">
-          <span
-            v-if="hasAnySocial()"
-            class="dl-top-txt"
-            style="font-size: 13px; color: #475569; margin-right: 6px"
+          <span class="dl-top-txt" style="font-size: 13px; color: #475569; margin-right: 6px"
             >Siga a Delta.io</span
           >
           <a
             class="hv-nav"
-            v-if="hasSocial('Instagram')"
             v-bind="socialLink('Instagram')"
             aria-label="Instagram"
             style="
@@ -407,7 +403,6 @@ const v = useDCLogic(Component, props)
               ></path></svg></a
           ><a
             class="hv-nav"
-            v-if="hasSocial('Facebook')"
             v-bind="socialLink('Facebook')"
             aria-label="Facebook"
             style="
@@ -434,7 +429,6 @@ const v = useDCLogic(Component, props)
               <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"></path></svg></a
           ><a
             class="hv-nav"
-            v-if="hasSocial('LinkedIn')"
             v-bind="socialLink('LinkedIn')"
             aria-label="LinkedIn"
             style="
@@ -463,7 +457,6 @@ const v = useDCLogic(Component, props)
               ></path></svg></a
           ><a
             class="hv-nav"
-            v-if="hasSocial('YouTube')"
             v-bind="socialLink('YouTube')"
             aria-label="YouTube"
             style="
@@ -492,7 +485,6 @@ const v = useDCLogic(Component, props)
               ></path></svg></a
           ><a
             class="hv-nav"
-            v-if="hasSocial('WhatsApp')"
             v-bind="socialLink('WhatsApp')"
             aria-label="WhatsApp"
             style="

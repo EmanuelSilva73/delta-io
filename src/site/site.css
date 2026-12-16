@@ -574,3 +574,9 @@ html.dl-contraste .dl-site [role='tablist'] button[aria-selected='true'] span {
 .dl-contraste .dl-site img {
   filter: none;
 }
+@media (max-width: 760px) {
+  .dl-site [aria-label='Aviso de cookies'] p {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+}

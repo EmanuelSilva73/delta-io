@@ -2,7 +2,7 @@
 // Rodapé do site: 4 colunas (Delta.io · Serviços e consultoria · Acessibilidade e privacidade ·
 // Contato e suporte). Contatos e redes vêm de "Sobre a Delta.io" no painel (src/site/contact.js).
 import { computed } from 'vue'
-import { contactValue, hasSocial, socialLink, whatsappHref } from '../contact'
+import { contactValue, socialLink, whatsappHref } from '../contact'
 import SiteLogo from './SiteLogo.vue'
 
 const props = defineProps({
@@ -57,7 +57,7 @@ const REDES = [
     d: 'M4 20l1.3-3.9A8 8 0 1 1 8 19z M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z',
   },
 ]
-const redes = computed(() => REDES.filter((r) => hasSocial(r.nome)))
+const redes = REDES
 
 const linkStyle = 'color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 4px 0'
 const tituloStyle =
@@ -98,7 +98,7 @@ const tituloStyle =
             <a class="hv-flink" href="/sobre" :style="linkStyle">Sobre a Delta.io</a>
             <a class="hv-flink" :href="h('#para-quem')" :style="linkStyle">Para quem fazemos</a>
           </nav>
-          <div v-if="redes.length" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <a
               v-for="r in redes"
               :key="r.nome"

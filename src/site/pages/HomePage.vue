@@ -16,13 +16,20 @@ class Component extends DCLogic {
   state = {
     slide: 0,
     aud: 'pub',
-    cookiesOpen: true,
+    cookiesOpen: false,
     custom: false,
     analytics: false,
     marketing: false,
   }
   componentDidMount() {
     this.start()
+    let ok = false
+    try {
+      ok = localStorage.getItem('dl-cookies') === 'ok'
+    } catch {
+      // navegador sem armazenamento: mostra o aviso
+    }
+    if (!ok) this.setState({ cookiesOpen: true })
   }
   componentWillUnmount() {
     clearInterval(this.timer)
@@ -44,6 +51,11 @@ class Component extends DCLogic {
       toggleAnalytics: () => this.setState({ analytics: !this.state.analytics }),
       toggleMarketing: () => this.setState({ marketing: !this.state.marketing }),
       acceptAll: () => {
+        try {
+          localStorage.setItem('dl-cookies', 'ok')
+        } catch {
+          // sem armazenamento: o aviso volta na próxima visita
+        }
         this.setState({ analytics: true, marketing: true })
         close()
       },
@@ -1748,11 +1760,11 @@ const v = useDCLogic(Component, props)
     <!-- FOOTER -->
     <SiteFooter :accent="v.accent" :caju="v.caju" :home="true" :on-cookies="v.openCookies" />
 
-    <!-- COOKIES / LGPD -->
+    <!-- COOKIES / LGPD: aviso simples, uma linha -->
     <template v-if="v.cookiesOpen">
       <div
-        role="dialog"
-        aria-label="Aviso de cookies e privacidade"
+        role="region"
+        aria-label="Aviso de cookies"
         style="
           position: fixed;
           left: 0;
@@ -1761,220 +1773,47 @@ const v = useDCLogic(Component, props)
           z-index: 100;
           background: #ffffff;
           border-top: 1px solid #e3e8f0;
-          box-shadow: 0 -16px 40px -16px rgba(15, 27, 45, 0.35);
+          box-shadow: 0 -10px 30px -18px rgba(15, 27, 45, 0.35);
         "
       >
         <div
           style="
             max-width: 1200px;
             margin: 0 auto;
-            padding: 24px 32px;
+            padding: 10px 20px;
+            box-sizing: border-box;
             display: flex;
-            flex-direction: column;
-            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 20px;
           "
         >
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px">
-            <div
-              style="
-                flex: 1 1 520px;
-                min-width: 0;
-                display: flex;
-                gap: 16px;
-                align-items: flex-start;
-              "
-            >
-              <span
-                style="
-                  flex: none;
-                  width: 44px;
-                  height: 44px;
-                  border-radius: 12px;
-                  background: #ffebd9;
-                  color: #b4530f;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                "
-                ><svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3z M8.5 11.5h.01 M12 16h.01 M15.5 13.5h.01 M9 15.5h.01"
-                  ></path></svg
-              ></span>
-              <div style="display: flex; flex-direction: column; gap: 4px">
-                <span style="font-weight: 600; font-size: 16px; color: #0f1b2d"
-                  >Sua privacidade importa</span
-                >
-                <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #475569">
-                  Usamos cookies para o site funcionar, entender como ele é usado e melhorar sua
-                  experiência, em conformidade com a Lei Geral de Proteção de Dados (Lei nº
-                  13.709/2018). Você pode aceitar todos, recusar os opcionais ou escolher o que
-                  permitir. Saiba mais na nossa <a href="#">Política de privacidade</a>.
-                </p>
-              </div>
-            </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px">
-              <button
-                class="hv-soft"
-                type="button"
-                @click="v.toggleCustom"
-                style="
-                  min-height: 44px;
-                  padding: 0 18px;
-                  border-radius: 10px;
-                  border: 1px solid #d5dce6;
-                  background: #fff;
-                  color: #0f1b2d;
-                  font:
-                    600 14px Inter,
-                    system-ui,
-                    sans-serif;
-                  cursor: pointer;
-                "
-              >
-                Personalizar
-              </button>
-              <button
-                class="hv-soft"
-                type="button"
-                @click="v.rejectAll"
-                style="
-                  min-height: 44px;
-                  padding: 0 18px;
-                  border-radius: 10px;
-                  border: 1px solid #d5dce6;
-                  background: #fff;
-                  color: #0f1b2d;
-                  font:
-                    600 14px Inter,
-                    system-ui,
-                    sans-serif;
-                  cursor: pointer;
-                "
-              >
-                Recusar opcionais
-              </button>
-              <button
-                class="hv-primary"
-                type="button"
-                @click="v.acceptAll"
-                :style="`min-height: 44px; padding: 0 22px; border-radius: 10px; border: 0; background: ${v.accent}; color: #fff; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer`"
-              >
-                Aceitar todos
-              </button>
-            </div>
-          </div>
-          <template v-if="v.custom">
-            <div
-              style="
-                border-top: 1px solid #eef2f7;
-                padding-top: 16px;
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-                gap: 12px;
-              "
-            >
-              <label
-                style="
-                  display: flex;
-                  gap: 12px;
-                  align-items: flex-start;
-                  background: #f6f8fb;
-                  border-radius: 12px;
-                  padding: 14px 16px;
-                "
-                ><input
-                  type="checkbox"
-                  :checked="true"
-                  :disabled="true"
-                  :style="`width: 20px; height: 20px; margin: 2px 0 0; accent-color: ${v.accent}`"
-                /><span style="display: flex; flex-direction: column; gap: 2px"
-                  ><span style="font-weight: 600; font-size: 14px; color: #0f1b2d"
-                    >Necessários · sempre ativos</span
-                  ><span style="font-size: 13px; line-height: 1.5; color: #475569"
-                    >Garantem o funcionamento e a segurança do site.</span
-                  ></span
-                ></label
-              >
-              <label
-                style="
-                  display: flex;
-                  gap: 12px;
-                  align-items: flex-start;
-                  background: #f6f8fb;
-                  border-radius: 12px;
-                  padding: 14px 16px;
-                  cursor: pointer;
-                "
-                ><input
-                  type="checkbox"
-                  :checked="v.analytics"
-                  @change="v.toggleAnalytics"
-                  :style="`width: 20px; height: 20px; margin: 2px 0 0; accent-color: ${v.accent}`"
-                /><span style="display: flex; flex-direction: column; gap: 2px"
-                  ><span style="font-weight: 600; font-size: 14px; color: #0f1b2d"
-                    >Estatísticas</span
-                  ><span style="font-size: 13px; line-height: 1.5; color: #475569"
-                    >Medem visitas de forma agregada para melhorarmos o conteúdo.</span
-                  ></span
-                ></label
-              >
-              <label
-                style="
-                  display: flex;
-                  gap: 12px;
-                  align-items: flex-start;
-                  background: #f6f8fb;
-                  border-radius: 12px;
-                  padding: 14px 16px;
-                  cursor: pointer;
-                "
-                ><input
-                  type="checkbox"
-                  :checked="v.marketing"
-                  @change="v.toggleMarketing"
-                  :style="`width: 20px; height: 20px; margin: 2px 0 0; accent-color: ${v.accent}`"
-                /><span style="display: flex; flex-direction: column; gap: 2px"
-                  ><span style="font-weight: 600; font-size: 14px; color: #0f1b2d">Marketing</span
-                  ><span style="font-size: 13px; line-height: 1.5; color: #475569"
-                    >Permitem mostrar conteúdos e anúncios mais relevantes para você.</span
-                  ></span
-                ></label
-              >
-              <div style="display: flex; align-items: center; justify-content: flex-end">
-                <button
-                  type="button"
-                  class="hv-primary"
-                  @click="v.savePrefs"
-                  style="
-                    min-height: 44px;
-                    padding: 0 22px;
-                    border-radius: 10px;
-                    border: 0;
-                    background: #0f1b2d;
-                    color: #fff;
-                    font:
-                      600 14px Inter,
-                      system-ui,
-                      sans-serif;
-                    cursor: pointer;
-                  "
-                >
-                  Salvar preferências
-                </button>
-              </div>
-            </div>
-          </template>
+          <p style="margin: 0; flex: 1 1 200px; font-size: 14px; line-height: 1.5; color: #334155">
+            Usamos cookies para melhorar sua experiência, conforme a LGPD.
+            <a href="#" style="color: #1d4ed8; font-weight: 600">Política de privacidade</a>
+          </p>
+          <button
+            class="hv-primary"
+            type="button"
+            @click="v.acceptAll"
+            style="
+              flex: none;
+              min-height: 38px;
+              padding: 0 22px;
+              border: 0;
+              border-radius: 10px;
+              background: #1d4ed8;
+              color: #fff;
+              font:
+                600 14px Inter,
+                system-ui,
+                sans-serif;
+              cursor: pointer;
+            "
+          >
+            Entendi
+          </button>
         </div>
       </div>
     </template>

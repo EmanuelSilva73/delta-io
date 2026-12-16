@@ -175,19 +175,6 @@
   .dl-site [aria-hidden='true'][style*='top: 27px'] {
     display: none;
   }
-  .dl-site [aria-label='Aviso de cookies e privacidade'] > div {
-    padding: 14px 16px !important;
-    gap: 12px !important;
-  }
-  .dl-site [aria-label='Aviso de cookies e privacidade'] span[style*='width: 44px'] {
-    display: none !important;
-  }
-  .dl-site [aria-label='Aviso de cookies e privacidade'] p {
-    font-size: 13px !important;
-  }
-  .dl-site [aria-label='Aviso de cookies e privacidade'] button {
-    flex: 1 1 auto;
-  }
 }
 .dl-site .hv-primary,
 .dl-site .hv-soft,

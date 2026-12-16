@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /deltaio
+
+Sitemap: https://deltaio.com.br/sitemap.xml

@@ -62,10 +62,23 @@ const v = useDCLogic(Component, props)
       >
         <div style="display: flex; flex-direction: column; gap: 16px">
           <SiteLogo variant="dark" :size="40" />
-          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #cbd5e1; max-width: 280px">
-            Sites institucionais, Portal da Transparência, Ouvidoria, e-SIC, Diário Oficial e
-            consultoria PNTP para empresas, prefeituras e câmaras.
-          </p>
+          <address
+            style="
+              font-style: normal;
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              font-size: 14px;
+              line-height: 1.55;
+              color: #cbd5e1;
+            "
+          >
+            <span v-if="contactValue('endereco')">{{ contactValue('endereco') }}</span
+            ><span v-else>[ENDEREÇO COMPLETO]<br />[CIDADE / UF] · CEP [00000-000]</span>
+            <span>{{ contactValue('email', '[contato@deltaio.com.br]') }}</span>
+            <span>{{ contactValue('whatsapp', '[(00) 00000-0000]') }}</span>
+            <span>CNPJ [00.000.000/0000-00]</span>
+          </address>
           <div style="display: flex; gap: 8px">
             <a
               class="hv-dark"
@@ -243,17 +256,7 @@ const v = useDCLogic(Component, props)
             >Contato</a
           >
         </nav>
-        <address
-          style="
-            font-style: normal;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            font-size: 14px;
-            line-height: 1.55;
-            color: #cbd5e1;
-          "
-        >
+        <nav aria-label="Privacidade" style="display: flex; flex-direction: column; gap: 8px">
           <h3
             style="
               margin: 0;
@@ -261,17 +264,24 @@ const v = useDCLogic(Component, props)
               font-size: 15px;
               font-weight: 600;
               color: #fff;
-              padding-bottom: 4px;
+              padding-bottom: 6px;
             "
           >
-            Contato
+            Privacidade
           </h3>
-          <span v-if="contactValue('endereco')">{{ contactValue('endereco') }}</span
-          ><span v-else>Sedes em Serra Talhada (PE), Teresina (PI) e Araripina (PE)</span>
-          <span v-if="contactValue('email')">{{ contactValue('email') }}</span>
-          <span v-if="contactValue('whatsapp')">{{ contactValue('whatsapp') }}</span>
-          <span>Segunda a sexta, das 8h às 18h</span>
-        </address>
+          <a
+            class="hv-flink"
+            href="/politica-de-privacidade"
+            style="color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 4px 0"
+            >Política de privacidade</a
+          >
+          <a
+            class="hv-flink"
+            href="/mapa-do-site"
+            style="color: #cbd5e1; text-decoration: none; font-size: 14px; padding: 4px 0"
+            >Mapa do site</a
+          >
+        </nav>
       </div>
       <div
         style="

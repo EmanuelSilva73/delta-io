@@ -410,7 +410,10 @@ const v = useDCLogic(Component, props)
             :style="`width: 20px; height: 20px; margin: 0; flex: none; accent-color: ${v.accent}`"
           /><span
             >Concordo com o uso dos meus dados para receber o retorno deste contato, conforme a
-            LGPD.</span
+            <a href="/politica-de-privacidade" target="_blank" rel="noopener"
+              >Política de privacidade</a
+            >
+            e a LGPD.</span
           ></label
         >
         <HCaptcha v-if="captchaOn" />

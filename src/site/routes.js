@@ -161,4 +161,24 @@ export const siteRoutes = [
         'Cuidamos do seu site depois de pronto: hospedagem, atualizações, backups e ajustes quando você precisar.',
     },
   },
+  {
+    path: '/politica-de-privacidade',
+    name: 'site-politicaprivacidade',
+    component: () => import('./pages/PoliticaPrivacidadePage.vue'),
+    meta: {
+      title: 'Política de privacidade | Delta.io',
+      description:
+        'Como a Delta.io coleta, usa, compartilha e protege dados pessoais no site, conforme a LGPD, e como exercer seus direitos.',
+    },
+  },
+  {
+    path: '/mapa-do-site',
+    name: 'site-mapadosite',
+    component: () => import('./pages/MapaDoSitePage.vue'),
+    meta: {
+      title: 'Mapa do site | Delta.io',
+      description:
+        'Todas as páginas do site da Delta.io: serviços para prefeituras, câmaras e empresas.',
+    },
+  },
 ]

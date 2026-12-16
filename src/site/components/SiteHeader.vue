@@ -2,6 +2,7 @@
 // Gerado a partir do design "Header" (Claude Design). Estilos em src/site/site.css.
 import { DCLogic, useDCLogic } from '../dc'
 import { socialLink } from '../contact'
+import SiteLogo from './SiteLogo.vue'
 
 const props = defineProps({
   accent: { type: null, default: undefined },
@@ -390,25 +391,7 @@ const v = useDCLogic(Component, props)
         aria-label="Delta.io — página inicial"
         style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0f1b2d"
       >
-        <span
-          :style="`width: 40px; height: 40px; border-radius: 10px; background: ${v.accent}; display: flex; align-items: center; justify-content: center`"
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#fff"
-            stroke-width="2.4"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 4 21 20H3Z"></path>
-          </svg>
-        </span>
-        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px"
-          >Delta<span :style="`color: ${v.accent}`">.io</span></span
-        >
+        <SiteLogo variant="light" :size="40" />
       </a>
       <button
         type="button"

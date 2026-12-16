@@ -2,6 +2,7 @@
 // Gerado a partir do design "Footer" (Claude Design). Estilos em src/site/site.css.
 import { DCLogic, useDCLogic } from '../dc'
 import { contactValue, socialLink } from '../contact'
+import SiteLogo from './SiteLogo.vue'
 
 const props = defineProps({
   accent: { type: null, default: undefined },
@@ -60,15 +61,7 @@ const v = useDCLogic(Component, props)
         "
       >
         <div style="display: flex; flex-direction: column; gap: 16px">
-          <span
-            style="
-              font-family: 'Space Grotesk', sans-serif;
-              font-weight: 700;
-              font-size: 22px;
-              color: #fff;
-            "
-            >Delta<span :style="`color: ${v.caju}`">.io</span></span
-          >
+          <SiteLogo variant="dark" :size="40" />
           <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #cbd5e1; max-width: 280px">
             Sites institucionais, Portal da Transparência, Ouvidoria, e-SIC, Diário Oficial e
             consultoria PNTP para empresas, prefeituras e câmaras.

@@ -5,15 +5,12 @@ import { computed } from 'vue'
 import { contactValue, socialLink, whatsappHref } from '../contact'
 import SiteLogo from './SiteLogo.vue'
 
-const props = defineProps({
+defineProps({
   accent: { type: null, default: undefined },
   caju: { type: null, default: undefined },
   home: { type: null, default: undefined },
   onCookies: { type: null, default: undefined },
 })
-
-const home = computed(() => props.home ?? true)
-const h = (ancora) => (home.value ? ancora : '/' + ancora)
 
 const colunas = computed(() => [
   {
@@ -93,11 +90,6 @@ const tituloStyle =
             Empresa de tecnologia que aproxima instituições das pessoas. Sedes em Serra Talhada
             (PE), Teresina (PI) e Araripina (PE), com atendimento em todo o Brasil.
           </p>
-          <nav aria-label="Delta.io" style="display: flex; flex-direction: column; gap: 4px">
-            <a class="hv-flink" :href="h('#inicio')" :style="linkStyle">Início</a>
-            <a class="hv-flink" href="/sobre" :style="linkStyle">Sobre a Delta.io</a>
-            <a class="hv-flink" :href="h('#para-quem')" :style="linkStyle">Para quem fazemos</a>
-          </nav>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
             <a
               v-for="r in redes"
@@ -190,23 +182,6 @@ const tituloStyle =
                 align-items: center;
               "
               >Falar com o suporte</a
-            >
-            <a
-              class="hv-dark"
-              :href="h('#contato')"
-              style="
-                min-height: 40px;
-                padding: 0 16px;
-                border-radius: 10px;
-                border: 1px solid #243247;
-                color: #e2e8f0;
-                font-size: 14px;
-                font-weight: 600;
-                text-decoration: none;
-                display: flex;
-                align-items: center;
-              "
-              >Fale conosco</a
             >
           </div>
         </div>

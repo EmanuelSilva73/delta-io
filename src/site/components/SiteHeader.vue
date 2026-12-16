@@ -173,7 +173,7 @@ class Component extends DCLogic {
       hServicos: '/servicos',
       hPara: h('#para-quem'),
       hContato: h('#contato'),
-      hTransp: home ? '#transparencia' : '/consultoria-pntp',
+      hTransp: '/consultoria-pntp',
       onCookies: this.props.onCookies ?? (() => {}),
       menuOpen: this.state.menuOpen ? 'true' : 'false',
       menuIcon: this.state.menuOpen ? 'M6 6l12 12 M18 6 6 18' : 'M4 7h16 M4 12h16 M4 17h16',
@@ -369,7 +369,7 @@ const v = useDCLogic(Component, props)
             >Atendimento: segunda a sexta, das 8h às 18h</span
           >
         </div>
-        <div style="display: flex; align-items: center; gap: 6px">
+        <div style="display: flex; align-items: center; gap: 6px; margin-left: auto">
           <span class="dl-top-txt" style="font-size: 13px; color: #475569; margin-right: 6px"
             >Siga a Delta.io</span
           >
@@ -585,7 +585,7 @@ const v = useDCLogic(Component, props)
           >Serviços</a
         >
         <a class="hv-nav" :href="v.hTransp" style="color: #334155; text-decoration: none"
-          >Transparência pública</a
+          >Consultoria PNTP</a
         >
         <a class="hv-nav" :href="v.hPara" style="color: #334155; text-decoration: none"
           >Para quem</a

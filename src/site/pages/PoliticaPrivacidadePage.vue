@@ -1,35 +1,191 @@
 <script setup>
-// Política de privacidade da Delta.io (LGPD - Lei nº 13.709/2018 e Marco Civil da Internet - Lei nº 12.965/2014).
-// Estrutura inspirada em portais públicos, adaptada para empresa privada.
+// Política de privacidade da Delta.io (LGPD - Lei nº 13.709/2018 e Marco Civil da Internet - Lei nº 12.965/2014),
+// no mesmo padrão visual das outras páginas do site. Estilos de .dl-card-legal em src/site/site.css.
 import { computed } from 'vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SiteHeader from '../components/SiteHeader.vue'
-import { contactValue } from '../contact'
+import { contactValue, whatsappHref } from '../contact'
 
 const ATUALIZADA_EM = '16 de dezembro de 2026'
 const email = computed(() => contactValue('email', 'suporte.deltaio@gmail.com'))
+const imprimir = () => window.print()
+
+const AZUL = { bg: '#e6edff', fg: '#1d4ed8' }
+const LARANJA = { bg: '#ffebd9', fg: '#b4530f' }
+const ICON = {
+  doc: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h4',
+  alvo: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M12 12h.01',
+  escudo: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M9 12l2 2 4-4',
+  pessoa: 'M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M4 21a8 8 0 0 1 16 0',
+  cookie:
+    'M12 3a9 9 0 1 0 9 9 3 3 0 0 1-3-3 3 3 0 0 1-3-3 3 3 0 0 1-3-3z M8.5 12h.01 M12 16h.01 M15.5 13.5h.01',
+  grafico: 'M4 20V10 M10 20V4 M16 20v-7 M22 20H2',
+  robo: 'M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3z M12 4v4 M9 13h.01 M15 13h.01',
+  imprimir:
+    'M7 9V3h10v6 M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M7 14h10v7H7z',
+}
+const CHECK = 'm5 12 5 5 9-10'
+
+const resumo = [
+  {
+    titulo: 'Só o necessário',
+    texto: 'Pedimos apenas os dados que precisamos para responder e atender você.',
+    icon: ICON.doc,
+    cor: AZUL,
+  },
+  {
+    titulo: 'Uso com finalidade clara',
+    texto: 'Usamos seus dados para responder pedidos, preparar propostas e prestar serviços.',
+    icon: ICON.alvo,
+    cor: LARANJA,
+  },
+  {
+    titulo: 'Não vendemos dados',
+    texto: 'Seus dados nunca são vendidos e só vão para fornecedores que fazem o site funcionar.',
+    icon: ICON.escudo,
+    cor: AZUL,
+  },
+  {
+    titulo: 'Você no controle',
+    texto: 'Peça acesso, correção ou exclusão dos seus dados quando quiser, sem custo.',
+    icon: ICON.pessoa,
+    cor: LARANJA,
+  },
+]
 
 const secoes = [
   { id: 'quem-somos', titulo: 'Quem somos' },
-  { id: 'lgpd', titulo: 'Sobre a Lei Geral de Proteção de Dados' },
+  { id: 'lgpd', titulo: 'Sobre a LGPD' },
   { id: 'dados-coletados', titulo: 'Quais dados coletamos' },
-  { id: 'finalidades', titulo: 'Para que usamos os dados e com qual base legal' },
-  { id: 'cookies', titulo: 'Dados de navegação e cookies' },
+  { id: 'finalidades', titulo: 'Para que usamos e base legal' },
+  { id: 'cookies', titulo: 'Navegação e cookies' },
   { id: 'compartilhamento', titulo: 'Com quem compartilhamos' },
   { id: 'retencao', titulo: 'Por quanto tempo guardamos' },
   { id: 'seguranca', titulo: 'Como protegemos os dados' },
-  { id: 'direitos', titulo: 'Seus direitos como titular' },
+  { id: 'direitos', titulo: 'Seus direitos' },
   { id: 'contato', titulo: 'Canal de privacidade' },
-  { id: 'atualizacoes', titulo: 'Atualizações desta política' },
+  { id: 'atualizacoes', titulo: 'Atualizações' },
 ]
 
-const imprimir = () => window.print()
+const coletados = [
+  {
+    t: 'Dados que você nos informa',
+    itens: [
+      [
+        'Contato e proposta:',
+        'nome, empresa, prefeitura ou câmara, e-mail, telefone, serviço de interesse e a descrição do pedido.',
+      ],
+      [
+        'Diagnóstico PNTP:',
+        'instituição, município, nome, cargo, e-mail, telefone, endereço do portal e selo desejado.',
+      ],
+      ['WhatsApp e e-mail:', 'o que você decidir enviar à nossa equipe.'],
+    ],
+  },
+  {
+    t: 'Dados coletados automaticamente',
+    itens: [
+      [
+        'Navegação:',
+        'endereço IP, data e hora do acesso, navegador, dispositivo, páginas visitadas e origem do acesso.',
+      ],
+      [
+        'Cookies:',
+        'pequenos arquivos que ajudam o site a funcionar e a medir o uso (veja o item 5).',
+      ],
+    ],
+  },
+]
+
+const finalidades = [
+  {
+    t: 'Responder ao seu contato e preparar propostas',
+    b: 'Consentimento e procedimentos preliminares a um contrato (art. 7º, I e V)',
+  },
+  {
+    t: 'Prestar os serviços contratados e manter o relacionamento',
+    b: 'Execução de contrato (art. 7º, V)',
+  },
+  { t: 'Medir o uso do site e melhorar o conteúdo', b: 'Legítimo interesse (art. 7º, IX)' },
+  { t: 'Proteger o site contra spam, fraudes e ataques', b: 'Legítimo interesse (art. 7º, IX)' },
+  {
+    t: 'Guardar registros de acesso e atender autoridades',
+    b: 'Obrigação legal (art. 7º, II, e art. 15 do Marco Civil da Internet)',
+  },
+]
+
+const cookies = [
+  {
+    t: 'Necessários',
+    d: 'Lembram que você já viu o aviso de cookies, para ele não aparecer em toda visita.',
+    icon: ICON.cookie,
+    cor: AZUL,
+  },
+  {
+    t: 'Estatísticos',
+    d: 'Google Analytics: conta visitas e páginas mais acessadas, de forma agregada. Não usamos para publicidade.',
+    icon: ICON.grafico,
+    cor: LARANJA,
+  },
+  {
+    t: 'Segurança',
+    d: 'hCaptcha: verifica nos formulários se quem envia é uma pessoa, e não um robô.',
+    icon: ICON.robo,
+    cor: AZUL,
+  },
+]
+
+const fornecedores = [
+  { n: 'Cloudflare', d: 'Hospedagem e proteção do site' },
+  { n: 'Web3Forms', d: 'Recebimento dos formulários por e-mail' },
+  { n: 'hCaptcha', d: 'Verificação contra robôs' },
+  { n: 'Google Analytics', d: 'Estatísticas de acesso' },
+  { n: 'WhatsApp (Meta)', d: 'Conversas que você escolher iniciar' },
+]
+
+const prazos = [
+  {
+    v: 'Até 12 meses',
+    t: 'Pedidos de contato e proposta',
+    d: 'Pelo tempo necessário para responder e negociar. Sem contratação, eliminamos em até 12 meses após o último contato.',
+  },
+  {
+    v: 'Prazo legal',
+    t: 'Dados de clientes',
+    d: 'Durante o contrato e, depois dele, pelo prazo que a lei exigir, como as obrigações fiscais e contábeis.',
+  },
+  {
+    v: '6 meses',
+    t: 'Registros de acesso ao site',
+    d: 'Como determina o art. 15 do Marco Civil da Internet.',
+  },
+]
+
+const seguranca = [
+  'Conexão segura (HTTPS) em todo o site.',
+  'Acesso restrito à equipe que precisa dos dados, com senhas fortes.',
+  'Fornecedores com boas práticas de segurança e proteção de dados.',
+  'Em caso de incidente de segurança com risco aos titulares, comunicamos a Autoridade Nacional de Proteção de Dados (ANPD) e as pessoas afetadas.',
+]
+
+const direitos = [
+  'Confirmação de que tratamos seus dados',
+  'Acesso aos seus dados',
+  'Correção de dados incompletos, inexatos ou desatualizados',
+  'Anonimização, bloqueio ou eliminação de dados desnecessários ou excessivos',
+  'Portabilidade dos dados a outro fornecedor',
+  'Eliminação dos dados tratados com seu consentimento',
+  'Informação sobre com quem compartilhamos seus dados',
+  'Informação sobre a possibilidade de não dar consentimento',
+  'Revogação do consentimento',
+]
 </script>
 
 <template>
   <div style="font-family: Inter, system-ui, sans-serif; color: #0f1b2d; background: #f6f8fb">
     <SiteHeader accent="#1D4ED8" caju="#F59E4A" :home="false" />
 
+    <!-- TOPO DA PÁGINA -->
     <section style="position: relative; z-index: 1; background: #0f1b2d; color: #ffffff">
       <div
         style="
@@ -62,6 +218,21 @@ const imprimir = () => window.print()
             </li>
           </ol>
         </nav>
+        <span
+          style="
+            align-self: flex-start;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #fed7aa;
+            background: rgba(245, 158, 74, 0.12);
+            border: 1px solid rgba(245, 158, 74, 0.45);
+            padding: 8px 14px;
+            border-radius: 999px;
+          "
+          >LGPD · Lei nº 13.709/2018</span
+        >
         <h1
           style="
             margin: 0;
@@ -74,10 +245,9 @@ const imprimir = () => window.print()
           Política de privacidade
         </h1>
         <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #cbd5e1">
-          Esta política explica, de forma simples, quais dados pessoais a Delta.io coleta no site
-          deltaio.com.br, para que eles são usados, com quem são compartilhados e como você pode
-          exercer os seus direitos, conforme a Lei Geral de Proteção de Dados Pessoais (Lei nº
-          13.709/2018).
+          Como a Delta.io coleta, usa, compartilha e protege os seus dados pessoais no site
+          deltaio.com.br, e como você pode exercer os seus direitos, conforme a Lei Geral de
+          Proteção de Dados Pessoais.
         </p>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
           <span style="font-size: 14px; color: #94a3b8"
@@ -88,9 +258,9 @@ const imprimir = () => window.print()
             class="hv-soft dl-no-print"
             @click="imprimir"
             style="
-              min-height: 40px;
-              padding: 0 16px;
-              border-radius: 10px;
+              min-height: 44px;
+              padding: 0 18px;
+              border-radius: 12px;
               border: 1px solid rgba(255, 255, 255, 0.25);
               background: transparent;
               color: #fff;
@@ -99,91 +269,180 @@ const imprimir = () => window.print()
                 system-ui,
                 sans-serif;
               cursor: pointer;
+              display: flex;
+              align-items: center;
+              gap: 8px;
             "
           >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path :d="ICON.imprimir"></path>
+            </svg>
             Imprimir ou salvar em PDF
           </button>
         </div>
       </div>
     </section>
 
-    <section style="position: relative; z-index: 2; background: #ffffff">
+    <!-- RESUMO -->
+    <section
+      style="
+        position: relative;
+        z-index: 2;
+        background: #ffffff;
+        box-shadow: 0 -20px 44px -20px rgba(15, 27, 45, 0.3);
+      "
+    >
+      <div
+        style="
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 80px 32px;
+          display: flex;
+          flex-direction: column;
+          gap: 36px;
+        "
+      >
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <span
+            style="
+              font-size: 14px;
+              font-weight: 600;
+              color: #1d4ed8;
+              text-transform: uppercase;
+              letter-spacing: 0.06em;
+            "
+            >Em resumo</span
+          >
+          <h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700">
+            Seus dados tratados com transparência
+          </h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #475569">
+            O essencial em poucas linhas. Os detalhes de cada ponto estão logo abaixo.
+          </p>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+            gap: 18px;
+          "
+        >
+          <div
+            v-for="r in resumo"
+            :key="r.titulo"
+            style="
+              background: #fff;
+              border: 1px solid #e3e8f0;
+              border-radius: 18px;
+              padding: 26px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: 0 22px 44px -24px rgba(15, 27, 45, 0.34);
+            "
+          >
+            <span
+              :style="`flex: none; width: 48px; height: 48px; border-radius: 12px; background: ${r.cor.bg}; color: ${r.cor.fg}; display: flex; align-items: center; justify-content: center`"
+              ><svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path :d="r.icon"></path></svg
+            ></span>
+            <h3 style="margin: 0; font-size: 20px; font-weight: 600">{{ r.titulo }}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">
+              {{ r.texto }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POLÍTICA COMPLETA -->
+    <section
+      style="
+        position: relative;
+        z-index: 3;
+        background: #f6f8fb;
+        box-shadow: 0 -16px 36px -20px rgba(15, 27, 45, 0.22);
+      "
+    >
       <div
         class="dl-politica"
         style="
           max-width: 1200px;
           margin: 0 auto;
-          padding: 64px 32px 96px;
+          padding: 80px 32px 96px;
           display: grid;
           grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-          gap: 48px;
+          gap: 40px;
           align-items: start;
         "
       >
-        <nav
-          aria-label="Nesta página"
-          class="dl-politica-indice dl-no-print"
-          style="
-            position: sticky;
-            top: 24px;
-            background: #f8fafc;
-            border: 1px solid #e3e8f0;
-            border-radius: 16px;
-            padding: 20px;
-          "
-        >
-          <h2 style="margin: 0 0 12px; font-size: 15px !important; font-weight: 700">
-            Nesta página
-          </h2>
-          <ol
-            style="
-              margin: 0;
-              padding: 0 0 0 20px;
-              display: flex;
-              flex-direction: column;
-              gap: 8px;
-              font-size: 14px;
-              line-height: 1.4;
-            "
-          >
-            <li v-for="s in secoes" :key="s.id">
-              <a :href="`#${s.id}`" style="color: #1d4ed8; text-decoration: none">{{ s.titulo }}</a>
+        <nav aria-label="Nesta página" class="dl-politica-indice dl-no-print">
+          <span class="dl-eyebrow">Nesta página</span>
+          <ol>
+            <li v-for="(s, i) in secoes" :key="s.id">
+              <a class="hv-soft" :href="`#${s.id}`"
+                ><span class="dl-num dl-num-sm">{{ i + 1 }}</span
+                >{{ s.titulo }}</a
+              >
             </li>
           </ol>
         </nav>
 
-        <article
-          class="dl-texto-legal"
-          style="
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-            font-size: 16px;
-            line-height: 1.7;
-            color: #334155;
-          "
-        >
-          <section id="quem-somos">
-            <h2>1. Quem somos</h2>
+        <div class="dl-texto-legal">
+          <article id="quem-somos" class="dl-card-legal">
+            <header>
+              <span class="dl-num">1</span>
+              <h2>Quem somos</h2>
+            </header>
             <p>
               A <strong>Delta.io</strong> é uma empresa de tecnologia que desenvolve sites
               institucionais, sistemas e ferramentas de transparência pública para empresas,
               prefeituras e câmaras. Temos sedes em Serra Talhada (PE), Teresina (PI) e Araripina
               (PE) e atendemos clientes de todo o Brasil, de forma online e presencial.
             </p>
-            <p>
-              Para os dados pessoais tratados neste site, a Delta.io atua como
-              <strong>controladora</strong>, ou seja, é quem decide como e para que esses dados são
-              usados. Quando prestamos serviços a prefeituras, câmaras e empresas (por exemplo,
-              hospedando a ouvidoria ou o e-SIC de um cliente), atuamos como
-              <strong>operadora</strong>, seguindo as instruções e a política de privacidade de cada
-              cliente.
-            </p>
-          </section>
+            <div class="dl-grade2">
+              <div class="dl-mini">
+                <strong>Controladora</strong>
+                <span
+                  >Para os dados tratados neste site, a Delta.io decide como e para que eles são
+                  usados.</span
+                >
+              </div>
+              <div class="dl-mini">
+                <strong>Operadora</strong>
+                <span
+                  >Nos sistemas que mantemos para clientes, como a ouvidoria de uma prefeitura,
+                  seguimos as instruções e a política de cada cliente.</span
+                >
+              </div>
+            </div>
+          </article>
 
-          <section id="lgpd">
-            <h2>2. Sobre a Lei Geral de Proteção de Dados</h2>
+          <article id="lgpd" class="dl-card-legal">
+            <header>
+              <span class="dl-num">2</span>
+              <h2>Sobre a Lei Geral de Proteção de Dados</h2>
+            </header>
             <p>
               A Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018) define regras
               para o uso de dados pessoais, isto é, de qualquer informação que identifique ou possa
@@ -195,223 +454,260 @@ const imprimir = () => window.print()
               Este site também segue o Marco Civil da Internet (Lei nº 12.965/2014), que trata da
               privacidade e da guarda de registros de acesso na internet.
             </p>
-          </section>
+          </article>
 
-          <section id="dados-coletados">
-            <h2>3. Quais dados coletamos</h2>
-            <h3>Dados que você nos informa</h3>
-            <ul>
-              <li>
-                <strong>Formulário de contato e de proposta:</strong> nome, empresa, prefeitura ou
-                câmara, e-mail, telefone ou WhatsApp, serviço de interesse e a descrição do que você
-                precisa.
-              </li>
-              <li>
-                <strong>Formulário de diagnóstico PNTP:</strong> tipo de instituição, município,
-                nome, cargo ou setor, e-mail, telefone, endereço do portal e o selo desejado.
-              </li>
-              <li>
-                <strong>Conversas pelo WhatsApp ou e-mail:</strong> as informações que você decidir
-                enviar ao falar com a nossa equipe.
-              </li>
-            </ul>
-            <h3>Dados coletados automaticamente</h3>
-            <ul>
-              <li>
-                <strong>Dados de navegação:</strong> endereço IP, data e hora do acesso, tipo de
-                navegador e dispositivo, páginas visitadas e a origem do acesso.
-              </li>
-              <li>
-                <strong>Cookies e armazenamento local:</strong> pequenos arquivos que ajudam o site
-                a funcionar e a medir o uso (veja a seção 5).
-              </li>
-            </ul>
-            <p>
-              Não pedimos dados pessoais sensíveis (como saúde, religião ou biometria) nem dados de
-              crianças e adolescentes. Por favor, não envie esse tipo de informação nos formulários.
+          <article id="dados-coletados" class="dl-card-legal">
+            <header>
+              <span class="dl-num">3</span>
+              <h2>Quais dados coletamos</h2>
+            </header>
+            <div class="dl-grade2">
+              <div v-for="g in coletados" :key="g.t" class="dl-mini">
+                <strong>{{ g.t }}</strong>
+                <ul class="dl-check">
+                  <li v-for="it in g.itens" :key="it[0]">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="CHECK"></path></svg
+                    ><span
+                      ><b>{{ it[0] }}</b> {{ it[1] }}</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="dl-aviso">
+              Não pedimos dados sensíveis (como saúde, religião ou biometria) nem dados de crianças
+              e adolescentes. Por favor, não envie esse tipo de informação nos formulários.
             </p>
-          </section>
+          </article>
 
-          <section id="finalidades">
-            <h2>4. Para que usamos os dados e com qual base legal</h2>
-            <p>
-              Usamos os dados apenas para as finalidades abaixo, cada uma com uma base legal da
-              LGPD:
+          <article id="finalidades" class="dl-card-legal">
+            <header>
+              <span class="dl-num">4</span>
+              <h2>Para que usamos os dados e com qual base legal</h2>
+            </header>
+            <p>Cada uso tem uma base legal prevista na LGPD:</p>
+            <div class="dl-tabela" role="table" aria-label="Finalidades e bases legais">
+              <div class="dl-tabela-cab" role="row">
+                <span role="columnheader">Finalidade</span>
+                <span role="columnheader">Base legal</span>
+              </div>
+              <div v-for="f in finalidades" :key="f.t" class="dl-tabela-lin" role="row">
+                <span role="cell">{{ f.t }}</span>
+                <span role="cell">{{ f.b }}</span>
+              </div>
+            </div>
+            <p class="dl-destaque">
+              Não vendemos dados pessoais e não os usamos para finalidades diferentes destas.
             </p>
-            <ul>
-              <li>
-                <strong>Responder ao seu contato e preparar propostas</strong>: base legal:
-                consentimento, que você dá ao marcar a caixa de concordância do formulário, e
-                procedimentos preliminares a um contrato, a seu pedido (art. 7º, incisos I e V).
-              </li>
-              <li>
-                <strong>Prestar os serviços contratados</strong> e manter o relacionamento com o
-                cliente: execução de contrato (art. 7º, inciso V).
-              </li>
-              <li>
-                <strong>Medir o uso do site e melhorar o conteúdo</strong>, com estatísticas de
-                acesso: legítimo interesse (art. 7º, inciso IX), sempre respeitando os seus direitos
-                e expectativas.
-              </li>
-              <li>
-                <strong>Proteger o site contra spam, fraudes e ataques</strong>: legítimo interesse
-                (art. 7º, inciso IX).
-              </li>
-              <li>
-                <strong>Guardar registros de acesso</strong> e atender pedidos de autoridades:
-                cumprimento de obrigação legal (art. 7º, inciso II, e art. 15 do Marco Civil da
-                Internet).
-              </li>
-            </ul>
-            <p>
-              Não vendemos dados pessoais e não os usamos para finalidades diferentes das informadas
-              aqui.
-            </p>
-          </section>
+          </article>
 
-          <section id="cookies">
-            <h2>5. Dados de navegação e cookies</h2>
+          <article id="cookies" class="dl-card-legal">
+            <header>
+              <span class="dl-num">5</span>
+              <h2>Dados de navegação e cookies</h2>
+            </header>
+            <p>Cookies são pequenos arquivos guardados no seu navegador. Usamos três tipos:</p>
+            <div class="dl-grade3">
+              <div v-for="c in cookies" :key="c.t" class="dl-mini">
+                <span
+                  :style="`width: 40px; height: 40px; border-radius: 10px; background: ${c.cor.bg}; color: ${c.cor.fg}; display: flex; align-items: center; justify-content: center`"
+                  ><svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path :d="c.icon"></path></svg
+                ></span>
+                <strong>{{ c.t }}</strong>
+                <span>{{ c.d }}</span>
+              </div>
+            </div>
             <p>
-              Cookies são pequenos arquivos guardados no seu navegador. Neste site usamos três
-              tipos:
+              Você pode apagar ou bloquear cookies nas configurações do navegador. Sem os cookies de
+              segurança, talvez não consiga enviar os formulários. Nesse caso, fale com a gente pelo
+              WhatsApp ou pelo e-mail.
             </p>
-            <ul>
-              <li>
-                <strong>Necessários:</strong> lembram que você já viu o aviso de cookies, para que
-                ele não apareça em toda visita. Ficam guardados no próprio navegador.
-              </li>
-              <li>
-                <strong>Estatísticos (Google Analytics):</strong> contam visitas e mostram quais
-                páginas são mais acessadas, de forma agregada. Não usamos esses dados para
-                identificar você nem para publicidade.
-              </li>
-              <li>
-                <strong>Segurança (hCaptcha):</strong> verificam, nos formulários, se quem está
-                enviando é uma pessoa e não um robô.
-              </li>
-            </ul>
-            <p>
-              Você pode apagar ou bloquear cookies nas configurações do seu navegador. Se bloquear
-              os cookies de segurança, talvez não consiga enviar os formulários; nesse caso, fale
-              com a gente pelo WhatsApp ou pelo e-mail.
-            </p>
-          </section>
+          </article>
 
-          <section id="compartilhamento">
-            <h2>6. Com quem compartilhamos</h2>
+          <article id="compartilhamento" class="dl-card-legal">
+            <header>
+              <span class="dl-num">6</span>
+              <h2>Com quem compartilhamos</h2>
+            </header>
             <p>
-              Para o site funcionar, contamos com fornecedores que tratam dados em nosso nome
-              (operadores), apenas para as finalidades desta política:
+              Contamos com fornecedores que tratam dados em nosso nome, apenas para as finalidades
+              desta política:
             </p>
-            <ul>
-              <li><strong>Cloudflare:</strong> hospedagem e proteção do site.</li>
-              <li>
-                <strong>Web3Forms:</strong> recebimento dos formulários e envio para o nosso e-mail.
-              </li>
-              <li><strong>hCaptcha:</strong> verificação contra robôs nos formulários.</li>
-              <li><strong>Google Analytics:</strong> estatísticas de acesso ao site.</li>
-              <li>
-                <strong>WhatsApp (Meta):</strong> quando você escolhe falar com a gente pelo
-                WhatsApp, a conversa segue as regras desse aplicativo.
-              </li>
-            </ul>
+            <div class="dl-grade3">
+              <div v-for="f in fornecedores" :key="f.n" class="dl-mini">
+                <strong>{{ f.n }}</strong>
+                <span>{{ f.d }}</span>
+              </div>
+            </div>
             <p>
               Alguns desses fornecedores guardam dados em servidores fora do Brasil. Nesses casos, a
-              transferência internacional ocorre nas hipóteses permitidas pela LGPD (art. 33), com
-              empresas que adotam medidas de segurança e proteção de dados.
-            </p>
-            <p>
+              transferência internacional ocorre nas hipóteses permitidas pela LGPD (art. 33).
               Também podemos compartilhar dados quando a lei exigir ou por ordem de autoridade
               judicial ou administrativa.
             </p>
-          </section>
+          </article>
 
-          <section id="retencao">
-            <h2>7. Por quanto tempo guardamos</h2>
-            <ul>
-              <li>
-                <strong>Pedidos de contato e de proposta:</strong> pelo tempo necessário para
-                responder e negociar. Se não houver contratação, eliminamos os dados em até 12 meses
-                após o último contato.
-              </li>
-              <li>
-                <strong>Dados de clientes:</strong> durante o contrato e, depois dele, pelo prazo
-                exigido por lei, como as obrigações fiscais e contábeis.
-              </li>
-              <li>
-                <strong>Registros de acesso ao site:</strong> por 6 meses, como determina o art. 15
-                do Marco Civil da Internet.
-              </li>
-            </ul>
+          <article id="retencao" class="dl-card-legal">
+            <header>
+              <span class="dl-num">7</span>
+              <h2>Por quanto tempo guardamos</h2>
+            </header>
+            <div class="dl-grade3">
+              <div v-for="p in prazos" :key="p.t" class="dl-mini">
+                <span class="dl-valor">{{ p.v }}</span>
+                <strong>{{ p.t }}</strong>
+                <span>{{ p.d }}</span>
+              </div>
+            </div>
             <p>
               Ao fim desses prazos, os dados são eliminados ou anonimizados, salvo nas hipóteses em
               que a lei permite mantê-los (art. 16 da LGPD).
             </p>
-          </section>
+          </article>
 
-          <section id="seguranca">
-            <h2>8. Como protegemos os dados</h2>
-            <p>
-              Adotamos medidas técnicas e administrativas para proteger os dados contra acessos não
-              autorizados, perda ou vazamento, como conexão segura (HTTPS), acesso restrito à equipe
-              que precisa dos dados, senhas fortes e fornecedores com boas práticas de segurança. Se
-              acontecer um incidente de segurança que possa trazer risco aos titulares, vamos
-              comunicar a Autoridade Nacional de Proteção de Dados (ANPD) e as pessoas afetadas,
-              como prevê a LGPD.
-            </p>
-          </section>
+          <article id="seguranca" class="dl-card-legal">
+            <header>
+              <span class="dl-num">8</span>
+              <h2>Como protegemos os dados</h2>
+            </header>
+            <ul class="dl-check">
+              <li v-for="s in seguranca" :key="s">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="CHECK"></path></svg
+                ><span>{{ s }}</span>
+              </li>
+            </ul>
+          </article>
 
-          <section id="direitos">
-            <h2>9. Seus direitos como titular</h2>
+          <article id="direitos" class="dl-card-legal">
+            <header>
+              <span class="dl-num">9</span>
+              <h2>Seus direitos como titular</h2>
+            </header>
             <p>Pelo art. 18 da LGPD, você pode pedir à Delta.io, a qualquer momento e sem custo:</p>
-            <ul>
-              <li>a confirmação de que tratamos os seus dados;</li>
-              <li>o acesso aos seus dados;</li>
-              <li>a correção de dados incompletos, inexatos ou desatualizados;</li>
-              <li>
-                a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou
-                tratados em desacordo com a lei;
+            <ul class="dl-check dl-check-2col">
+              <li v-for="d in direitos" :key="d">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="CHECK"></path></svg
+                ><span>{{ d }}</span>
               </li>
-              <li>a portabilidade dos dados a outro fornecedor;</li>
-              <li>a eliminação dos dados tratados com o seu consentimento;</li>
-              <li>a informação sobre com quem compartilhamos os seus dados;</li>
-              <li>
-                a informação sobre a possibilidade de não dar o consentimento e sobre as
-                consequências disso;
-              </li>
-              <li>a revogação do consentimento.</li>
             </ul>
             <p>
               Respondemos pedidos de confirmação e de acesso de forma simplificada imediatamente ou,
               se você preferir uma declaração completa, em até 15 dias (art. 19 da LGPD). Para sua
-              segurança, podemos pedir informações que confirmem a sua identidade.
+              segurança, podemos pedir informações que confirmem a sua identidade. Você também pode
+              reclamar à ANPD ou aos órgãos de defesa do consumidor.
             </p>
-            <p>
-              Se não ficar satisfeito com a nossa resposta, você também pode apresentar uma
-              reclamação à Autoridade Nacional de Proteção de Dados (ANPD) ou aos órgãos de defesa
-              do consumidor.
-            </p>
-          </section>
+          </article>
 
-          <section id="contato">
-            <h2>10. Canal de privacidade</h2>
+          <article id="contato" class="dl-card-legal">
+            <header>
+              <span class="dl-num">10</span>
+              <h2>Canal de privacidade</h2>
+            </header>
             <p>
               Para dúvidas sobre esta política ou para exercer os seus direitos, fale com a Delta.io
               pelo e-mail <a :href="`mailto:${email}`">{{ email }}</a
               >, de segunda a sexta, das 8h às 18h. Esse é o nosso canal de comunicação com os
               titulares de dados e com a ANPD.
             </p>
-          </section>
+          </article>
 
-          <section id="atualizacoes">
-            <h2>11. Atualizações desta política</h2>
+          <article id="atualizacoes" class="dl-card-legal">
+            <header>
+              <span class="dl-num">11</span>
+              <h2>Atualizações desta política</h2>
+            </header>
             <p>
               Esta política pode ser atualizada para refletir mudanças no site, nos serviços ou na
               legislação. A data da última atualização fica sempre no topo desta página. Quando a
               mudança for relevante, avisaremos no próprio site.
             </p>
-          </section>
-        </article>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAMADA -->
+    <section
+      class="dl-no-print"
+      style="
+        position: relative;
+        z-index: 7;
+        background: #0f1b2d;
+        color: #fff;
+        box-shadow: 0 -10px 24px -16px rgba(15, 27, 45, 0.14);
+      "
+    >
+      <div
+        style="
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 72px 32px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px 40px;
+          align-items: center;
+          justify-content: space-between;
+        "
+      >
+        <div
+          style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px"
+        >
+          <h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700">
+            Dúvidas sobre os seus dados?
+          </h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #cbd5e1">
+            Fale com o nosso canal de privacidade. Respondemos de segunda a sexta, das 8h às 18h.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a
+            class="hv-caju"
+            :href="`mailto:${email}`"
+            style="
+              min-height: 56px;
+              padding: 0 26px;
+              border-radius: 12px;
+              background: #f59e4a;
+              color: #0f1b2d;
+              font-size: 16px;
+              font-weight: 700;
+              text-decoration: none;
+              display: flex;
+              align-items: center;
+            "
+            >Enviar e-mail</a
+          >
+          <a
+            class="hv-soft"
+            :href="whatsappHref('Olá! Tenho uma dúvida sobre os meus dados pessoais.')"
+            target="_blank"
+            rel="noopener"
+            style="
+              min-height: 56px;
+              padding: 0 26px;
+              border-radius: 12px;
+              border: 1px solid rgba(255, 255, 255, 0.3);
+              color: #fff;
+              font-size: 16px;
+              font-weight: 600;
+              text-decoration: none;
+              display: flex;
+              align-items: center;
+            "
+            >Falar no WhatsApp</a
+          >
+        </div>
       </div>
     </section>
 

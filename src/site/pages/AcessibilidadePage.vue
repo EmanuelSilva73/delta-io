@@ -29,6 +29,18 @@ const recursos = [
     cor: { bg: '#e6edff', fg: '#1d4ed8' },
   },
   {
+    t: 'Tradução para Libras',
+    d: 'O VLibras, tradutor oficial do governo federal, traduz o conteúdo do site para a Língua Brasileira de Sinais. Use o botão azul no canto da tela.',
+    icon: 'M8 13V5a1.5 1.5 0 0 1 3 0v6 M11 10V4a1.5 1.5 0 0 1 3 0v6 M14 10V5.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 14a1.5 1.5 0 0 1 2.5-1.6L8 15',
+    cor: { bg: '#e6edff', fg: '#1d4ed8' },
+  },
+  {
+    t: 'Texto maior e alto contraste',
+    d: 'No topo de todas as páginas, use A+ e A− para mudar o tamanho do texto e Contraste para fundo preto com letras claras. Sua escolha fica salva.',
+    icon: 'M4 18 9 6l5 12 M6 14h6 M17 9v6 M14 12h6',
+    cor: { bg: '#ffebd9', fg: '#b4530f' },
+  },
+  {
     t: 'Leitura confortável',
     d: 'Bom contraste entre texto e fundo, fontes legíveis e a página pode ser ampliada sem quebrar.',
     icon: 'M12 5c-5 0-9 7-9 7s4 7 9 7 9-7 9-7-4-7-9-7z M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
@@ -160,7 +172,7 @@ const boasPraticas = [
         <div
           style="
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
             gap: 18px;
           "
         >

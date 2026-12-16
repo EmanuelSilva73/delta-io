@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import './site/site.css'
+import VLibras from './site/components/VLibras.vue'
 
 // O painel (/deltaio) tem layout próprio. As páginas do site (src/site) já trazem
 // topo e rodapé.
@@ -29,8 +30,12 @@ function onSiteClick(event) {
   <v-app>
     <router-view v-if="isAdmin" />
 
-    <div v-else class="dl-site" @click="onSiteClick">
-      <router-view />
-    </div>
+    <template v-else>
+      <div class="dl-site" @click="onSiteClick">
+        <router-view />
+      </div>
+      <!-- Tradutor de Libras do governo federal -->
+      <VLibras />
+    </template>
   </v-app>
 </template>

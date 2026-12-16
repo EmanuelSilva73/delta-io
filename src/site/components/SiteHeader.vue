@@ -3,6 +3,7 @@
 import { DCLogic, useDCLogic } from '../dc'
 import { hasAnySocial, hasSocial, socialLink } from '../contact'
 import SiteLogo from './SiteLogo.vue'
+import { alternarContraste, aumentarFonte, contraste, diminuirFonte, fonteNormal } from '../a11y'
 
 const props = defineProps({
   accent: { type: null, default: undefined },
@@ -224,9 +225,150 @@ const v = useDCLogic(Component, props)
           gap: 6px 24px;
         "
       >
-        <span class="dl-top-txt" style="font-size: 13px; color: #475569"
-          >Atendimento: segunda a sexta, das 8h às 18h</span
-        >
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px">
+          <div
+            role="group"
+            aria-label="Recursos de acessibilidade"
+            class="dl-a11y-bar"
+            style="display: flex; align-items: center; gap: 4px"
+          >
+            <a
+              class="hv-nav"
+              href="/acessibilidade"
+              style="
+                font-size: 13px;
+                font-weight: 600;
+                color: #1d4ed8;
+                text-decoration: none;
+                margin-right: 4px;
+              "
+              >Acessibilidade</a
+            >
+            <button
+              type="button"
+              class="hv-soft"
+              @click="diminuirFonte"
+              aria-label="Diminuir o tamanho do texto"
+              title="Diminuir texto"
+              style="
+                min-width: 32px;
+                height: 28px;
+                padding: 0 6px;
+                border-radius: 6px;
+                border: 1px solid #d5dce6;
+                background: #fff;
+                color: #0f1b2d;
+                font:
+                  700 12px Inter,
+                  system-ui,
+                  sans-serif;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+              "
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              class="hv-soft"
+              @click="fonteNormal"
+              aria-label="Tamanho normal do texto"
+              title="Texto normal"
+              style="
+                min-width: 32px;
+                height: 28px;
+                padding: 0 6px;
+                border-radius: 6px;
+                border: 1px solid #d5dce6;
+                background: #fff;
+                color: #0f1b2d;
+                font:
+                  700 12px Inter,
+                  system-ui,
+                  sans-serif;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+              "
+            >
+              A
+            </button>
+            <button
+              type="button"
+              class="hv-soft"
+              @click="aumentarFonte"
+              aria-label="Aumentar o tamanho do texto"
+              title="Aumentar texto"
+              style="
+                min-width: 32px;
+                height: 28px;
+                padding: 0 6px;
+                border-radius: 6px;
+                border: 1px solid #d5dce6;
+                background: #fff;
+                color: #0f1b2d;
+                font:
+                  700 12px Inter,
+                  system-ui,
+                  sans-serif;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+              "
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              class="hv-soft"
+              @click="alternarContraste"
+              :aria-pressed="contraste ? 'true' : 'false'"
+              aria-label="Alto contraste"
+              title="Alto contraste"
+              style="
+                min-width: 32px;
+                height: 28px;
+                padding: 0 6px;
+                border-radius: 6px;
+                border: 1px solid #d5dce6;
+                background: #fff;
+                color: #0f1b2d;
+                font:
+                  700 12px Inter,
+                  system-ui,
+                  sans-serif;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+              "
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"></path>
+                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg
+              ><span class="dl-top-txt">Contraste</span>
+            </button>
+          </div>
+          <span class="dl-top-txt" style="font-size: 13px; color: #475569"
+            >Atendimento: segunda a sexta, das 8h às 18h</span
+          >
+        </div>
         <div style="display: flex; align-items: center; gap: 6px">
           <span
             v-if="hasAnySocial()"

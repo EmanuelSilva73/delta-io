@@ -37,8 +37,9 @@ const grupos = [
     ],
   },
   {
-    titulo: 'Privacidade',
+    titulo: 'Acessibilidade e privacidade',
     links: [
+      { href: '/acessibilidade', nome: 'Acessibilidade' },
       { href: '/politica-de-privacidade', nome: 'Política de privacidade' },
       { href: '/mapa-do-site', nome: 'Mapa do site' },
     ],

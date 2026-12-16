@@ -181,4 +181,14 @@ export const siteRoutes = [
         'Todas as páginas do site da Delta.io: serviços para prefeituras, câmaras e empresas.',
     },
   },
+  {
+    path: '/acessibilidade',
+    name: 'site-acessibilidade',
+    component: () => import('./pages/AcessibilidadePage.vue'),
+    meta: {
+      title: 'Acessibilidade | Delta.io',
+      description:
+        'Compromisso da Delta.io com a acessibilidade digital: recursos do site, atalhos de navegação e como relatar dificuldades.',
+    },
+  },
 ]

@@ -59,7 +59,6 @@ const secoes = [
   { id: 'dados-coletados', titulo: 'Quais dados coletamos' },
   { id: 'finalidades', titulo: 'Para que usamos e base legal' },
   { id: 'cookies', titulo: 'Navegação e cookies' },
-  { id: 'armazenamento', titulo: 'Onde guardamos e como usamos' },
   { id: 'retencao', titulo: 'Por quanto tempo guardamos' },
   { id: 'seguranca', titulo: 'Como protegemos os dados' },
   { id: 'direitos', titulo: 'Seus direitos' },
@@ -123,48 +122,15 @@ const cookies = [
   },
   {
     t: 'Estatísticos',
-    d: 'Google Analytics: conta visitas e páginas mais acessadas, de forma agregada. Não usamos para publicidade.',
+    d: 'Contam visitas e páginas mais acessadas, de forma agregada. Não usamos para publicidade.',
     icon: ICON.grafico,
     cor: LARANJA,
   },
   {
     t: 'Segurança',
-    d: 'hCaptcha: verifica nos formulários se quem envia é uma pessoa, e não um robô.',
+    d: 'Verificam nos formulários se quem envia é uma pessoa, e não um robô.',
     icon: ICON.robo,
     cor: AZUL,
-  },
-]
-
-const armazenamento = [
-  {
-    n: 'E-mail da Delta.io',
-    onde: 'Os pedidos dos formulários chegam à caixa de e-mail da empresa, enviados pelo Web3Forms.',
-    uso: 'A equipe lê o pedido para responder, tirar dúvidas e preparar a proposta.',
-  },
-  {
-    n: 'WhatsApp da Delta.io',
-    onde: 'Quando você escolhe falar pelo WhatsApp, a conversa fica no aplicativo da empresa.',
-    uso: 'Atendimento, acompanhamento do pedido e envio de informações que você solicitar.',
-  },
-  {
-    n: 'Web3Forms',
-    onde: 'Guarda uma cópia do envio do formulário pelo período configurado na nossa conta.',
-    uso: 'Somente para entregar o pedido no nosso e-mail. Não usamos para outra finalidade.',
-  },
-  {
-    n: 'Cloudflare',
-    onde: 'Hospeda o site e registra os acessos (endereço IP, data e hora).',
-    uso: 'Manter o site no ar, protegê-lo contra ataques e cumprir o Marco Civil da Internet.',
-  },
-  {
-    n: 'Google Analytics',
-    onde: 'Recebe dados de navegação, como páginas visitadas e tipo de dispositivo.',
-    uso: 'Relatórios agregados de visitas para melhorar o site. Não usamos para publicidade.',
-  },
-  {
-    n: 'hCaptcha',
-    onde: 'Analisa a verificação "Sou humano" no momento do envio do formulário.',
-    uso: 'Bloquear robôs e spam. A Delta.io não guarda esses dados.',
   },
 ]
 
@@ -521,6 +487,11 @@ const direitos = [
                 <span role="cell">{{ f.b }}</span>
               </div>
             </div>
+            <p>
+              Para manter o site e o atendimento funcionando, contamos com prestadores de serviço de
+              tecnologia que tratam dados apenas em nome da Delta.io e para estas finalidades.
+              Também podemos repassar dados quando a lei exigir ou por ordem de autoridade.
+            </p>
             <p class="dl-destaque">
               Não vendemos dados pessoais e não os usamos para finalidades diferentes destas.
             </p>
@@ -560,37 +531,9 @@ const direitos = [
             </p>
           </article>
 
-          <article id="armazenamento" class="dl-card-legal">
-            <header>
-              <span class="dl-num">6</span>
-              <h2>Onde guardamos e como usamos as informações</h2>
-            </header>
-            <p>
-              Veja onde cada informação fica guardada e para que ela é usada. Só a equipe da
-              Delta.io que precisa da informação para atender você tem acesso a ela.
-            </p>
-            <div class="dl-grade2">
-              <div v-for="a in armazenamento" :key="a.n" class="dl-mini">
-                <strong>{{ a.n }}</strong>
-                <span><b>Onde fica:</b> {{ a.onde }}</span>
-                <span><b>Como usamos:</b> {{ a.uso }}</span>
-              </div>
-            </div>
-            <p class="dl-destaque">
-              Não vendemos nem cedemos seus dados. Os serviços acima tratam os dados apenas em nome
-              da Delta.io, para as finalidades desta política.
-            </p>
-            <p>
-              Alguns desses serviços guardam dados em servidores fora do Brasil. Nesses casos, a
-              transferência internacional ocorre nas hipóteses permitidas pela LGPD (art. 33). Só
-              repassamos dados a terceiros quando a lei exigir ou por ordem de autoridade judicial
-              ou administrativa.
-            </p>
-          </article>
-
           <article id="retencao" class="dl-card-legal">
             <header>
-              <span class="dl-num">7</span>
+              <span class="dl-num">6</span>
               <h2>Por quanto tempo guardamos</h2>
             </header>
             <div class="dl-grade3">
@@ -608,7 +551,7 @@ const direitos = [
 
           <article id="seguranca" class="dl-card-legal">
             <header>
-              <span class="dl-num">8</span>
+              <span class="dl-num">7</span>
               <h2>Como protegemos os dados</h2>
             </header>
             <ul class="dl-check">
@@ -621,7 +564,7 @@ const direitos = [
 
           <article id="direitos" class="dl-card-legal">
             <header>
-              <span class="dl-num">9</span>
+              <span class="dl-num">8</span>
               <h2>Seus direitos como titular</h2>
             </header>
             <p>Pelo art. 18 da LGPD, você pode pedir à Delta.io, a qualquer momento e sem custo:</p>
@@ -641,7 +584,7 @@ const direitos = [
 
           <article id="contato" class="dl-card-legal">
             <header>
-              <span class="dl-num">10</span>
+              <span class="dl-num">9</span>
               <h2>Canal de privacidade</h2>
             </header>
             <p>
@@ -654,7 +597,7 @@ const direitos = [
 
           <article id="atualizacoes" class="dl-card-legal">
             <header>
-              <span class="dl-num">11</span>
+              <span class="dl-num">10</span>
               <h2>Atualizações desta política</h2>
             </header>
             <p>

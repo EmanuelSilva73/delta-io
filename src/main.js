@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
+import { createWebHistory } from 'vue-router'
 import App from './App.vue'
-import router from './router'
+import { createAppRouter } from './router'
 import { loadSiteContent } from './composables/useSiteContent'
 
 import vuetify from './plugins/vuetify'
@@ -8,6 +9,7 @@ import './styles/main.css'
 import './styles/card-grid.css'
 
 const app = createApp(App)
+const router = createAppRouter(createWebHistory(import.meta.env.BASE_URL))
 
 app.use(router)
 app.use(vuetify)

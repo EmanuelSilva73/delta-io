@@ -72,3 +72,14 @@ bun run build
 ```sh
 bun lint
 ```
+
+## SEO e pré-renderização
+
+`bun run build` gera o site e depois pré-renderiza as páginas públicas (`src/entry-server.js` +
+`scripts/prerender.mjs`): cada rota de `src/site/routes.js` vira um HTML pronto (`dist/sobre.html`,
+`dist/servicos.html`...), com título, descrição, canonical, Open Graph, Twitter e dados estruturados
+(JSON-LD). Endereços inexistentes respondem 404 com `dist/404.html`. Ao criar uma página nova,
+adicione a rota em `src/site/routes.js` (com `title` e `description`) e no `public/sitemap.xml`.
+
+Cabeçalhos de segurança e cache ficam em `public/_headers`. O Google Analytics só carrega depois
+do "Entendi" no aviso de cookies (`src/site/consent.js`).

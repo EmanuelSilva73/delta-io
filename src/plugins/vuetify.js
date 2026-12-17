@@ -7,6 +7,7 @@ import { createVuetify } from 'vuetify'
 import { pt } from 'vuetify/locale'
 
 const vuetify = createVuetify({
+  ssr: import.meta.env.SSR,
   components: {
     VApp,
     VMain,

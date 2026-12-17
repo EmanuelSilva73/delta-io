@@ -13,7 +13,11 @@ const digits = (value) => String(value ?? '').replace(/\D/g, '')
 const isPlaceholder = (value) => !value || /^\[.*\]$/.test(String(value).trim())
 
 function channel(id) {
-  return contactChannels.value.find((item) => item.id === id || item.label?.toLowerCase() === id)
+  const nome = (texto) =>
+    String(texto ?? '')
+      .toLowerCase()
+      .replace(/[^a-z]/g, '')
+  return contactChannels.value.find((item) => item.id === id || nome(item.label) === nome(id))
 }
 
 /** Número do WhatsApp no formato do wa.me (ex.: 5587999990000) ou '' se não houver. */

@@ -1606,7 +1606,7 @@ const v = useDCLogic(Component, props)
             class="hv-caju"
             href="/consultoria-pntp"
             :style="`display: flex; align-items: center; gap: 10px; background: ${v.caju}; color: #0F1B2D; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px`"
-            >Ver como funciona a consultoria PNTP<svg
+            >Consultoria PNTP<svg
               width="18"
               height="18"
               viewBox="0 0 24 24"

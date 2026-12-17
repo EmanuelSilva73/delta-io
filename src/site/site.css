@@ -861,3 +861,255 @@ html.dl-contraste .dl-site [role='tablist'] button[aria-selected='true'] span {
     max-width: none !important;
   }
 }
+
+/* ===== Aviso de cookies ===== */
+.dl-site .dl-cookies {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-top: 1px solid #e3e8f0;
+  box-shadow: 0 -10px 30px -18px rgba(15, 27, 45, 0.35);
+  font-family: Inter, system-ui, sans-serif;
+}
+.dl-site .dl-cookies-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.dl-site .dl-cookies-txt {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #334155;
+}
+.dl-site .dl-cookies-txt strong {
+  color: #0f1b2d;
+}
+.dl-site .dl-cookies-txt a {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.dl-site .dl-cookies-seta {
+  display: none;
+}
+.dl-site .dl-cookies-ok {
+  flex: none;
+  min-height: 38px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #fff;
+  font:
+    600 14px Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .dl-site .dl-cookies-in {
+    padding: 8px 12px 8px 16px;
+    gap: 10px;
+  }
+  .dl-site .dl-cookies-txt {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .dl-site .dl-cookies-mais {
+    display: none;
+  }
+  .dl-site .dl-cookies-mais[data-aberto='true'] {
+    display: inline;
+  }
+  .dl-site .dl-cookies-seta {
+    display: inline-flex;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: 2px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #475569;
+    cursor: pointer;
+  }
+  .dl-site .dl-cookies-ok {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+}
+
+/* ===== Celular em primeiro lugar: textos, títulos, botões, selos e cards ===== */
+@media (max-width: 760px) {
+  /* Títulos e parágrafos ocupam a largura toda: sem quebras forçadas nem largura máxima */
+  .dl-site :is(h1, h2, h3, p) br {
+    display: none;
+  }
+  .dl-site :is(h1, h2, h3, p, li) {
+    max-width: none !important;
+    text-wrap: wrap !important;
+  }
+  .dl-site section > div > div:has(> h2),
+  .dl-site section > div > div:has(> h1) {
+    max-width: none !important;
+  }
+  .dl-site h1 {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.01em;
+  }
+  .dl-site h2 {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+  .dl-site h3 {
+    font-size: 17px !important;
+    line-height: 1.3 !important;
+  }
+  .dl-site p {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Selos e chips (bordas arredondadas): menores */
+  .dl-site :is([style*='border-radius:999px'], [style*='border-radius: 999px']) {
+    font-size: 12px !important;
+    padding: 5px 11px !important;
+    letter-spacing: 0.02em !important;
+    gap: 6px !important;
+    line-height: 1.35 !important;
+  }
+  .dl-site :is(button, a):is([style*='border-radius:999px'], [style*='border-radius: 999px']) {
+    font-size: 13px !important;
+    padding: 7px 13px !important;
+    min-height: 34px;
+  }
+  .dl-site :is([style*='border-radius:999px'], [style*='border-radius: 999px']) svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Botões: tamanho confortável sem exagero */
+  .dl-site
+    section
+    a:is([style*='border-radius:12px'], [style*='border-radius: 12px'])[style*='padding'],
+  .dl-site section button:is([style*='border-radius:12px'], [style*='border-radius: 12px']),
+  .dl-site section button[type='submit'] {
+    padding: 11px 18px !important;
+    font-size: 15px !important;
+    min-height: 44px;
+    gap: 8px !important;
+  }
+
+  /* Banner da página inicial: só o texto e os botões; a ilustração fica para telas maiores */
+  .dl-site #inicio :is([style*='flex:1 1 420px'], [style*='flex: 1 1 420px']) {
+    display: none !important;
+  }
+  .dl-site #inicio > div {
+    padding-top: 28px !important;
+    padding-bottom: 20px !important;
+    gap: 16px !important;
+  }
+  .dl-site #inicio :is([style*='gap:56px'], [style*='gap: 56px']) {
+    gap: 0 !important;
+  }
+
+  /* Mascote Cajuína centralizado */
+  .dl-site :has(> img[src*='cajuina']) {
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .dl-site img[src*='cajuina'] {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Formulários mais enxutos */
+  .dl-site form {
+    gap: 14px !important;
+  }
+  .dl-site :has(> form) {
+    padding: 20px !important;
+  }
+  .dl-site input:not([type='checkbox']):not([type='radio']),
+  .dl-site select {
+    min-height: 44px !important;
+  }
+  .dl-site textarea {
+    min-height: 88px !important;
+  }
+}
+
+/* Menos rolagem: grupos de 4 ou mais cards deslizam para o lado, com o próximo aparecendo
+   na borda para mostrar que há mais */
+@media (max-width: 600px) {
+  .dl-site
+    :is(
+      [style*='grid-template-columns:repeat(auto-fit'],
+      [style*='grid-template-columns: repeat(auto-fit']
+    ):has(> :nth-child(4)):not(:has(input, select, textarea, .hv-step)):not(section > *) {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 20px;
+    gap: 12px !important;
+    margin-left: -20px !important;
+    margin-right: -20px !important;
+    padding: 4px 20px 16px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dl-site
+    :is(
+      [style*='grid-template-columns:repeat(auto-fit'],
+      [style*='grid-template-columns: repeat(auto-fit']
+    ):has(> :nth-child(4)):not(:has(input, select, textarea, .hv-step)):not(
+      section > *
+    )::-webkit-scrollbar {
+    display: none;
+  }
+  .dl-site
+    :is(
+      [style*='grid-template-columns:repeat(auto-fit'],
+      [style*='grid-template-columns: repeat(auto-fit']
+    ):has(> :nth-child(4)):not(:has(input, select, textarea, .hv-step)):not(section > *)
+    > * {
+    flex: 0 0 82% !important;
+    max-width: 82%;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+  }
+}
+
+/* Títulos dos formulários no mesmo padrão: à esquerda e menores */
+@media (max-width: 760px) {
+  .dl-site form :is([style*='font-size:34px'], [style*='font-size: 34px']) {
+    font-size: 22px !important;
+  }
+  .dl-site form :is([style*='text-align:center'], [style*='text-align: center']) {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  .dl-site form :is([style*='padding-right:56px'], [style*='padding-right: 56px']) {
+    padding-right: 40px !important;
+    font-size: 20px !important;
+  }
+  .dl-site form :is([style*='font-size:17px'], [style*='font-size: 17px']) {
+    font-size: 14px !important;
+  }
+}

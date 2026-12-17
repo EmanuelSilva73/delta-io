@@ -36,6 +36,8 @@ onMounted(async () => {
         sitekey: SITEKEY,
         language: 'pt-br',
         theme: 'light',
+        // Largura do formulário: 'flexible' ocupa a linha toda; em telas muito estreitas, 'compact'
+        size: box.value.clientWidth < 300 ? 'compact' : 'flexible',
       })
     }
   } catch {

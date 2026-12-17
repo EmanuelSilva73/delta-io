@@ -587,9 +587,6 @@ const v = useDCLogic(Component, props)
         <a class="hv-nav" :href="v.hTransp" style="color: #334155; text-decoration: none"
           >Consultoria PNTP</a
         >
-        <a class="hv-nav" :href="v.hPara" style="color: #334155; text-decoration: none"
-          >Para quem</a
-        >
         <div
           role="search"
           class="dl-busca"

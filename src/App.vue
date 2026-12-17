@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import './site/site.css'
 import VLibras from './site/components/VLibras.vue'
+import CookieBanner from './site/components/CookieBanner.vue'
 
 // O painel (/deltaio) tem layout próprio. As páginas do site (src/site) já trazem
 // topo e rodapé.
@@ -34,6 +35,7 @@ function onSiteClick(event) {
       <div class="dl-site" @click="onSiteClick">
         <router-view />
       </div>
+      <CookieBanner />
       <!-- Tradutor de Libras do governo federal -->
       <VLibras />
     </template>

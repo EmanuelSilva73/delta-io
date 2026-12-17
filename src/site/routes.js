@@ -8,7 +8,7 @@ export const siteRoutes = [
     meta: {
       title: 'Delta.io | Sites, Portal da Transparência e Consultoria PNTP',
       description:
-        'Criamos sites institucionais para empresas, prefeituras e câmaras, e entregamos as ferramentas de transparência que a gestão pública precisa: Ouvidoria,…',
+        'Sites institucionais para empresas, prefeituras e câmaras, com Ouvidoria, e-SIC, Portal da Transparência, Diário Oficial e consultoria PNTP.',
     },
   },
   {
@@ -18,7 +18,7 @@ export const siteRoutes = [
     meta: {
       title: 'Consultoria PNTP para Prefeituras e Câmaras | Delta.io',
       description:
-        'Ajudamos prefeituras e câmaras municipais a adequar o portal da transparência aos critérios do Programa Nacional de Transparência Pública (PNTP), coordenado…',
+        'Consultoria para prefeituras e câmaras adequarem o portal da transparência aos critérios do Programa Nacional de Transparência Pública (PNTP).',
     },
   },
   {
@@ -28,7 +28,7 @@ export const siteRoutes = [
     meta: {
       title: 'Serviços: sites, sistemas e transparência pública | Delta.io',
       description:
-        'Sites, sistemas e ferramentas de transparência para empresas, prefeituras e câmaras municipais. Busque pelo nome ou filtre por público para encontrar o…',
+        'Sites, sistemas e ferramentas de transparência para empresas, prefeituras e câmaras. Busque pelo nome ou filtre por público.',
     },
   },
   {
@@ -38,7 +38,7 @@ export const siteRoutes = [
     meta: {
       title: 'Sobre a Delta.io: tecnologia para o setor público e privado',
       description:
-        'A Delta.io é uma empresa de tecnologia que cria soluções inovadoras para o setor público e privado: sistemas, sites e ferramentas de transparência para…',
+        'A Delta.io cria sistemas, sites e ferramentas de transparência para o setor público e privado, com sedes em Serra Talhada, Teresina e Araripina.',
     },
   },
   {
@@ -48,7 +48,7 @@ export const siteRoutes = [
     meta: {
       title: 'Ouvidoria municipal | Delta.io',
       description:
-        'A ouvidoria é o canal de atendimento ao cidadão. Por ela, prefeituras, câmaras e também empresas privadas se comunicam diretamente com as pessoas: recebem…',
+        'Ouvidoria on-line para prefeituras, câmaras e empresas: receba manifestações, responda dentro do prazo e acompanhe tudo em relatórios.',
     },
   },
   {
@@ -58,7 +58,7 @@ export const siteRoutes = [
     meta: {
       title: 'e-SIC: Serviço de Informação ao Cidadão | Delta.io',
       description:
-        'O e-SIC é o canal para o cidadão pedir informações públicas à prefeitura ou à câmara, conforme a Lei de Acesso à Informação. Diferente da ouvidoria, ele é…',
+        'e-SIC para prefeituras e câmaras: o cidadão pede informações públicas conforme a Lei de Acesso à Informação, com prazos e protocolo.',
     },
   },
   {
@@ -68,7 +68,7 @@ export const siteRoutes = [
     meta: {
       title: 'Portal da Transparência | Delta.io',
       description:
-        'Um portal completo para a prefeitura ou a câmara publicar receitas, despesas, contratos, licitações, servidores e as demais informações exigidas, de forma…',
+        'Portal da Transparência para prefeituras e câmaras publicarem receitas, despesas, contratos, licitações e servidores, alinhado ao PNTP.',
     },
   },
   {
@@ -78,7 +78,7 @@ export const siteRoutes = [
     meta: {
       title: 'Diário Oficial eletrônico | Delta.io',
       description:
-        'Publicação eletrônica dos atos oficiais do município, como leis, decretos, portarias, editais e licitações, com edições organizadas e busca simples para o…',
+        'Diário Oficial eletrônico para publicar leis, decretos, portarias, editais e licitações do município, com edições organizadas e busca simples.',
     },
   },
   {

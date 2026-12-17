@@ -1,5 +1,6 @@
 <script setup>
 // Gerado a partir do design "Main" (Claude Design). Estilos em src/site/site.css.
+import { openCookies } from '../consent'
 import { DCLogic, useDCLogic } from '../dc'
 import ContatoForm from '../components/ContatoForm.vue'
 import SiteFooter from '../components/SiteFooter.vue'
@@ -16,20 +17,9 @@ class Component extends DCLogic {
   state = {
     slide: 0,
     aud: 'pub',
-    cookiesOpen: false,
-    custom: false,
-    analytics: false,
-    marketing: false,
   }
   componentDidMount() {
     this.start()
-    let ok = false
-    try {
-      ok = localStorage.getItem('dl-cookies') === 'ok'
-    } catch {
-      // navegador sem armazenamento: mostra o aviso
-    }
-    if (!ok) this.setState({ cookiesOpen: true })
   }
   componentWillUnmount() {
     clearInterval(this.timer)
@@ -40,31 +30,6 @@ class Component extends DCLogic {
   }
   renderVals() {
     const slide = this.state.slide
-    const close = () => this.setState({ cookiesOpen: false, custom: false })
-    const cookieVals = {
-      cookiesOpen: this.state.cookiesOpen,
-      custom: this.state.custom,
-      analytics: this.state.analytics,
-      marketing: this.state.marketing,
-      openCookies: () => this.setState({ cookiesOpen: true }),
-      toggleCustom: () => this.setState({ custom: !this.state.custom }),
-      toggleAnalytics: () => this.setState({ analytics: !this.state.analytics }),
-      toggleMarketing: () => this.setState({ marketing: !this.state.marketing }),
-      acceptAll: () => {
-        try {
-          localStorage.setItem('dl-cookies', 'ok')
-        } catch {
-          // sem armazenamento: o aviso volta na próxima visita
-        }
-        this.setState({ analytics: true, marketing: true })
-        close()
-      },
-      rejectAll: () => {
-        this.setState({ analytics: false, marketing: false })
-        close()
-      },
-      savePrefs: close,
-    }
     const labels = ['Instituições públicas', 'Consultoria PNTP', 'Sites para empresas']
     const tabs = labels.map((label, i) => ({
       label: 'Banner ' + (i + 1) + ': ' + label,
@@ -188,7 +153,6 @@ class Component extends DCLogic {
     }
     const caju = this.props.caju ?? '#F59E4A'
     return {
-      ...cookieVals,
       ...audVals,
       accent,
       caju,
@@ -1758,69 +1722,6 @@ const v = useDCLogic(Component, props)
     </section>
 
     <!-- FOOTER -->
-    <SiteFooter :accent="v.accent" :caju="v.caju" :home="true" :on-cookies="v.openCookies" />
-
-    <!-- COOKIES / LGPD: aviso simples, uma linha -->
-    <template v-if="v.cookiesOpen">
-      <div
-        role="region"
-        aria-label="Aviso de cookies"
-        style="
-          position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          z-index: 100;
-          background: #ffffff;
-          border-top: 1px solid #e3e8f0;
-          box-shadow: 0 -10px 30px -18px rgba(15, 27, 45, 0.35);
-        "
-      >
-        <div
-          style="
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 10px 20px;
-            box-sizing: border-box;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px 20px;
-          "
-        >
-          <p style="margin: 0; flex: 1 1 200px; font-size: 14px; line-height: 1.5; color: #334155">
-            Usamos cookies para o site funcionar e para melhorar sua experiência. Ao clicar em
-            <strong style="color: #0f1b2d">Entendi</strong>, você concorda com o uso de cookies,
-            conforme a nossa
-            <a href="/politica-de-privacidade" style="color: #1d4ed8; font-weight: 600"
-              >Política de privacidade</a
-            >
-            e a LGPD.
-          </p>
-          <button
-            class="hv-primary"
-            type="button"
-            @click="v.acceptAll"
-            style="
-              flex: none;
-              min-height: 38px;
-              padding: 0 22px;
-              border: 0;
-              border-radius: 10px;
-              background: #1d4ed8;
-              color: #fff;
-              font:
-                600 14px Inter,
-                system-ui,
-                sans-serif;
-              cursor: pointer;
-            "
-          >
-            Entendi
-          </button>
-        </div>
-      </div>
-    </template>
+    <SiteFooter :accent="v.accent" :caju="v.caju" :home="true" :on-cookies="openCookies" />
   </div>
 </template>

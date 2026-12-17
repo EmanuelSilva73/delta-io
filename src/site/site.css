@@ -1113,3 +1113,26 @@ html.dl-contraste .dl-site [role='tablist'] button[aria-selected='true'] span {
     font-size: 14px !important;
   }
 }
+
+/* Telas estreitas: um pouco menos de margem para o formulário ter ao menos 300 px de largura
+   (a verificação "Confirme que é humano" fica numa linha só, sem quebrar) */
+@media (max-width: 420px) {
+  .dl-site section > div {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .dl-site :has(> form) {
+    padding: 18px 14px !important;
+  }
+  .dl-site
+    :is(
+      [style*='grid-template-columns:repeat(auto-fit'],
+      [style*='grid-template-columns: repeat(auto-fit']
+    ):has(> :nth-child(4)):not(:has(input, select, textarea, .hv-step)):not(section > *) {
+    margin-left: -16px !important;
+    margin-right: -16px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    scroll-padding-left: 16px;
+  }
+}

@@ -1238,7 +1238,7 @@ const v = useDCLogic(Component, props)
                 text-wrap: wrap;
               "
             >
-              Tudo o que sua instituição precisa<br />para estar presente e transparente na
+              Tudo o que sua instituição precisa <br />para estar presente e transparente na
               internet.
             </h2></template
           >
@@ -1253,7 +1253,7 @@ const v = useDCLogic(Component, props)
                 text-wrap: wrap;
               "
             >
-              Tudo o que sua empresa precisa<br />para crescer e ser vista na internet.
+              Tudo o que sua empresa precisa <br />para crescer e ser vista na internet.
             </h2></template
           >
         </div>

@@ -449,7 +449,7 @@ const v = useDCLogic(Component, props)
           <h2
             style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; text-wrap: wrap"
           >
-            Uma avaliação nacional da transparência<br />dos portais públicos.
+            Uma avaliação nacional da transparência <br />dos portais públicos.
           </h2>
         </div>
         <div

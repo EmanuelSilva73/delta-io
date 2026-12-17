@@ -146,33 +146,37 @@
   .dl-site h3 {
     font-size: 19px !important;
   }
-  .dl-site p[style*='font-size: 17px'],
-  .dl-site p[style*='font-size: 18px'],
-  .dl-site p[style*='font-size: 19px'],
-  .dl-site p[style*='font-size: 20px'] {
+  .dl-site p:is([style*='font-size:17px'], [style*='font-size: 17px']),
+  .dl-site p:is([style*='font-size:18px'], [style*='font-size: 18px']),
+  .dl-site p:is([style*='font-size:19px'], [style*='font-size: 19px']),
+  .dl-site p:is([style*='font-size:20px'], [style*='font-size: 20px']) {
     font-size: 16px !important;
     line-height: 1.6 !important;
   }
-  .dl-site [style*='min-height: 600px'] {
+  .dl-site :is([style*='min-height:600px'], [style*='min-height: 600px']) {
     min-height: 0 !important;
   }
-  .dl-site [style*='left: -20px'] {
+  .dl-site :is([style*='left:-20px'], [style*='left: -20px']) {
     left: 12px !important;
   }
-  .dl-site [style*='padding: 40px'],
-  .dl-site [style*='padding: 56px 48px'],
-  .dl-site [style*='padding: 36px'],
-  .dl-site [style*='padding: 32px 40px'],
-  .dl-site [style*='padding: 32px 36px'] {
+  .dl-site :is([style*='padding:40px'], [style*='padding: 40px']),
+  .dl-site :is([style*='padding:56px 48px'], [style*='padding: 56px 48px']),
+  .dl-site :is([style*='padding:36px'], [style*='padding: 36px']),
+  .dl-site :is([style*='padding:32px 40px'], [style*='padding: 32px 40px']),
+  .dl-site :is([style*='padding:32px 36px'], [style*='padding: 32px 36px']) {
     padding: 24px !important;
   }
-  .dl-site [style*='font-size: 48px'] {
+  .dl-site :is([style*='font-size:48px'], [style*='font-size: 48px']) {
     font-size: 36px !important;
   }
-  .dl-site [style*='font-size: 34px; line-height: 1.1; font-weight: 700'] {
+  .dl-site
+    :is(
+      [style*='font-size:34px;line-height:1.1;font-weight:700'],
+      [style*='font-size: 34px; line-height: 1.1; font-weight: 700']
+    ) {
     font-size: 28px !important;
   }
-  .dl-site [aria-hidden='true'][style*='top: 27px'] {
+  .dl-site [aria-hidden='true']:is([style*='top:27px'], [style*='top: 27px']) {
     display: none;
   }
 }
@@ -583,4 +587,277 @@ html.dl-contraste .dl-site [role='tablist'] button[aria-selected='true'] span {
 
 .dl-site .dl-check-nao svg {
   stroke: #b42318;
+}
+
+/* ===== Celular: organização de cima para baixo (topo → rodapé) ===== */
+@media (max-width: 760px) {
+  /* Topo fixo: a faixa de acessibilidade sai ao rolar e a barra com logo e menu fica presa */
+  .dl-site header {
+    position: sticky !important;
+    top: -49px;
+    z-index: 60 !important;
+  }
+  .dl-site .dl-top {
+    height: 49px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .dl-site .dl-top > div {
+    flex-wrap: nowrap !important;
+    padding: 6px 16px !important;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  /* Redes sociais ficam no rodapé; no topo só a acessibilidade, em uma linha */
+  .dl-site .dl-top > div > div:last-child {
+    display: none !important;
+  }
+  .dl-site .dl-a11y-bar button {
+    min-width: 36px !important;
+    height: 36px !important;
+  }
+  .dl-site header > .dl-main {
+    padding: 10px 16px !important;
+  }
+  .dl-site header .dl-logo svg {
+    width: 36px;
+    height: 36px;
+  }
+  /* Menu aberto: itens grandes, separados, e a busca como um campo largo */
+  .dl-site .dl-nav[data-open='true'] {
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+  }
+  .dl-site .dl-nav[data-open='true'] > a:not(:last-child) {
+    padding: 14px 4px !important;
+    border-bottom: 1px solid #eef2f7;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca {
+    order: -1;
+    width: 100%;
+    margin: 4px 0 6px;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca > button {
+    width: 100% !important;
+    height: 46px !important;
+    justify-content: flex-start !important;
+    gap: 10px;
+    padding: 0 14px !important;
+    border: 1px solid #d5dce6 !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font:
+      400 16px Inter,
+      system-ui,
+      sans-serif;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca > button::after {
+    content: 'Buscar no site';
+  }
+  .dl-site .dl-busca > div {
+    width: 100% !important;
+  }
+
+  /* Formulários: texto de 16px (o iPhone não dá zoom) e campos fáceis de tocar */
+  .dl-site input:not([type='checkbox']):not([type='radio']),
+  .dl-site select,
+  .dl-site textarea {
+    font-size: 16px !important;
+    min-height: 46px;
+  }
+  .dl-site textarea {
+    min-height: 110px;
+  }
+  .dl-site input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Botões e chamadas ocupam a largura toda: mais fáceis de tocar */
+  .dl-site
+    section
+    a:is([style*='border-radius:12px'], [style*='border-radius: 12px'])[style*='padding'],
+  .dl-site section button[type='submit'] {
+    min-height: 48px;
+  }
+
+  /* Rodapé: links com área de toque de 40px */
+  .dl-site footer nav a,
+  .dl-site footer ul a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+  .dl-site footer address > * {
+    padding: 2px 0;
+  }
+
+  /* Imagens e mídias nunca passam da largura da tela */
+  .dl-site img,
+  .dl-site svg,
+  .dl-site video,
+  .dl-site iframe {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Cards de ícone + título + texto: ícone à esquerda, texto à direita (menos rolagem) */
+  .dl-site
+    :is(
+      [style*='padding:26px'],
+      [style*='padding: 26px'],
+      [style*='padding:28px'],
+      [style*='padding: 28px']
+    ):has(> :is([style*='width:48px'], [style*='width: 48px']):first-child) {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 6px !important;
+    align-items: start;
+    padding: 18px !important;
+  }
+  .dl-site
+    :is(
+      [style*='padding:26px'],
+      [style*='padding: 26px'],
+      [style*='padding:28px'],
+      [style*='padding: 28px']
+    ):has(> :is([style*='width:48px'], [style*='width: 48px']):first-child)
+    > :first-child {
+    width: 44px !important;
+    height: 44px !important;
+    grid-row: 1 / span 2;
+  }
+  .dl-site
+    :is(
+      [style*='padding:26px'],
+      [style*='padding: 26px'],
+      [style*='padding:28px'],
+      [style*='padding: 28px']
+    ):has(> :is([style*='width:48px'], [style*='width: 48px']):first-child)
+    > :not(:first-child) {
+    grid-column: 2;
+  }
+  .dl-site
+    :is(
+      [style*='padding:26px'],
+      [style*='padding: 26px'],
+      [style*='padding:28px'],
+      [style*='padding: 28px']
+    ) {
+    padding: 20px !important;
+  }
+  /* Passos numerados (1, 2, 3...) em caixas: menos recuo para o texto caber */
+  .dl-site :is([style*='padding:22px 24px'], [style*='padding: 22px 24px']) {
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+  .dl-site :is([style*='padding:56px 48px'], [style*='padding: 56px 48px']) {
+    padding: 20px !important;
+  }
+  .dl-site h3 {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .dl-site section > div {
+    padding-top: 44px !important;
+    padding-bottom: 44px !important;
+    gap: 22px !important;
+  }
+  .dl-site h1 {
+    font-size: clamp(30px, 8.6vw, 36px) !important;
+    line-height: 1.12 !important;
+  }
+  .dl-site h2 {
+    font-size: clamp(24px, 7vw, 28px) !important;
+  }
+}
+
+/* Etapas da consultoria (1 a 5): no celular, os cinco círculos em uma linha; o nome da etapa
+   aparece no quadro logo abaixo ("Etapa 1 de 5 · Diagnóstico") */
+@media (max-width: 600px) {
+  .dl-site :has(> .hv-step) {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  .dl-site :has(> .hv-step) > [aria-hidden='true'] {
+    display: block !important;
+  }
+  .dl-site .hv-step .st-lbl {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Ícones dentro de botões e links não encolhem quando o texto quebra linha */
+.dl-site a > svg,
+.dl-site button > svg {
+  flex: none;
+}
+
+/* Tablet: menu compacto (botão ☰) também até 1023px, para o menu não quebrar em duas linhas */
+@media (max-width: 1023px) {
+  .dl-site .dl-menu-btn {
+    display: flex !important;
+  }
+  .dl-site .dl-nav {
+    display: none !important;
+  }
+  .dl-site .dl-nav[data-open='true'] {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 4px !important;
+    padding: 8px 0 4px;
+  }
+  .dl-site .dl-nav[data-open='true'] > a {
+    padding: 14px 4px !important;
+    font-size: 16px;
+  }
+  .dl-site .dl-nav[data-open='true'] > a:not(:last-child) {
+    border-bottom: 1px solid #eef2f7;
+  }
+  .dl-site .dl-nav[data-open='true'] > a:last-child {
+    text-align: center;
+    margin-top: 8px;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca {
+    order: -1;
+    width: 100%;
+    margin: 4px 0 6px;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca > button {
+    width: 100% !important;
+    height: 46px !important;
+    justify-content: flex-start !important;
+    gap: 10px;
+    padding: 0 14px !important;
+    border: 1px solid #d5dce6 !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    color: #64748b !important;
+    font:
+      400 16px Inter,
+      system-ui,
+      sans-serif;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca > button::after {
+    content: 'Buscar no site';
+  }
+  .dl-site .dl-busca > div {
+    width: 100% !important;
+  }
+  .dl-site .dl-nav[data-open='true'] .dl-busca > div > div {
+    left: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
 }

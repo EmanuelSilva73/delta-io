@@ -1,6 +1,36 @@
-# .
+# Delta.io — site
 
-This template should help get you started developing with Vue 3 in Vite.
+Site público em `src/site` (páginas geradas a partir do design no Claude Design) e painel
+de edição em `/deltaio` (`src/admin`, Directus).
+
+## Site público
+
+- **Páginas:** `src/site/pages`, uma por rota. Rotas, títulos e descrições (SEO) ficam em
+  `src/site/routes.js`.
+- **Topo, rodapé e formulário:** `src/site/components`.
+- **Estilos:** `src/site/site.css`. Tudo fica dentro de `.dl-site`, para não afetar o painel.
+- **Lógica das telas:** cada página tem uma classe `Component` com `state` e `renderVals()`.
+  `src/site/dc.js` liga isso ao Vue.
+- **Contatos e redes:** vêm de "Sobre a Delta.io" no painel (`src/site/contact.js`).
+
+### Formulários
+
+Ao enviar, o formulário abre o WhatsApp com a mensagem pronta e manda o pedido para
+`/api/contato` (`worker/index.js`). O Worker confere o **Cloudflare Turnstile** (proteção contra
+robôs, quase sempre sem nenhuma ação do visitante) e envia o pedido por e-mail pelo
+**Cloudflare Email Service**.
+
+Configuração no painel da Cloudflare:
+
+1. **Turnstile:** crie um widget para deltaio.com.br (modo Managed). A chave do site vai em
+   `VITE_TURNSTILE_SITEKEY` (variável de build). A chave secreta vai no Worker:
+   `npx wrangler secret put TURNSTILE_SECRET`.
+2. **Email Service:** ative o Email Sending para deltaio.com.br e verifique o endereço que recebe
+   os pedidos (`CONTACT_TO` em `wrangler.jsonc`). No plano gratuito, só é possível enviar para
+   endereços verificados.
+3. `VITE_WHATSAPP`: número que recebe os pedidos (55 + DDD + número). Vazio = usa o WhatsApp
+   cadastrado no painel.
+
 
 ## Recommended IDE Setup
 

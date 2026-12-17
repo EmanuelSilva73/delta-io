@@ -43,3 +43,5 @@ __screenshots__/
 .env.*.local
 secrets/
 *.bak*
+.dev.vars
+.wrangler/

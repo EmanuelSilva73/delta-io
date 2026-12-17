@@ -45,13 +45,18 @@ async function contato(request, env) {
 
   // Cloudflare Turnstile
   if (!env.TURNSTILE_SECRET) return json({ ok: false, erro: 'Verificação não configurada.' }, 500)
-  const valido = await verificarTurnstile(
+  const { valido, codigos } = await verificarTurnstile(
     String(dados.token || ''),
     env.TURNSTILE_SECRET,
     request.headers.get('CF-Connecting-IP'),
   )
-  if (!valido)
-    return json({ ok: false, erro: 'Não foi possível confirmar que você não é um robô.' }, 400)
+  if (!valido) {
+    console.error('Turnstile recusou a verificação', codigos)
+    return json(
+      { ok: false, erro: 'Não foi possível confirmar que você não é um robô.', codigos },
+      400,
+    )
+  }
 
   const campos = limpar(dados.campos)
   if (!campos.nome || !(campos.email || campos.telefone)) {
@@ -88,7 +93,7 @@ async function contato(request, env) {
 }
 
 async function verificarTurnstile(token, secret, ip) {
-  if (!token) return false
+  if (!token) return { valido: false, codigos: ['sem-token'] }
   const form = new FormData()
   form.append('secret', secret)
   form.append('response', token)
@@ -99,9 +104,9 @@ async function verificarTurnstile(token, secret, ip) {
       body: form,
     })
     const out = await r.json()
-    return out.success === true
+    return { valido: out.success === true, codigos: out['error-codes'] || [] }
   } catch {
-    return false
+    return { valido: false, codigos: ['falha-siteverify'] }
   }
 }
 
@@ -131,11 +136,13 @@ function limpar(campos) {
 }
 
 function texto(v, max) {
-  return String(v ?? '')
-    // oxlint-disable-next-line no-control-regex -- remove caracteres de controle
-    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
-    .trim()
-    .slice(0, max)
+  return (
+    String(v ?? '')
+      // oxlint-disable-next-line no-control-regex -- remove caracteres de controle
+      .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+      .trim()
+      .slice(0, max)
+  )
 }
 
 function escapar(s) {

@@ -159,7 +159,7 @@ const tituloStyle =
             "
           >
             <span v-if="contactValue('endereco')">{{ contactValue('endereco') }}</span
-            ><span v-else>Serra Talhada – PE<br />CEP 56900-000</span>
+            ><span v-else>Serra Talhada – PE <br />CEP 56900-000</span>
             <a :href="emailHref()" style="color: inherit; text-decoration: none">{{
               contactValue('email', 'suporte.deltaio@gmail.com')
             }}</a>

@@ -123,6 +123,7 @@ class Component extends DCLogic {
     const selos = seloDefs.map((o) => {
       const on = this.state.selo === o.id
       return {
+        id: o.id,
         name: o.name,
         range: o.range,
         pressed: on ? 'true' : 'false',
@@ -174,6 +175,10 @@ class Component extends DCLogic {
         'TO',
       ],
       selos,
+      seloId: this.state.selo,
+      pickSelo: (e) => this.setState({ selo: e.target.value }),
+      tipo: this.state.tipo,
+      pickTipo: (e) => this.setState({ tipo: e.target.value }),
       seloNome: (seloDefs.find((o) => o.id === this.state.selo) || seloDefs[2]).name,
       nomeOk: this.state.nome ? ', ' + this.state.nome : '',
       temErro: !!this.state.erro,
@@ -449,7 +454,7 @@ const v = useDCLogic(Component, props)
           <h2
             style="margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; text-wrap: wrap"
           >
-            Uma avaliação nacional da transparência<br />dos portais públicos.
+            Uma avaliação nacional da transparência <br />dos portais públicos.
           </h2>
         </div>
         <div
@@ -1529,42 +1534,33 @@ const v = useDCLogic(Component, props)
                   >Leva poucos minutos.</span
                 >
               </div>
-              <fieldset
-                style="
-                  margin: 0;
-                  padding: 0;
-                  border: 0;
-                  display: flex;
-                  flex-direction: column;
-                  gap: 8px;
-                "
-              >
-                <legend style="font-size: 13px; font-weight: 600; color: #334155; padding: 0 0 8px">
-                  Instituição
-                </legend>
-                <div
-                  style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"
+              <label for="d-tipo" style="display: flex; flex-direction: column; gap: 6px"
+                ><span style="font-size: 13px; font-weight: 600; color: #334155">Instituição</span>
+                <select
+                  id="d-tipo"
+                  name="d-tipo"
+                  :value="v.tipo"
+                  @change="v.pickTipo"
+                  style="
+                    min-height: 48px;
+                    box-sizing: border-box;
+                    width: 100%;
+                    padding: 0 14px;
+                    border: 1px solid #cbd5e1;
+                    border-radius: 10px;
+                    font:
+                      400 15px Inter,
+                      system-ui,
+                      sans-serif;
+                    color: #0f1b2d;
+                    background: #fff;
+                    cursor: pointer;
+                  "
                 >
-                  <button
-                    type="button"
-                    class="hv-press"
-                    :aria-pressed="v.prefPressed"
-                    @click="v.pickPref"
-                    :style="v.prefStyle"
-                  >
-                    Prefeitura
-                  </button>
-                  <button
-                    type="button"
-                    class="hv-press"
-                    :aria-pressed="v.camPressed"
-                    @click="v.pickCam"
-                    :style="v.camStyle"
-                  >
-                    Câmara Municipal
-                  </button>
-                </div>
-              </fieldset>
+                  <option value="pref">Prefeitura</option>
+                  <option value="cam">Câmara Municipal</option>
+                </select></label
+              >
               <div
                 style="
                   display: grid;
@@ -1741,49 +1737,36 @@ const v = useDCLogic(Component, props)
                     background: #fff;
                   "
               /></label>
-              <fieldset
-                style="
-                  margin: 0;
-                  padding: 0;
-                  border: 0;
-                  display: flex;
-                  flex-direction: column;
-                  gap: 8px;
-                "
-              >
-                <legend style="font-size: 13px; font-weight: 600; color: #334155; padding: 0 0 8px">
-                  Selo que vocês querem conquistar
-                </legend>
-                <div
+              <label for="d-selo" style="display: flex; flex-direction: column; gap: 6px"
+                ><span style="font-size: 13px; font-weight: 600; color: #334155"
+                  >Selo que vocês querem conquistar</span
+                >
+                <select
+                  id="d-selo"
+                  name="d-selo"
+                  :value="v.seloId"
+                  @change="v.pickSelo"
                   style="
-                    display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-                    gap: 10px;
+                    min-height: 48px;
+                    box-sizing: border-box;
+                    width: 100%;
+                    padding: 0 14px;
+                    border: 1px solid #cbd5e1;
+                    border-radius: 10px;
+                    font:
+                      400 15px Inter,
+                      system-ui,
+                      sans-serif;
+                    color: #0f1b2d;
+                    background: #fff;
+                    cursor: pointer;
                   "
                 >
-                  <template v-for="(o, oIndex) in v.selos" :key="oIndex">
-                    <button
-                      type="button"
-                      class="hv-seal"
-                      :aria-pressed="o.pressed"
-                      @click="o.pick"
-                      :style="o.style"
-                    >
-                      <span :style="o.dot"></span
-                      ><span
-                        style="
-                          display: flex;
-                          flex-direction: column;
-                          align-items: flex-start;
-                          gap: 2px;
-                        "
-                        ><span style="font-weight: 600; font-size: 15px">{{ o.name }}</span
-                        ><span style="font-size: 12px; color: #64748b">{{ o.range }}</span></span
-                      >
-                    </button>
-                  </template>
-                </div>
-              </fieldset>
+                  <template v-for="(o, oIndex) in v.selos" :key="oIndex"
+                    ><option :value="o.id">{{ o.name }} ({{ o.range }})</option></template
+                  >
+                </select></label
+              >
               <label
                 style="
                   display: flex;

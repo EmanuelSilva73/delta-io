@@ -62,6 +62,8 @@ class Component extends DCLogic {
       fPubPressed: fAud === 'pub' ? 'true' : 'false',
       fEmpStyle: fAud === 'emp' ? fOn : fOff,
       fPubStyle: fAud === 'pub' ? fOn : fOff,
+      fAud,
+      fPickAud: (e) => this.setState({ fAud: e.target.value, fService: '' }),
       fPickEmp: () => this.setState({ fAud: 'emp', fService: '' }),
       fPickPub: () => this.setState({ fAud: 'pub', fService: '' }),
       fServices,
@@ -173,39 +175,33 @@ const v = useDCLogic(Component, props)
             >Respondemos de segunda a sexta, das 8h às 18h.</span
           >
         </div>
-        <fieldset
-          style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px"
-        >
-          <legend style="font-size: 13px; font-weight: 600; color: #334155; padding: 0 0 8px">
-            A solução é para
-          </legend>
-          <div
+        <label for="f-aud" style="display: flex; flex-direction: column; gap: 6px"
+          ><span style="font-size: 13px; font-weight: 600; color: #334155">A solução é para</span>
+          <select
+            id="f-aud"
+            name="publico"
+            :value="v.fAud"
+            @change="v.fPickAud"
             style="
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-              gap: 10px;
+              min-height: 48px;
+              box-sizing: border-box;
+              width: 100%;
+              padding: 0 14px;
+              border: 1px solid #cbd5e1;
+              border-radius: 10px;
+              font:
+                400 15px Inter,
+                system-ui,
+                sans-serif;
+              color: #0f1b2d;
+              background: #fff;
+              cursor: pointer;
             "
           >
-            <button
-              class="hv-press"
-              type="button"
-              :aria-pressed="v.fEmpPressed"
-              @click="v.fPickEmp"
-              :style="v.fEmpStyle"
-            >
-              Empresa
-            </button>
-            <button
-              class="hv-press"
-              type="button"
-              :aria-pressed="v.fPubPressed"
-              @click="v.fPickPub"
-              :style="v.fPubStyle"
-            >
-              Prefeitura ou Câmara
-            </button>
-          </div>
-        </fieldset>
+            <option value="emp">Empresa</option>
+            <option value="pub">Prefeitura ou Câmara</option>
+          </select></label
+        >
         <label for="f-servico" style="display: flex; flex-direction: column; gap: 6px"
           ><span style="font-size: 13px; font-weight: 600; color: #334155"
             >Serviço de interesse</span

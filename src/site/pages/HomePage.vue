@@ -1238,7 +1238,7 @@ const v = useDCLogic(Component, props)
                 text-wrap: wrap;
               "
             >
-              Tudo o que sua instituição precisa<br />para estar presente e transparente na
+              Tudo o que sua instituição precisa <br />para estar presente e transparente na
               internet.
             </h2></template
           >
@@ -1253,7 +1253,7 @@ const v = useDCLogic(Component, props)
                 text-wrap: wrap;
               "
             >
-              Tudo o que sua empresa precisa<br />para crescer e ser vista na internet.
+              Tudo o que sua empresa precisa <br />para crescer e ser vista na internet.
             </h2></template
           >
         </div>
@@ -1606,7 +1606,7 @@ const v = useDCLogic(Component, props)
             class="hv-caju"
             href="/consultoria-pntp"
             :style="`display: flex; align-items: center; gap: 10px; background: ${v.caju}; color: #0F1B2D; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px`"
-            >Ver como funciona a consultoria PNTP<svg
+            >Consultoria PNTP<svg
               width="18"
               height="18"
               viewBox="0 0 24 24"

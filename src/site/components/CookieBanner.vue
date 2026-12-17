@@ -1,74 +1,51 @@
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { acceptCookies, cookiesOpen, initConsent } from '../consent'
 
 // Aviso de cookies em todas as páginas do site. O GA só carrega depois do "Entendi".
+// No celular aparece só a primeira frase; a seta mostra o restante do texto.
+const mais = ref(false)
 onMounted(initConsent)
 </script>
 
 <template>
   <div class="dl-site">
-    <!-- COOKIES / LGPD: aviso simples, uma linha -->
-    <template v-if="cookiesOpen">
-      <div
-        role="region"
-        aria-label="Aviso de cookies"
-        style="
-          position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          z-index: 100;
-          background: #ffffff;
-          border-top: 1px solid #e3e8f0;
-          box-shadow: 0 -10px 30px -18px rgba(15, 27, 45, 0.35);
-        "
-      >
-        <div
-          style="
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 10px 20px;
-            box-sizing: border-box;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px 20px;
-          "
-        >
-          <p style="margin: 0; flex: 1 1 200px; font-size: 14px; line-height: 1.5; color: #334155">
-            Usamos cookies para o site funcionar e para melhorar sua experiência. Ao clicar em
-            <strong style="color: #0f1b2d">Entendi</strong>, você concorda com o uso de cookies,
-            conforme a nossa
-            <a href="/politica-de-privacidade" style="color: #1d4ed8; font-weight: 600"
-              >Política de privacidade</a
-            >
-            e a LGPD.
-          </p>
-          <button
-            class="hv-primary"
-            type="button"
-            @click="acceptCookies"
-            style="
-              flex: none;
-              min-height: 38px;
-              padding: 0 22px;
-              border: 0;
-              border-radius: 10px;
-              background: #1d4ed8;
-              color: #fff;
-              font:
-                600 14px Inter,
-                system-ui,
-                sans-serif;
-              cursor: pointer;
-            "
+    <div v-if="cookiesOpen" role="region" aria-label="Aviso de cookies" class="dl-cookies">
+      <div class="dl-cookies-in">
+        <p id="dl-cookies-txt" class="dl-cookies-txt">
+          Usamos cookies para melhorar sua experiência.
+          <span class="dl-cookies-mais" :data-aberto="mais"
+            >Ao clicar em <strong>Entendi</strong>, você concorda com o uso de cookies, conforme a
+            nossa <a href="/politica-de-privacidade">Política de privacidade</a> e a LGPD.</span
           >
-            Entendi
+          <button
+            type="button"
+            class="dl-cookies-seta"
+            :aria-expanded="mais"
+            aria-controls="dl-cookies-txt"
+            :aria-label="mais ? 'Mostrar menos' : 'Saiba mais sobre os cookies'"
+            @click="mais = !mais"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              :style="mais ? 'transform: rotate(180deg)' : ''"
+            >
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
           </button>
-        </div>
+        </p>
+        <button class="hv-primary dl-cookies-ok" type="button" @click="acceptCookies">
+          Entendi
+        </button>
       </div>
-    </template>
+    </div>
   </div>
 </template>

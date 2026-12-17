@@ -67,6 +67,7 @@ const ORGANIZACAO = {
       '@type': 'PostalAddress',
       addressLocality: 'Serra Talhada',
       addressRegion: 'PE',
+      postalCode: '56900-000',
       addressCountry: 'BR',
     },
     {

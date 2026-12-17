@@ -312,7 +312,13 @@ export const contact = {
 
 // Directus: Sobre a Delta.io > Contato (e-mail, WhatsApp, endereço; Instagram vem das redes)
 export const contactChannels = [
-  { id: 1, icon: 'mdi-email-outline', label: 'E-mail', value: '[contato@seudominio.com.br]', url: '#' },
+  {
+    id: 1,
+    icon: 'mdi-email-outline',
+    label: 'E-mail',
+    value: 'suporte.deltaio@gmail.com',
+    url: 'mailto:suporte.deltaio@gmail.com',
+  },
   { id: 2, icon: 'mdi-message-outline', label: 'WhatsApp', value: '[(00) 00000-0000]', url: '#' },
   { id: 3, icon: 'mdi-at', label: 'Instagram', value: '[@perfil]', url: '#' },
 ]

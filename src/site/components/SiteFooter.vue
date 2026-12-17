@@ -2,7 +2,7 @@
 // Rodapé do site: 4 colunas (Delta.io · Serviços e consultoria · Acessibilidade e privacidade ·
 // Contato e suporte). Contatos e redes vêm de "Sobre a Delta.io" no painel (src/site/contact.js).
 import { computed } from 'vue'
-import { contactValue, socialLink, whatsappHref } from '../contact'
+import { contactValue, emailHref, socialLink, whatsappHref } from '../contact'
 import SiteLogo from './SiteLogo.vue'
 
 defineProps({
@@ -159,8 +159,10 @@ const tituloStyle =
             "
           >
             <span v-if="contactValue('endereco')">{{ contactValue('endereco') }}</span
-            ><span v-else>[ENDEREÇO COMPLETO]<br />[CIDADE / UF] · CEP [00000-000]</span>
-            <span>{{ contactValue('email', '[contato@deltaio.com.br]') }}</span>
+            ><span v-else>Serra Talhada – PE<br />CEP 56900-000</span>
+            <a :href="emailHref()" style="color: inherit; text-decoration: none">{{
+              contactValue('email', 'suporte.deltaio@gmail.com')
+            }}</a>
             <span>{{ contactValue('whatsapp', '[(00) 00000-0000]') }}</span>
             <span>Segunda a sexta, das 8h às 18h</span>
             <span>CNPJ [00.000.000/0000-00]</span>

@@ -59,6 +59,7 @@ const ORGANIZACAO = {
   description:
     'Sites institucionais, Portal da Transparência, Ouvidoria, e-SIC, Diário Oficial, Carta de Serviços e consultoria PNTP para prefeituras, câmaras e empresas.',
   email: 'suporte.deltaio@gmail.com',
+  taxID: '69.356.711/0001-08',
   foundingDate: '2021',
   founder: { '@type': 'Person', name: 'Emanuel Silva' },
   areaServed: { '@type': 'Country', name: 'Brasil' },

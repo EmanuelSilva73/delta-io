@@ -165,7 +165,7 @@ const tituloStyle =
             }}</a>
             <span>{{ contactValue('whatsapp', '[(00) 00000-0000]') }}</span>
             <span>Segunda a sexta, das 8h às 18h</span>
-            <span>CNPJ [00.000.000/0000-00]</span>
+            <span>CNPJ 69.356.711/0001-08</span>
           </address>
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
             <a

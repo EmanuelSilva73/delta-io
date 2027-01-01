@@ -1,5 +1,6 @@
 import { createRouter } from 'vue-router'
 import { setAnalyticsForPath } from '../analytics'
+import { carregarArtigo } from '../site/blog'
 import { siteRoutes } from '../site/routes'
 import { stashResetToken } from '../admin/resetToken'
 
@@ -19,8 +20,12 @@ export function createAppRouter(history) {
     history,
     routes: [
       ...siteRoutes,
-      // Blog e Projetos saíram do site público (o painel /deltaio continua).
-      { path: '/blog/:slug?', redirect: '/' },
+      {
+        path: '/blog/:slug',
+        name: 'site-artigo',
+        component: () => import('../site/pages/ArtigoPage.vue'),
+      },
+      // Projetos saiu do site público.
       { path: '/projetos/:slug?', redirect: '/' },
       {
         path: '/deltaio/entrar',
@@ -97,6 +102,25 @@ export function createAppRouter(history) {
       // Nova página sempre abre no topo (sem a rolagem suave global).
       return { top: 0, behavior: 'instant' }
     },
+  })
+
+  // Artigo do blog: carrega o texto e define título e descrição antes de abrir a página.
+  router.beforeEach(async (to) => {
+    if (to.name !== 'site-artigo') return true
+    const artigo = await carregarArtigo(to.params.slug)
+    if (!artigo) {
+      return {
+        name: 'site-404',
+        params: { pathMatch: to.path.slice(1).split('/') },
+        replace: true,
+      }
+    }
+    Object.assign(to.meta, {
+      artigo,
+      title: `${artigo.titulo} | Delta.io`,
+      description: artigo.resumo,
+    })
+    return true
   })
 
   // Painel: exige login do Directus (o módulo do painel só carrega nas rotas /deltaio).

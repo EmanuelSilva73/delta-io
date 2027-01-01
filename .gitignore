@@ -45,3 +45,11 @@ secrets/
 *.bak*
 .dev.vars
 .wrangler/
+
+# Painel do blog (senhas, banco e uploads ficam só no notebook)
+directus/.env
+directus/database
+directus/uploads
+directus/extensions
+directus/bun.lock
+directus/backups

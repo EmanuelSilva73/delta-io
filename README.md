@@ -32,6 +32,30 @@ Configuração no painel da Cloudflare:
    cadastrado no painel.
 
 
+## Blog
+
+O blog é escrito em um painel (Directus) que roda em um notebook, sem servidor. O painel copia os
+artigos publicados para `src/data/blog` e as fotos para `public/blog`, monta o site e envia ao
+GitHub; o Cloudflare publica. Com o notebook desligado, o site continua no ar. Sem artigo
+publicado, o blog some do menu, da página inicial e do sitemap.
+
+**Instalar no Windows** (com Git e Bun), no PowerShell:
+
+```powershell
+git clone -b blog https://github.com/EmanuelSilva73/delta-io $HOME\projetos\delta-io; cd $HOME\projetos\delta-io; bun install; .\Painel.bat
+```
+
+Na primeira vez, ele pede e-mail e senha para criar o login e cria os ícones **Painel Delta.io** e
+**Desligar Delta.io**. O painel abre em http://localhost:8056 (porta e sessão próprias, para conviver
+com outro Directus no mesmo computador) e liga junto com o Windows.
+
+- O envio acontece a cada 10 minutos; na hora, `bun run publicar`.
+- O painel publica no ramo em que a pasta está: `blog` (prévia) ou `main` (site oficial). Quando o
+  blog entra no `main`, ele troca sozinho ao ser reaberto.
+- Cópia de segurança diária em `directus/backups` (7 últimas). Mensagens em
+  `directus/database/painel.log`.
+- `directus/.env`, o banco e as cópias nunca vão para o GitHub.
+
 ## Recommended IDE Setup
 
 [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).

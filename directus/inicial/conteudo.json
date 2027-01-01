@@ -1,0 +1,31 @@
+{
+  "artigos": [
+    {
+      "titulo": "Como organizar o site da sua empresa para receber mais contatos",
+      "categoria": "Desenvolvimento",
+      "resumo": "O que não pode faltar na página inicial, por que pensar primeiro no celular e como facilitar o contato do cliente.",
+      "texto": "<p>Quem entra no site de uma empresa quer responder a três perguntas rápidas: o que ela faz, se atende o que eu preciso e como falo com alguém. Um site organizado responde às três sem obrigar a pessoa a procurar.</p><h2>Comece pelo que você resolve</h2><p>A primeira frase da página deve dizer o que a empresa faz e para quem. Prefira palavras que o cliente usa no dia a dia, e deixe a história da empresa para uma página própria.</p><h2>Pense primeiro no celular</h2><ul><li>Texto legível sem precisar ampliar a tela.</li><li>Botões grandes, fáceis de tocar com o polegar.</li><li>Fotos leves, para abrir bem na internet móvel.</li></ul><h2>Deixe o contato sempre à mão</h2><p>WhatsApp, telefone, endereço e horário de atendimento devem aparecer em todas as páginas. Se houver formulário, peça só o necessário para responder.</p><h2>Mantenha em dia</h2><p>Um horário errado ou um serviço que não existe mais afasta o cliente. Reserve um momento por mês para revisar as informações.</p><p>Quer ajuda para colocar isso em prática? Conheça o nosso serviço de <a href=\"/sites-institucionais\">sites institucionais</a>.</p>",
+      "autor": "Emanuel Silva",
+      "status": "publicado",
+      "data_publicacao": "2026-12-29T09:00:00"
+    },
+    {
+      "titulo": "Carta de Serviços ao Usuário: o que a lei pede",
+      "categoria": "Setor público",
+      "resumo": "A Lei nº 13.460/2017 define as informações mínimas de cada serviço público. Veja a lista e como manter a carta atualizada.",
+      "texto": "<p>A Carta de Serviços ao Usuário informa ao cidadão quais serviços o órgão presta, como acessá-los e qual atendimento esperar. Ela está prevista no artigo 7º da <a href=\"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13460.htm\">Lei nº 13.460/2017</a>.</p><h2>O mínimo para cada serviço</h2><ul><li>Quais são os serviços oferecidos.</li><li>Requisitos, documentos e informações necessárias.</li><li>Principais etapas do atendimento.</li><li>Previsão do prazo máximo.</li><li>Forma de prestação do serviço.</li><li>Onde e como registrar uma manifestação.</li></ul><h2>Ela precisa ficar na internet</h2><p>A lei determina atualização periódica e divulgação permanente no site do órgão. Um arquivo antigo esquecido em uma página não cumpre esse papel.</p><h2>Por onde começar</h2><p>Liste os serviços mais procurados no balcão e no telefone. Preencha um modelo igual para todos e peça que cada setor confira o que é seu. Depois, defina quem será responsável por revisar.</p><p>Veja como funciona a nossa <a href=\"/carta-de-servicos\">Carta de Serviços</a> para prefeituras e câmaras.</p>",
+      "autor": "Emanuel Silva",
+      "status": "publicado",
+      "data_publicacao": "2026-12-30T09:00:00"
+    },
+    {
+      "titulo": "e-SIC: qual é o prazo para responder a um pedido de informação?",
+      "categoria": "Setor público",
+      "resumo": "A Lei de Acesso à Informação dá até 20 dias, com prorrogação de mais 10 em casos justificados. Entenda cada etapa.",
+      "texto": "<p>O e-SIC é o canal on-line em que o cidadão pede informações públicas. Os prazos vêm da Lei de Acesso à Informação, a <a href=\"https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm\">Lei nº 12.527/2011</a>.</p><h2>Os prazos</h2><ul><li><strong>Na hora:</strong> se a informação já está disponível, o acesso deve ser imediato.</li><li><strong>Até 20 dias:</strong> quando não é possível responder na hora.</li><li><strong>Mais 10 dias:</strong> só com justificativa, comunicada a quem fez o pedido.</li></ul><h2>E se o pedido for negado?</h2><p>O órgão precisa explicar o motivo. O cidadão pode apresentar recurso em até 10 dias, contados de quando soube da decisão.</p><h2>Como não perder o prazo</h2><ul><li>Registre todos os pedidos em um só lugar, com protocolo e data.</li><li>Defina quem responde em cada setor.</li><li>Acompanhe os pedidos perto do vencimento.</li></ul><blockquote><p>Muitos pedidos se repetem. Publicar essas respostas no Portal da Transparência poupa tempo do cidadão e da equipe.</p></blockquote><p>Conheça o <a href=\"/e-sic\">e-SIC da Delta.io</a>, com protocolo e controle de prazos.</p>",
+      "autor": "Emanuel Silva",
+      "status": "publicado",
+      "data_publicacao": "2026-12-31T09:00:00"
+    }
+  ]
+}

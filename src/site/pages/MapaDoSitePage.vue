@@ -1,5 +1,6 @@
 <script setup>
 // Mapa do site: todas as páginas públicas, agrupadas.
+import { temBlog } from '../blog'
 import SiteFooter from '../components/SiteFooter.vue'
 import SiteHeader from '../components/SiteHeader.vue'
 
@@ -10,6 +11,7 @@ const grupos = [
       { href: '/', nome: 'Início' },
       { href: '/sobre', nome: 'Sobre a Delta.io' },
       { href: '/servicos', nome: 'Todos os serviços' },
+      ...(temBlog ? [{ href: '/blog', nome: 'Blog' }] : []),
       { href: '/#contato', nome: 'Contato' },
     ],
   },

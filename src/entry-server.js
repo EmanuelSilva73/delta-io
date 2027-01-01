@@ -9,9 +9,11 @@ import { createMemoryHistory } from 'vue-router'
 import App from './App.vue'
 import vuetify from './plugins/vuetify'
 import { createAppRouter } from './router'
+import { artigos } from './site/blog'
 import { siteRoutes } from './site/routes'
 
-export const paths = siteRoutes.map((r) => r.path)
+export { artigos }
+export const paths = [...siteRoutes.map((r) => r.path), ...artigos.map((a) => `/blog/${a.slug}`)]
 
 export async function render(url) {
   const app = createSSRApp(App)

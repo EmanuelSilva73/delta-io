@@ -2,6 +2,8 @@
 // Gerado a partir do design "Main" (Claude Design). Estilos em src/site/site.css.
 import { openCookies } from '../consent'
 import { DCLogic, useDCLogic } from '../dc'
+import { artigos } from '../blog'
+import ArtigoCard from '../components/ArtigoCard.vue'
 import ContatoForm from '../components/ContatoForm.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SiteHeader from '../components/SiteHeader.vue'
@@ -1619,6 +1621,41 @@ const v = useDCLogic(Component, props)
               <path d="M5 12h14 M13 6l6 6-6 6"></path></svg
           ></a>
         </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section
+      v-if="artigos.length"
+      id="blog"
+      style="
+        position: relative;
+        z-index: 6;
+        background: #ffffff;
+        box-shadow: 0 -10px 24px -16px rgba(15, 27, 45, 0.14);
+      "
+    >
+      <div class="dl-blog-lista">
+        <h2 style="margin: 0; font-weight: 700">Do nosso blog</h2>
+        <div class="dl-artigos">
+          <ArtigoCard v-for="a in artigos.slice(0, 3)" :key="a.slug" :artigo="a" />
+        </div>
+        <a
+          class="hv-soft"
+          href="/blog"
+          style="
+            align-self: center;
+            background: #fff;
+            color: #0f1b2d;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            border: 1px solid #d5dce6;
+          "
+          >Ver todos os artigos</a
+        >
       </div>
     </section>
 

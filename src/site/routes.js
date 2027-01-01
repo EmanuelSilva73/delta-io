@@ -1,4 +1,5 @@
 // Páginas do site público (geradas a partir do design). Título e descrição para SEO.
+import { temBlog } from './blog'
 import HomePage from './pages/HomePage.vue'
 export const siteRoutes = [
   {
@@ -159,6 +160,17 @@ export const siteRoutes = [
       title: 'Hospedagem e manutenção de sites | Delta.io',
       description:
         'Cuidamos do seu site depois de pronto: hospedagem, atualizações, backups e ajustes quando você precisar.',
+    },
+  },
+  {
+    path: '/blog',
+    name: 'site-blog',
+    component: () => import('./pages/BlogPage.vue'),
+    meta: {
+      title: 'Blog: transparência pública, sites e sistemas | Delta.io',
+      description:
+        'Artigos da Delta.io sobre transparência pública, ouvidoria, e-SIC, sites e sistemas, em linguagem simples, para prefeituras, câmaras e empresas.',
+      noindex: !temBlog,
     },
   },
   {

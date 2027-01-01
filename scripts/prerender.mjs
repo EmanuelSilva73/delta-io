@@ -103,6 +103,9 @@ const esc = (texto) =>
 const jsonLd = (dados) =>
   `<script type="application/ld+json">${JSON.stringify(dados).replace(/</g, '\\u003c')}</script>`
 
+/** Imagem da prévia do link: a capa do artigo ou a padrão do site. */
+const imagem = ({ artigo }) => (artigo?.foto ? SITE + artigo.foto.compartilhar : OG_IMAGE)
+
 function dadosEstruturados(path, meta, url) {
   const grafo = [ORGANIZACAO]
   grafo.push({
@@ -125,13 +128,30 @@ function dadosEstruturados(path, meta, url) {
       areaServed: { '@type': 'Country', name: 'Brasil' },
     })
   }
+  const { artigo } = meta
+  if (artigo) {
+    grafo.push({
+      '@type': 'BlogPosting',
+      headline: artigo.titulo,
+      description: artigo.resumo,
+      image: imagem(meta),
+      datePublished: `${artigo.data}-03:00`,
+      articleSection: artigo.categoria,
+      author: { '@type': 'Person', name: artigo.autor },
+      publisher: { '@id': ORGANIZACAO['@id'] },
+      mainEntityOfPage: { '@id': `${url}#pagina` },
+      inLanguage: 'pt-BR',
+    })
+  }
   if (path !== '/') {
+    const trilha = [
+      { name: 'Início', item: `${SITE}/` },
+      ...(artigo ? [{ name: 'Blog', item: `${SITE}/blog` }] : []),
+      { name: artigo?.titulo ?? meta.title.split(' | ')[0], item: url },
+    ]
     grafo.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: meta.title.split(' | ')[0], item: url },
-      ],
+      itemListElement: trilha.map((t, i) => ({ '@type': 'ListItem', position: i + 1, ...t })),
     })
   }
   return jsonLd({ '@context': 'https://schema.org', '@graph': grafo })
@@ -148,20 +168,20 @@ function cabecalho(path, meta) {
     `<title>${titulo}</title>`,
     `<meta name="description" content="${descricao}">`,
     `<link rel="canonical" href="${url}">`,
-    `<meta property="og:type" content="website">`,
+    `<meta property="og:type" content="${meta.artigo ? 'article' : 'website'}">`,
     `<meta property="og:locale" content="pt_BR">`,
     `<meta property="og:site_name" content="Delta.io">`,
     `<meta property="og:title" content="${titulo}">`,
     `<meta property="og:description" content="${descricao}">`,
     `<meta property="og:url" content="${url}">`,
-    `<meta property="og:image" content="${OG_IMAGE}">`,
+    `<meta property="og:image" content="${imagem(meta)}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="Delta.io: sites, sistemas e transparência pública">`,
+    `<meta property="og:image:alt" content="${esc(meta.artigo?.foto?.alt || 'Delta.io: sites, sistemas e transparência pública')}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${titulo}">`,
     `<meta name="twitter:description" content="${descricao}">`,
-    `<meta name="twitter:image" content="${OG_IMAGE}">`,
+    `<meta name="twitter:image" content="${imagem(meta)}">`,
     dadosEstruturados(path, meta, url),
   ].join('\n    ')
 }
@@ -171,8 +191,8 @@ function montar(modelo, path, meta, html) {
     .replace(/<title>[\s\S]*?<\/title>\s*/i, '')
     .replace(/<meta name="description"[^>]*>\s*/i, '')
   return semCabecalho
-    .replace('</head>', `  ${cabecalho(path, meta)}\n  </head>`)
-    .replace('<div id="app"></div>', `<div id="app">${html}</div>`)
+    .replace('</head>', () => `  ${cabecalho(path, meta)}\n  </head>`)
+    .replace('<div id="app"></div>', () => `<div id="app">${html}</div>`)
 }
 
 async function gravar(arquivo, conteudo) {
@@ -181,7 +201,7 @@ async function gravar(arquivo, conteudo) {
 }
 
 const modelo = await readFile(join(DIST, 'index.html'), 'utf8')
-const { paths, render } = await import(pathToFileURL(SSR).href)
+const { artigos, paths, render } = await import(pathToFileURL(SSR).href)
 
 // Painel: o app sem conteúdo pré-renderizado (precisa de login), fora dos buscadores.
 const painel = modelo.replace(
@@ -197,6 +217,16 @@ for (const path of paths) {
     join(DIST, path === '/' ? 'index.html' : `${path}.html`),
     montar(modelo, path, meta, html),
   )
+}
+
+// Sitemap: as páginas fixas de public/sitemap.xml e, com artigos publicados, o blog.
+if (artigos.length) {
+  const mapa = join(DIST, 'sitemap.xml')
+  const linha = (path, data) =>
+    `  <url><loc>${SITE}${path}</loc><lastmod>${data.slice(0, 10)}</lastmod></url>\n`
+  const blog =
+    linha('/blog', artigos[0].data) + artigos.map((a) => linha(`/blog/${a.slug}`, a.data)).join('')
+  await writeFile(mapa, (await readFile(mapa, 'utf8')).replace('</urlset>', `${blog}</urlset>`))
 }
 
 const naoEncontrada = await render('/pagina-nao-encontrada')

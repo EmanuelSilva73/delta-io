@@ -1,6 +1,7 @@
 <script setup>
 // Gerado a partir do design "Header" (Claude Design). Estilos em src/site/site.css.
 import { DCLogic, useDCLogic } from '../dc'
+import { temBlog } from '../blog'
 import { socialLink } from '../contact'
 import SiteLogo from './SiteLogo.vue'
 import { alternarContraste, aumentarFonte, contraste, diminuirFonte, fonteNormal } from '../a11y'
@@ -586,6 +587,13 @@ const v = useDCLogic(Component, props)
         >
         <a class="hv-nav" :href="v.hTransp" style="color: #334155; text-decoration: none"
           >Consultoria PNTP</a
+        >
+        <a
+          v-if="temBlog"
+          class="hv-nav"
+          href="/blog"
+          style="color: #334155; text-decoration: none"
+          >Blog</a
         >
         <div
           role="search"
